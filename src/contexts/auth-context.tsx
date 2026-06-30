@@ -12,6 +12,7 @@ import {
   useMemo,
 } from "react";
 
+import { AUTH_REDIRECTS } from "@/constants/routes";
 import type { AuthContextValue } from "@/types/auth";
 import type { AuthProviderProps } from "@/types/components";
 
@@ -36,10 +37,10 @@ function AuthContextProvider({ children }: AuthProviderProps) {
       isAuthenticated: status === "authenticated",
       isLoading: status === "loading",
       signInWithGoogle: async () => {
-        await signIn("google", { callbackUrl: "/" });
+        await signIn("google", { callbackUrl: AUTH_REDIRECTS.afterSignIn });
       },
       signOutUser: async () => {
-        await signOut({ callbackUrl: "/" });
+        await signOut({ callbackUrl: AUTH_REDIRECTS.afterSignOut });
       },
       refreshSession: update,
     }),

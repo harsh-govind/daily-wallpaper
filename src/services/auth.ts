@@ -3,6 +3,7 @@ import type { NextAuthOptions } from "next-auth";
 import type { Adapter } from "next-auth/adapters";
 import GoogleProvider from "next-auth/providers/google";
 
+import { ROUTES } from "@/constants/routes";
 import { prisma } from "@/lib/prisma";
 import type { PrismaAdapterClient } from "@/types/prisma";
 
@@ -18,7 +19,7 @@ export const authOptions: NextAuthOptions = {
     strategy: "database",
   },
   pages: {
-    signIn: "/",
+    signIn: ROUTES.landing,
   },
   secret: process.env.NEXTAUTH_SECRET,
   callbacks: {
