@@ -15,6 +15,8 @@ type DeviceSpec = {
   label: string;
   width: number;
   height: number;
+  lockScreenTopMargin: number;
+  lockScreenBottomMargin: number;
 };
 
 type WallpaperData = {
@@ -24,6 +26,9 @@ type WallpaperData = {
 };
 
 const DEFAULT_MODEL = "iphone13";
+const NOTCH_TOP_MARGIN_RATIO = 0.3;
+const DYNAMIC_ISLAND_TOP_MARGIN_RATIO = 0.23;
+const LOCK_SCREEN_BOTTOM_MARGIN_RATIO = 0.14;
 const GITHUB_USERNAME_PATTERN = /^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i;
 const CONTRIBUTION_LEVELS = [
   "#161b22",
@@ -35,29 +40,29 @@ const CONTRIBUTION_LEVELS = [
 const FUTURE_DAY_COLOR = "#202020";
 
 const IPHONE_MODELS: Record<string, DeviceSpec> = {
-  iphone11: { label: "iPhone 11", width: 828, height: 1792 },
-  iphone11pro: { label: "iPhone 11 Pro", width: 1125, height: 2436 },
-  iphone11promax: { label: "iPhone 11 Pro Max", width: 1242, height: 2688 },
-  iphone12: { label: "iPhone 12", width: 1170, height: 2532 },
-  iphone12mini: { label: "iPhone 12 mini", width: 1080, height: 2340 },
-  iphone12pro: { label: "iPhone 12 Pro", width: 1170, height: 2532 },
-  iphone12promax: { label: "iPhone 12 Pro Max", width: 1284, height: 2778 },
-  iphone13: { label: "iPhone 13", width: 1170, height: 2532 },
-  iphone13mini: { label: "iPhone 13 mini", width: 1080, height: 2340 },
-  iphone13pro: { label: "iPhone 13 Pro", width: 1170, height: 2532 },
-  iphone13promax: { label: "iPhone 13 Pro Max", width: 1284, height: 2778 },
-  iphone14: { label: "iPhone 14", width: 1170, height: 2532 },
-  iphone14plus: { label: "iPhone 14 Plus", width: 1284, height: 2778 },
-  iphone14pro: { label: "iPhone 14 Pro", width: 1179, height: 2556 },
-  iphone14promax: { label: "iPhone 14 Pro Max", width: 1290, height: 2796 },
-  iphone15: { label: "iPhone 15", width: 1179, height: 2556 },
-  iphone15plus: { label: "iPhone 15 Plus", width: 1290, height: 2796 },
-  iphone15pro: { label: "iPhone 15 Pro", width: 1179, height: 2556 },
-  iphone15promax: { label: "iPhone 15 Pro Max", width: 1290, height: 2796 },
-  iphone16: { label: "iPhone 16", width: 1179, height: 2556 },
-  iphone16plus: { label: "iPhone 16 Plus", width: 1290, height: 2796 },
-  iphone16pro: { label: "iPhone 16 Pro", width: 1206, height: 2622 },
-  iphone16promax: { label: "iPhone 16 Pro Max", width: 1320, height: 2868 },
+  iphone11: createIphoneSpec("iPhone 11", 828, 1792, "notch"),
+  iphone11pro: createIphoneSpec("iPhone 11 Pro", 1125, 2436, "notch"),
+  iphone11promax: createIphoneSpec("iPhone 11 Pro Max", 1242, 2688, "notch"),
+  iphone12: createIphoneSpec("iPhone 12", 1170, 2532, "notch"),
+  iphone12mini: createIphoneSpec("iPhone 12 mini", 1080, 2340, "notch"),
+  iphone12pro: createIphoneSpec("iPhone 12 Pro", 1170, 2532, "notch"),
+  iphone12promax: createIphoneSpec("iPhone 12 Pro Max", 1284, 2778, "notch"),
+  iphone13: createIphoneSpec("iPhone 13", 1170, 2532, "notch"),
+  iphone13mini: createIphoneSpec("iPhone 13 mini", 1080, 2340, "notch"),
+  iphone13pro: createIphoneSpec("iPhone 13 Pro", 1170, 2532, "notch"),
+  iphone13promax: createIphoneSpec("iPhone 13 Pro Max", 1284, 2778, "notch"),
+  iphone14: createIphoneSpec("iPhone 14", 1170, 2532, "notch"),
+  iphone14plus: createIphoneSpec("iPhone 14 Plus", 1284, 2778, "notch"),
+  iphone14pro: createIphoneSpec("iPhone 14 Pro", 1179, 2556, "dynamicIsland"),
+  iphone14promax: createIphoneSpec("iPhone 14 Pro Max", 1290, 2796, "dynamicIsland"),
+  iphone15: createIphoneSpec("iPhone 15", 1179, 2556, "dynamicIsland"),
+  iphone15plus: createIphoneSpec("iPhone 15 Plus", 1290, 2796, "dynamicIsland"),
+  iphone15pro: createIphoneSpec("iPhone 15 Pro", 1179, 2556, "dynamicIsland"),
+  iphone15promax: createIphoneSpec("iPhone 15 Pro Max", 1290, 2796, "dynamicIsland"),
+  iphone16: createIphoneSpec("iPhone 16", 1179, 2556, "dynamicIsland"),
+  iphone16plus: createIphoneSpec("iPhone 16 Plus", 1290, 2796, "dynamicIsland"),
+  iphone16pro: createIphoneSpec("iPhone 16 Pro", 1206, 2622, "dynamicIsland"),
+  iphone16promax: createIphoneSpec("iPhone 16 Pro Max", 1320, 2868, "dynamicIsland"),
 };
 
 const CONTRIBUTION_LEVEL_BY_NAME: Record<string, number> = {
@@ -67,6 +72,26 @@ const CONTRIBUTION_LEVEL_BY_NAME: Record<string, number> = {
   THIRD_QUARTILE: 3,
   FOURTH_QUARTILE: 4,
 };
+
+function createIphoneSpec(
+  label: string,
+  width: number,
+  height: number,
+  screenCutout: "notch" | "dynamicIsland" = "notch",
+): DeviceSpec {
+  const topMarginRatio =
+    screenCutout === "dynamicIsland"
+      ? DYNAMIC_ISLAND_TOP_MARGIN_RATIO
+      : NOTCH_TOP_MARGIN_RATIO;
+
+  return {
+    height,
+    label,
+    lockScreenBottomMargin: Math.round(height * LOCK_SCREEN_BOTTOM_MARGIN_RATIO),
+    lockScreenTopMargin: Math.round(height * topMarginRatio),
+    width,
+  };
+}
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
@@ -128,11 +153,7 @@ function resolveDevice(searchParams: URLSearchParams): DeviceSpec | null {
   const height = parsePositiveInteger(searchParams.get("height"));
 
   if (width && height) {
-    return {
-      label: `${width}x${height}`,
-      width,
-      height,
-    };
+    return createIphoneSpec(`${width}x${height}`, width, height);
   }
 
   const model = normalizeModelName(searchParams.get("model") ?? DEFAULT_MODEL);
@@ -318,12 +339,19 @@ function renderWallpaper({ username, device, days }: WallpaperData) {
   const daysLeft = getUtcDaysBetween(today, endOfUtcYear(today));
   const footerPrimarySize = Math.round(width * 0.034);
   const footerSecondarySize = Math.round(width * 0.026);
-  const grid = createYearGrid(width, height, days.length);
+  const footerGap = Math.round(height * 0.035);
+  const footerHeight =
+    footerPrimarySize +
+    Math.round(width * 0.018) +
+    footerSecondarySize;
+  const grid = createYearGrid(width, height, device, days.length, {
+    footerGap,
+    footerHeight,
+  });
   const cells = days.map((day, index) =>
     renderYearCell(day, index, grid, today, todayKey),
   );
-  const footerTop =
-    grid.y + grid.height + Math.round(height * 0.035);
+  const footerTop = grid.y + grid.height + footerGap;
 
   return new ImageResponse(
     createElement(
@@ -405,16 +433,36 @@ function renderWallpaper({ username, device, days }: WallpaperData) {
 function createYearGrid(
   width: number,
   height: number,
+  device: DeviceSpec,
   dayCount: number,
+  footer: {
+    footerGap: number;
+    footerHeight: number;
+  },
 ) {
   const columns = 15;
   const rows = Math.ceil(dayCount / columns);
-  const gap = Math.max(13, Math.round(width * 0.016));
-  const cellSize = Math.max(21, Math.round(width * 0.0317));
+  const baseGap = Math.max(14, Math.round(width * 0.018));
+  const baseCellSize = Math.max(24, Math.round(width * 0.0365));
+  const baseGridHeight = baseCellSize * rows + baseGap * (rows - 1);
+  const safeTop = scaleDeviceLength(device.lockScreenTopMargin, device.height, height);
+  const safeBottom = scaleDeviceLength(
+    device.lockScreenBottomMargin,
+    device.height,
+    height,
+  );
+  const safeHeight = Math.max(1, height - safeTop - safeBottom);
+  const maxGridHeight = Math.max(1, safeHeight - footer.footerGap - footer.footerHeight);
+  const fitScale = Math.min(1, maxGridHeight / baseGridHeight);
+  const gap = Math.max(8, Math.floor(baseGap * fitScale));
+  const availableCellHeight = Math.max(1, maxGridHeight - gap * (rows - 1));
+  const cellSize = Math.max(
+    14,
+    Math.floor(Math.min(baseCellSize * fitScale, availableCellHeight / rows)),
+  );
   const gridWidth = cellSize * columns + gap * (columns - 1);
   const gridHeight = cellSize * rows + gap * (rows - 1);
-  const groupHeight =
-    gridHeight + Math.round(height * 0.035) + Math.round(width * 0.032);
+  const groupHeight = gridHeight + footer.footerGap + footer.footerHeight;
 
   return {
     cellSize,
@@ -423,7 +471,7 @@ function createYearGrid(
     height: gridHeight,
     width: gridWidth,
     x: Math.round((width - gridWidth) / 2),
-    y: Math.round((height - groupHeight) / 2),
+    y: Math.round(safeTop + Math.max(0, (safeHeight - groupHeight) / 2)),
   };
 }
 
@@ -567,6 +615,10 @@ function escapeRegExp(value: string) {
 
 function normalizeModelName(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function scaleDeviceLength(value: number, baseLength: number, targetLength: number) {
+  return Math.round((value / baseLength) * targetLength);
 }
 
 function startOfUtcDay(date: Date) {
