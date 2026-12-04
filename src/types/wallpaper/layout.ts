@@ -22,11 +22,11 @@ export type LockScreenRegions = {
   safeZone: Rect;
 };
 
-export type GridFooterLayout = {
+export type FooterLayout = {
   y: number;
   primarySize: number;
-  lineGap: number;
   secondarySize: number;
+  lineGap: number;
   height: number;
 };
 
@@ -40,5 +40,43 @@ export type GridLayout = {
   y: number;
   width: number;
   height: number;
-  footer: GridFooterLayout;
+  footer: FooterLayout;
+};
+
+export type MonthsLayout = {
+  blocksPerRow: number;
+  blockRows: number;
+  dot: number;
+  gap: number;
+  pitch: number;
+  blockWidth: number;
+  blockHeight: number;
+  blockGapX: number;
+  blockGapY: number;
+  titleSize: number;
+  titleGap: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  footer: FooterLayout;
+};
+
+export type BlockLayout = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  footer: FooterLayout;
+};
+
+export type GridFitInput = {
+  area: Rect;
+  screenWidth: number;
+  scale: number;
+  count: number;
+  columns: number;
+  widthRatio: number;
+  dotRatio: number;
+  footerLines: number;
 };

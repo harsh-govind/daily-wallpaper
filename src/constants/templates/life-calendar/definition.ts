@@ -1,0 +1,116 @@
+import { FIELD_GROUPS } from "@/constants/templates/shared/common-fields";
+import type { FieldOption, TemplateDefinition } from "@/types/templates/definition";
+
+export const LIFE_FIELD_KEYS = {
+  birthDate: "birthDate",
+  lifespan: "lifespan",
+  unit: "unit",
+  eras: "eras",
+  educationEnd: "educationEnd",
+  retirement: "retirement",
+  primaryText: "primaryText",
+  secondaryText: "secondaryText",
+} as const;
+
+export const LIFE_TEXT_OPTIONS: FieldOption[] = [
+  { value: "percent", label: "Percent lived" },
+  { value: "units-left", label: "Weeks / months / years left" },
+  { value: "units-lived", label: "Lived so far" },
+  { value: "summers-left", label: "Summers left" },
+  { value: "weekends-left", label: "Weekends left" },
+  { value: "age", label: "Exact age" },
+  { value: "none", label: "Nothing" },
+];
+
+export const LIFE_CALENDAR_TEMPLATE: TemplateDefinition = {
+  slug: "life-calendar",
+  name: "Life Calendar",
+  tagline: "Your whole life on one screen",
+  description:
+    "Every week, month or year of a full life, with the ones you've lived filled in. Color your life eras and count the summers and weekends you have left.",
+  category: "life",
+  usesCells: true,
+  fields: [
+    {
+      key: LIFE_FIELD_KEYS.birthDate,
+      label: "Birthday",
+      group: FIELD_GROUPS.content,
+      type: "date",
+      required: true,
+      defaultValue: "",
+    },
+    {
+      key: LIFE_FIELD_KEYS.lifespan,
+      label: "Lifespan",
+      group: FIELD_GROUPS.content,
+      type: "number",
+      min: 40,
+      max: 120,
+      step: 1,
+      unit: "years",
+      defaultValue: 90,
+    },
+    {
+      key: LIFE_FIELD_KEYS.unit,
+      label: "Each dot is",
+      group: FIELD_GROUPS.layout,
+      type: "select",
+      display: "segmented",
+      options: [
+        { value: "weeks", label: "Week" },
+        { value: "months", label: "Month" },
+        { value: "years", label: "Year" },
+      ],
+      defaultValue: "months",
+    },
+    {
+      key: LIFE_FIELD_KEYS.eras,
+      label: "Color life eras",
+      group: FIELD_GROUPS.layout,
+      hint: "Childhood and education, working years, retirement.",
+      type: "toggle",
+      defaultValue: true,
+    },
+    {
+      key: LIFE_FIELD_KEYS.educationEnd,
+      label: "Education ends at",
+      group: FIELD_GROUPS.layout,
+      type: "number",
+      min: 10,
+      max: 40,
+      step: 1,
+      unit: "years",
+      defaultValue: 22,
+      showWhen: { key: LIFE_FIELD_KEYS.eras, equals: "true" },
+    },
+    {
+      key: LIFE_FIELD_KEYS.retirement,
+      label: "Retirement at",
+      group: FIELD_GROUPS.layout,
+      type: "number",
+      min: 30,
+      max: 100,
+      step: 1,
+      unit: "years",
+      defaultValue: 65,
+      showWhen: { key: LIFE_FIELD_KEYS.eras, equals: "true" },
+    },
+    {
+      key: LIFE_FIELD_KEYS.primaryText,
+      label: "Headline",
+      group: FIELD_GROUPS.text,
+      type: "select",
+      options: LIFE_TEXT_OPTIONS,
+      defaultValue: "percent",
+    },
+    {
+      key: LIFE_FIELD_KEYS.secondaryText,
+      label: "Second line",
+      group: FIELD_GROUPS.text,
+      type: "select",
+      options: LIFE_TEXT_OPTIONS,
+      defaultValue: "summers-left",
+    },
+  ],
+  sampleValues: { birthDate: "1996-05-14", palette: "sand" },
+};

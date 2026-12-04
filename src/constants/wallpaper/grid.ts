@@ -1,10 +1,15 @@
 export const GRID = {
-  columns: 15,
-  dotRatio: 0.72,
-  maxWidthRatio: 0.62,
+  defaultDotRatio: 0.72,
+  defaultWidthRatio: 0.62,
   minPitch: 2,
   todayRingRatio: 0.14,
   todayRingMin: 2,
+  monthBlockGapX: 1.6,
+  monthBlockGapY: 1.1,
+  monthTitleRatio: 0.95,
+  monthTitleMaxPt: 11,
+  monthTitleGapRatio: 0.55,
+  monthWeeks: 6,
 } as const;
 
 export const FOOTER_PT = {
@@ -12,4 +17,30 @@ export const FOOTER_PT = {
   primarySize: 15,
   lineGap: 7,
   secondarySize: 12,
+} as const;
+
+export const TEXT_AREA_PT = {
+  sideMargin: 28,
+} as const;
+
+export const TEXT_BLOCK = {
+  maxFontPt: 34,
+  minFontPt: 13,
+  lineHeight: 1.3,
+  sansCharWidth: 0.52,
+  serifCharWidth: 0.5,
+  fillRatio: 0.82,
+  eyebrowPt: 13,
+  attributionPt: 14,
+  stackGapPt: 16,
+  sizeScale: { auto: 1, large: 0.88, medium: 0.74, small: 0.6 },
+} as const;
+
+export const HERO_PT = {
+  valueSize: 120,
+  labelSize: 17,
+  eyebrowSize: 13,
+  barHeight: 10,
+  stackGap: 18,
+  blockHeight: 280,
 } as const;

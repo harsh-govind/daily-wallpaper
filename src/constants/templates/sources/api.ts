@@ -1,0 +1,18 @@
+export const SOURCE_USER_AGENT = "wallpaper-garden/1.0";
+
+export const SOURCE_REVALIDATE_SECONDS = 900;
+
+export const LEETCODE_GRAPHQL_URL = "https://leetcode.com/graphql";
+
+export const LEETCODE_CALENDAR_QUERY =
+  "query($username:String!,$year:Int){matchedUser(username:$username){userCalendar(year:$year){submissionCalendar}}}";
+
+export const OPEN_METEO_GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
+
+export const OPEN_METEO_ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive";
+
+export const OPEN_METEO_FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
+
+export const NAGER_HOLIDAYS_URL = "https://date.nager.at/api/v3/PublicHolidays";
+
+export const WIKIPEDIA_ON_THIS_DAY_URL = "https://en.wikipedia.org/api/rest_v1/feed/onthisday";

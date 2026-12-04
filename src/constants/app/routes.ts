@@ -1,11 +1,12 @@
 export const ROUTES = {
   landing: "/",
-  home: "/home",
+  templates: "/templates",
   settings: "/settings",
 } as const;
 
 export const API_ROUTES = {
-  githubWallpaperV1: "/api/templates/github/v1",
+  templatesBase: "/api/templates",
+  templateVersion: "v1",
 } as const;
 
 export const PUBLIC_ROUTES = [
@@ -13,12 +14,12 @@ export const PUBLIC_ROUTES = [
 ] as const;
 
 export const PROTECTED_ROUTES = [
-  ROUTES.home,
+  ROUTES.templates,
   ROUTES.settings,
 ] as const;
 
 export const AUTH_REDIRECTS = {
-  afterSignIn: ROUTES.home,
+  afterSignIn: ROUTES.templates,
   afterSignOut: ROUTES.landing,
   unauthenticated: ROUTES.landing,
 } as const;

@@ -3,8 +3,12 @@ import { LOCK_SCREEN_PT } from "@/constants/wallpaper/lock-screen";
 import { DEFAULT_WIDGET_PLACEMENT } from "@/constants/wallpaper/widgets";
 import type { ScreenClass } from "@/types/devices/iphone";
 import type {
+  BlockLayout,
+  FooterLayout,
+  GridFitInput,
   GridLayout,
   LockScreenRegions,
+  MonthsLayout,
   Rect,
   WidgetPlacement,
 } from "@/types/wallpaper/layout";
@@ -79,29 +83,39 @@ export function getLockScreenRegions(
   };
 }
 
-export function createGridLayout(
-  screen: ScreenClass,
-  dotCount: number,
-  widgetPlacement: WidgetPlacement = DEFAULT_WIDGET_PLACEMENT,
-): GridLayout {
-  const { scale, safeZone } = getLockScreenRegions(screen, widgetPlacement);
+export function computeFooter(scale: number, lines: number, top: number): FooterLayout {
   const px = (pt: number) => Math.round(pt * scale);
-  const columns = GRID.columns;
-  const rows = Math.max(1, Math.ceil(dotCount / columns));
-  const footerGap = px(FOOTER_PT.gapAboveFooter);
   const primarySize = px(FOOTER_PT.primarySize);
-  const lineGap = px(FOOTER_PT.lineGap);
   const secondarySize = px(FOOTER_PT.secondarySize);
-  const footerHeight = primarySize + lineGap + secondarySize;
-  const maxWidth = Math.floor(screen.pxWidth * GRID.maxWidthRatio);
-  const maxHeight = safeZone.height - footerGap - footerHeight;
-  const span = (count: number) => count - (1 - GRID.dotRatio);
+  const lineGap = px(FOOTER_PT.lineGap);
+  const textHeight =
+    lines <= 0 ? 0 : lines === 1 ? primarySize : primarySize + lineGap + secondarySize;
+  const gap = lines > 0 ? px(FOOTER_PT.gapAboveFooter) : 0;
+
+  return { y: top + gap, primarySize, secondarySize, lineGap, height: gap + textHeight };
+}
+
+export function fitDotGrid({
+  area,
+  screenWidth,
+  scale,
+  count,
+  columns,
+  widthRatio,
+  dotRatio,
+  footerLines,
+}: GridFitInput): GridLayout {
+  const rows = Math.max(1, Math.ceil(count / columns));
+  const footerHeight = computeFooter(scale, footerLines, 0).height;
+  const maxWidth = Math.min(area.width, Math.floor(screenWidth * widthRatio));
+  const maxHeight = area.height - footerHeight;
+  const span = (cells: number) => cells - (1 - dotRatio);
   let pitch = Math.floor(Math.min(maxWidth / span(columns), maxHeight / span(rows)));
-  let dot = 0;
+  let dot = pitch;
   let gap = 0;
 
   for (; pitch > GRID.minPitch; pitch -= 1) {
-    dot = Math.round(pitch * GRID.dotRatio);
+    dot = Math.max(1, Math.round(pitch * dotRatio));
     gap = pitch - dot;
 
     if (columns * pitch - gap <= maxWidth && rows * pitch - gap <= maxHeight) {
@@ -111,9 +125,8 @@ export function createGridLayout(
 
   const width = columns * pitch - gap;
   const height = rows * pitch - gap;
-  const groupHeight = height + footerGap + footerHeight;
-  const x = Math.floor((screen.pxWidth - width) / 2);
-  const y = safeZone.y + Math.floor((safeZone.height - groupHeight) / 2);
+  const x = area.x + Math.floor((area.width - width) / 2);
+  const y = area.y + Math.floor((area.height - height - footerHeight) / 2);
 
   return {
     columns,
@@ -125,13 +138,78 @@ export function createGridLayout(
     y,
     width,
     height,
-    footer: {
-      y: y + height + footerGap,
-      primarySize,
-      lineGap,
-      secondarySize,
-      height: footerHeight,
-    },
+    footer: computeFooter(scale, footerLines, y + height),
+  };
+}
+
+export function fitMonthsGrid({
+  area,
+  screenWidth,
+  scale,
+  count,
+  widthRatio,
+  dotRatio,
+  footerLines,
+}: Omit<GridFitInput, "columns">): MonthsLayout {
+  const blocksPerRow = count <= 1 ? 1 : count <= 4 ? 2 : 3;
+  const blockRows = Math.ceil(count / blocksPerRow);
+  const footerHeight = computeFooter(scale, footerLines, 0).height;
+  const maxWidth = Math.min(area.width, Math.floor(screenWidth * Math.max(widthRatio, 0.7)));
+  const maxHeight = area.height - footerHeight;
+  const measure = (pitch: number) => {
+    const dot = Math.max(1, Math.round(pitch * dotRatio));
+    const gap = pitch - dot;
+    const titleSize = Math.min(Math.round(pitch * GRID.monthTitleRatio), Math.round(GRID.monthTitleMaxPt * scale));
+    const titleGap = Math.round(pitch * GRID.monthTitleGapRatio);
+    const blockWidth = 7 * pitch - gap;
+    const blockHeight = titleSize + titleGap + GRID.monthWeeks * pitch - gap;
+    const blockGapX = Math.round(pitch * GRID.monthBlockGapX);
+    const blockGapY = Math.round(pitch * GRID.monthBlockGapY);
+    const width = blocksPerRow * blockWidth + (blocksPerRow - 1) * blockGapX;
+    const height = blockRows * blockHeight + (blockRows - 1) * blockGapY;
+
+    return { dot, gap, titleSize, titleGap, blockWidth, blockHeight, blockGapX, blockGapY, width, height };
+  };
+  let pitch = Math.floor(maxWidth / (blocksPerRow * 7));
+  let size = measure(pitch);
+
+  while (pitch > GRID.minPitch && (size.width > maxWidth || size.height > maxHeight)) {
+    pitch -= 1;
+    size = measure(pitch);
+  }
+
+  const x = area.x + Math.floor((area.width - size.width) / 2);
+  const y = area.y + Math.floor((area.height - size.height - footerHeight) / 2);
+
+  return {
+    blocksPerRow,
+    blockRows,
+    pitch,
+    ...size,
+    x,
+    y,
+    footer: computeFooter(scale, footerLines, y + size.height),
+  };
+}
+
+export function fitBlock(
+  area: Rect,
+  scale: number,
+  contentHeight: number,
+  footerLines: number,
+  sideMarginPt: number,
+): BlockLayout {
+  const margin = Math.round(sideMarginPt * scale);
+  const footerHeight = computeFooter(scale, footerLines, 0).height;
+  const height = Math.min(contentHeight, area.height - footerHeight);
+  const y = area.y + Math.floor((area.height - height - footerHeight) / 2);
+
+  return {
+    x: area.x + margin,
+    y,
+    width: area.width - margin * 2,
+    height,
+    footer: computeFooter(scale, footerLines, y + height),
   };
 }
 

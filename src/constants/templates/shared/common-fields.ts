@@ -1,0 +1,147 @@
+import { DEFAULT_MODEL_ID, IPHONE_MODELS } from "@/constants/devices/iphone";
+import { DEFAULT_PALETTE_ID, PALETTES } from "@/constants/wallpaper/palettes";
+import { DEFAULT_WIDGET_PLACEMENT, WIDGET_PLACEMENTS } from "@/constants/wallpaper/widgets";
+import type { TemplateField } from "@/types/templates/definition";
+
+export const FIELD_GROUPS = {
+  content: "Content",
+  range: "Range",
+  layout: "Layout",
+  text: "Text",
+  style: "Style",
+  device: "Device",
+} as const;
+
+export const COMMON_FIELD_KEYS = {
+  model: "model",
+  widgets: "widgets",
+  palette: "palette",
+  customColors: "customColors",
+  accent: "accent",
+  background: "background",
+  shape: "shape",
+  today: "today",
+  footer: "footer",
+  gridWidth: "gridWidth",
+  dotSize: "dotSize",
+} as const;
+
+export const DEVICE_FIELDS: TemplateField[] = [
+  {
+    key: COMMON_FIELD_KEYS.model,
+    label: "iPhone",
+    group: FIELD_GROUPS.device,
+    type: "select",
+    options: IPHONE_MODELS.map((device) => ({ value: device.id, label: device.label })),
+    defaultValue: DEFAULT_MODEL_ID,
+  },
+  {
+    key: COMMON_FIELD_KEYS.widgets,
+    label: "Lock screen widgets",
+    group: FIELD_GROUPS.device,
+    hint: "Content moves to stay clear of your widget row.",
+    type: "select",
+    display: "segmented",
+    options: WIDGET_PLACEMENTS.map((option) => ({ value: option.id, label: option.label })),
+    defaultValue: DEFAULT_WIDGET_PLACEMENT,
+  },
+];
+
+export const STYLE_FIELDS: TemplateField[] = [
+  {
+    key: COMMON_FIELD_KEYS.palette,
+    label: "Palette",
+    group: FIELD_GROUPS.style,
+    type: "select",
+    display: "palette",
+    options: PALETTES.map((palette) => ({ value: palette.id, label: palette.label })),
+    defaultValue: DEFAULT_PALETTE_ID,
+  },
+  {
+    key: COMMON_FIELD_KEYS.customColors,
+    label: "Custom colors",
+    group: FIELD_GROUPS.style,
+    type: "toggle",
+    defaultValue: false,
+  },
+  {
+    key: COMMON_FIELD_KEYS.accent,
+    label: "Accent",
+    group: FIELD_GROUPS.style,
+    type: "color",
+    defaultValue: "#39d353",
+    showWhen: { key: COMMON_FIELD_KEYS.customColors, equals: "true" },
+  },
+  {
+    key: COMMON_FIELD_KEYS.background,
+    label: "Background",
+    group: FIELD_GROUPS.style,
+    type: "color",
+    defaultValue: "#000000",
+    showWhen: { key: COMMON_FIELD_KEYS.customColors, equals: "true" },
+  },
+];
+
+export const CELL_STYLE_FIELDS: TemplateField[] = [
+  {
+    key: COMMON_FIELD_KEYS.shape,
+    label: "Shape",
+    group: FIELD_GROUPS.style,
+    type: "select",
+    display: "segmented",
+    options: [
+      { value: "circle", label: "Circle" },
+      { value: "rounded", label: "Rounded" },
+      { value: "square", label: "Square" },
+      { value: "diamond", label: "Diamond" },
+      { value: "ring", label: "Ring" },
+    ],
+    defaultValue: "circle",
+  },
+  {
+    key: COMMON_FIELD_KEYS.today,
+    label: "Today marker",
+    group: FIELD_GROUPS.style,
+    type: "select",
+    display: "segmented",
+    options: [
+      { value: "ring", label: "Ring" },
+      { value: "glow", label: "Glow" },
+      { value: "none", label: "None" },
+    ],
+    defaultValue: "ring",
+  },
+  {
+    key: COMMON_FIELD_KEYS.gridWidth,
+    label: "Grid width",
+    group: FIELD_GROUPS.style,
+    type: "number",
+    min: 40,
+    max: 90,
+    step: 1,
+    unit: "%",
+    defaultValue: 62,
+  },
+  {
+    key: COMMON_FIELD_KEYS.dotSize,
+    label: "Dot size",
+    group: FIELD_GROUPS.style,
+    hint: "Share of each cell filled by the dot.",
+    type: "number",
+    min: 40,
+    max: 100,
+    step: 1,
+    unit: "%",
+    defaultValue: 72,
+  },
+];
+
+export const FOOTER_FIELDS: TemplateField[] = [
+  {
+    key: COMMON_FIELD_KEYS.footer,
+    label: "Show stats text",
+    group: FIELD_GROUPS.text,
+    type: "toggle",
+    defaultValue: true,
+  },
+];

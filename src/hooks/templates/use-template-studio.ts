@@ -1,0 +1,164 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+
+import { IPHONE_MODELS } from "@/constants/devices/iphone";
+import { COMMON_FIELD_KEYS } from "@/constants/templates/shared/common-fields";
+import { PREVIEW_DEBOUNCE_MS, STUDIO_MESSAGES } from "@/constants/templates/studio";
+import { templateImagePath } from "@/lib/app/routes";
+import { saveFile } from "@/lib/browser/download";
+import { detectIphoneModel, findIphoneModel } from "@/lib/devices/iphone";
+import {
+  defaultOptionValues,
+  isFieldVisible,
+  missingRequiredField,
+  parseOptionValues,
+  serializeOptionValues,
+} from "@/lib/templates/options";
+import { findTemplateDefinition, templateFields } from "@/lib/templates/registry";
+import { readStoredValues, saveStoredValues } from "@/lib/templates/storage";
+import { buildTemplateQuery, groupFields } from "@/lib/templates/studio";
+import { currentTimeZone, todayInTimeZone } from "@/lib/utils/date";
+import { parseWidgetPlacement } from "@/lib/wallpaper/options";
+import type { OptionValue, OptionValues } from "@/types/templates/definition";
+import type { RenderedWallpaper, StudioStatus, TemplateApiError } from "@/types/templates/studio";
+
+function initialValues(slug: string): OptionValues {
+  const definition = findTemplateDefinition(slug);
+
+  if (!definition) {
+    return {};
+  }
+
+  const fields = templateFields(definition);
+  const todayKey = todayInTimeZone(currentTimeZone());
+  const detected = detectIphoneModel();
+  const stored = readStoredValues(slug);
+  const seeded = {
+    ...(detected ? { [COMMON_FIELD_KEYS.model]: detected.id } : {}),
+    ...stored,
+  };
+
+  return parseOptionValues(fields, new URLSearchParams(serializeOptionValues(seeded)), todayKey);
+}
+
+export function useTemplateStudio(slug: string) {
+  const definition = findTemplateDefinition(slug);
+  const fields = useMemo(() => (definition ? templateFields(definition) : []), [definition]);
+  const [timeZone] = useState(currentTimeZone);
+  const defaults = useMemo(() => defaultOptionValues(fields, todayInTimeZone(timeZone)), [fields, timeZone]);
+  const [values, setValues] = useState<OptionValues>(() => initialValues(slug));
+  const [status, setStatus] = useState<StudioStatus>("loading");
+  const [error, setError] = useState<string | null>(null);
+  const [rendered, setRendered] = useState<RenderedWallpaper | null>(null);
+  const requestId = useRef(0);
+
+  const visibleFields = useMemo(() => fields.filter((field) => isFieldVisible(field, values)), [fields, values]);
+  const groups = useMemo(() => groupFields(visibleFields), [visibleFields]);
+  const missing = missingRequiredField(fields, values);
+  const device = findIphoneModel(String(values[COMMON_FIELD_KEYS.model])) ?? IPHONE_MODELS[0];
+  const widgets = parseWidgetPlacement(String(values[COMMON_FIELD_KEYS.widgets]));
+  const query = useMemo(
+    () => buildTemplateQuery(fields, values, defaults, timeZone).toString(),
+    [fields, values, defaults, timeZone],
+  );
+
+  useEffect(() => {
+    saveStoredValues(slug, values);
+  }, [slug, values]);
+
+  useEffect(
+    () => () => {
+      if (rendered) {
+        URL.revokeObjectURL(rendered.url);
+      }
+    },
+    [rendered],
+  );
+
+  useEffect(() => {
+    if (!definition || missing) {
+      return;
+    }
+
+    const id = ++requestId.current;
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      setStatus("loading");
+
+      try {
+        const response = await fetch(templateImagePath(slug, new URLSearchParams(query)), {
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          const body: TemplateApiError | null = await response.json().catch(() => null);
+          throw new Error(body?.error ?? STUDIO_MESSAGES.generationFailed);
+        }
+
+        const blob = await response.blob();
+
+        if (id !== requestId.current) {
+          return;
+        }
+
+        setRendered({
+          url: URL.createObjectURL(blob),
+          blob,
+          fileName: `${slug}-${device.id}.png`,
+          device,
+          widgets,
+        });
+        setError(null);
+        setStatus("idle");
+      } catch (caught) {
+        if (controller.signal.aborted || id !== requestId.current) {
+          return;
+        }
+
+        setStatus("error");
+        setError(caught instanceof Error ? caught.message : STUDIO_MESSAGES.unknown);
+      }
+    }, PREVIEW_DEBOUNCE_MS);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [definition, missing, slug, query, device, widgets]);
+
+  function setValue(key: string, value: OptionValue) {
+    setValues((current) => ({ ...current, [key]: value }));
+  }
+
+  function reset() {
+    setValues(defaults);
+  }
+
+  async function download() {
+    if (rendered) {
+      await saveFile(rendered.blob, rendered.fileName);
+    }
+  }
+
+  const shareUrl =
+    typeof window === "undefined" || missing
+      ? null
+      : `${window.location.origin}${templateImagePath(slug, new URLSearchParams(query))}`;
+
+  return {
+    definition,
+    groups,
+    values,
+    setValue,
+    reset,
+    device,
+    widgets,
+    missing,
+    status: missing ? "idle" : status,
+    error: missing ? null : error,
+    rendered,
+    download,
+    shareUrl,
+  };
+}

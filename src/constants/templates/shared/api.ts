@@ -1,0 +1,24 @@
+export const TEMPLATE_QUERY_KEYS = {
+  timeZone: "tz",
+  sample: "sample",
+  debug: "debug",
+  download: "download",
+  size: "size",
+} as const;
+
+export const TEMPLATE_CACHE_CONTROL = "public, max-age=300, s-maxage=900";
+
+export const THUMBNAIL_CACHE_CONTROL = "public, max-age=3600, s-maxage=86400";
+
+export const TEMPLATE_ERRORS = {
+  unknownTemplate: "Unknown template.",
+  unsupportedModel: "Unsupported iPhone model.",
+  missingField: (label: string) => `${label} is required.`,
+  generationFailed: "Could not generate the wallpaper.",
+  unknown: "Something went wrong.",
+} as const;
+
+export const THUMBNAIL_QUERY = {
+  [TEMPLATE_QUERY_KEYS.sample]: "1",
+  [TEMPLATE_QUERY_KEYS.size]: "thumb",
+} as const;
