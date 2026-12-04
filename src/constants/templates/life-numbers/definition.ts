@@ -13,7 +13,6 @@ export const LIFE_NUMBERS_TEMPLATE: TemplateDefinition = {
   description:
     "Your life so far as big, quiet numbers that tick up every day: days lived, sunrises, full moons, distance travelled around the sun, and the next round-number day to celebrate.",
   category: "life",
-  isNew: true,
   usesCells: false,
   fields: [
     {

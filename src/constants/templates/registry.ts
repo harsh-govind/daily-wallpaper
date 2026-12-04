@@ -1,3 +1,11 @@
+import { TIME_TOGETHER_TEMPLATE } from "@/constants/templates/time-together/definition";
+import { BIRTHDAYS_TEMPLATE } from "@/constants/templates/birthdays/definition";
+import { GOAL_PACE_TEMPLATE } from "@/constants/templates/goal-pace/definition";
+import { TEAM_HOURS_TEMPLATE } from "@/constants/templates/team-hours/definition";
+import { WEEK_AHEAD_TEMPLATE } from "@/constants/templates/week-ahead/definition";
+import { AIR_QUALITY_TEMPLATE } from "@/constants/templates/air-quality/definition";
+import { SKY_CALENDAR_TEMPLATE } from "@/constants/templates/sky-calendar/definition";
+import { AURORA_TEMPLATE } from "@/constants/templates/aurora/definition";
 import { MONTH_CALENDAR_TEMPLATE } from "@/constants/templates/month-calendar/definition";
 import { PREGNANCY_TEMPLATE } from "@/constants/templates/pregnancy/definition";
 import { STREAK_TEMPLATE } from "@/constants/templates/streak/definition";
@@ -21,18 +29,26 @@ import type { TemplateDefinition } from "@/types/templates/definition";
 export const TEMPLATE_DEFINITIONS: TemplateDefinition[] = [
   LIFE_CALENDAR_TEMPLATE,
   LIFE_NUMBERS_TEMPLATE,
+  TIME_TOGETHER_TEMPLATE,
+  BIRTHDAYS_TEMPLATE,
   YEAR_PROGRESS_TEMPLATE,
   GITHUB_TEMPLATE,
   DEV_ACTIVITY_TEMPLATE,
+  WEEK_AHEAD_TEMPLATE,
+  AIR_QUALITY_TEMPLATE,
   DAY_PROGRESS_TEMPLATE,
   PREGNANCY_TEMPLATE,
   STREAK_TEMPLATE,
+  GOAL_PACE_TEMPLATE,
   COUNTDOWN_TEMPLATE,
   MONTH_CALENDAR_TEMPLATE,
+  TEAM_HOURS_TEMPLATE,
   QUOTES_TEMPLATE,
   MOON_TEMPLATE,
+  SKY_CALENDAR_TEMPLATE,
   DAYLIGHT_TEMPLATE,
   SUN_DIAL_TEMPLATE,
+  AURORA_TEMPLATE,
   TEMPERATURE_TEMPLATE,
   SOLAR_TERMS_TEMPLATE,
   ON_THIS_DAY_TEMPLATE,

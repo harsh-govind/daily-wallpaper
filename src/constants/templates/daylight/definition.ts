@@ -14,7 +14,6 @@ export const DAYLIGHT_TEMPLATE: TemplateDefinition = {
   description:
     "A year of daylight for your city: each day a sliver from sunrise to sunset, so you can see the days stretch and shrink. Today's times and the change since yesterday are underneath.",
   category: "sky",
-  isNew: true,
   usesCells: false,
   fields: [
     ...locationFields(""),

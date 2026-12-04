@@ -16,7 +16,6 @@ export const PREGNANCY_TEMPLATE: TemplateDefinition = {
   description:
     "Every week (or day) of your pregnancy from your due date, shaded by trimester, with this week's number and how big the baby is right now.",
   category: "life",
-  isNew: true,
   usesCells: true,
   fields: [
     {

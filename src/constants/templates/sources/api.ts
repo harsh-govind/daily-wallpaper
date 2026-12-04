@@ -16,3 +16,7 @@ export const OPEN_METEO_FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 export const NAGER_HOLIDAYS_URL = "https://date.nager.at/api/v3/PublicHolidays";
 
 export const WIKIPEDIA_ON_THIS_DAY_URL = "https://en.wikipedia.org/api/rest_v1/feed/onthisday";
+
+export const OPEN_METEO_AIR_QUALITY_URL = "https://air-quality-api.open-meteo.com/v1/air-quality";
+
+export const SWPC_KP_FORECAST_URL = "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json";

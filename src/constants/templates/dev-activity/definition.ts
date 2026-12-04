@@ -38,7 +38,6 @@ export const DEV_ACTIVITY_TEMPLATE: TemplateDefinition = {
   description:
     "Every place you ship code, merged into a single activity heatmap. Add any mix of GitHub, GitLab, LeetCode and Codeforces accounts.",
   category: "data",
-  isNew: true,
   usesCells: true,
   fields: [
     ...USERNAME_FIELDS,

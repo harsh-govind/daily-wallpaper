@@ -1,3 +1,11 @@
+import { TIME_TOGETHER_SERVER_MODULE } from "@/services/templates/time-together/generate";
+import { BIRTHDAYS_SERVER_MODULE } from "@/services/templates/birthdays/generate";
+import { GOAL_PACE_SERVER_MODULE } from "@/services/templates/goal-pace/generate";
+import { TEAM_HOURS_SERVER_MODULE } from "@/services/templates/team-hours/generate";
+import { WEEK_AHEAD_SERVER_MODULE } from "@/services/templates/week-ahead/generate";
+import { AIR_QUALITY_SERVER_MODULE } from "@/services/templates/air-quality/generate";
+import { SKY_CALENDAR_SERVER_MODULE } from "@/services/templates/sky-calendar/generate";
+import { AURORA_SERVER_MODULE } from "@/services/templates/aurora/generate";
 import { MONTH_CALENDAR_SERVER_MODULE } from "@/services/templates/month-calendar/generate";
 import { PREGNANCY_SERVER_MODULE } from "@/services/templates/pregnancy/generate";
 import { STREAK_SERVER_MODULE } from "@/services/templates/streak/generate";
@@ -37,4 +45,12 @@ export const TEMPLATE_SERVER_MODULES: Record<string, TemplateServerModule> = {
   "life-numbers": LIFE_NUMBERS_SERVER_MODULE,
   "sun-dial": SUN_DIAL_SERVER_MODULE,
   "daily-pattern": DAILY_PATTERN_SERVER_MODULE,
+  "time-together": TIME_TOGETHER_SERVER_MODULE,
+  "birthdays": BIRTHDAYS_SERVER_MODULE,
+  "goal-pace": GOAL_PACE_SERVER_MODULE,
+  "team-hours": TEAM_HOURS_SERVER_MODULE,
+  "week-ahead": WEEK_AHEAD_SERVER_MODULE,
+  "air-quality": AIR_QUALITY_SERVER_MODULE,
+  "sky-calendar": SKY_CALENDAR_SERVER_MODULE,
+  "aurora": AURORA_SERVER_MODULE,
 };

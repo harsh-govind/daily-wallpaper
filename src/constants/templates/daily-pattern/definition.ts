@@ -16,7 +16,6 @@ export const DAILY_PATTERN_TEMPLATE: TemplateDefinition = {
   description:
     "A pattern grown from today's date, so your lock screen is different every day but the same all day. Truchet arcs, a maze, scattered dots or folded triangles, in your colors.",
   category: "art",
-  isNew: true,
   usesCells: false,
   fields: [
     {

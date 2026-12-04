@@ -15,7 +15,6 @@ export const SUN_DIAL_TEMPLATE: TemplateDefinition = {
   description:
     "A 24-hour dial of today in your city: night, twilight, golden hour and daylight as arcs, with sunrise, sunset and day length. Midnight sits at the bottom, noon at the top.",
   category: "sky",
-  isNew: true,
   usesCells: false,
   fields: [
     ...locationFields(""),

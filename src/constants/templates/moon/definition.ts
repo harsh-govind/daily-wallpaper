@@ -15,7 +15,6 @@ export const MOON_TEMPLATE: TemplateDefinition = {
   description:
     "The moon's phase for every day of the month or year, drawn as it will look from your hemisphere. Includes today's illumination and days to the next full moon.",
   category: "sky",
-  isNew: true,
   usesCells: true,
   fields: [
     {

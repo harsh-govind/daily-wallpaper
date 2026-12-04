@@ -14,7 +14,6 @@ export const ON_THIS_DAY_TEMPLATE: TemplateDefinition = {
   description:
     "Something that happened on today's date, pulled fresh from Wikipedia every day. Pick events or births and how far back in time to look.",
   category: "words",
-  isNew: true,
   usesCells: false,
   fields: [
     {

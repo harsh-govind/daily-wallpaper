@@ -22,10 +22,14 @@ export function isValidTimeZone(timeZone: string | null | undefined): timeZone i
 }
 
 export function todayInTimeZone(timeZone: string | null | undefined): string {
+  return dateKeyInTimeZone(new Date(), timeZone);
+}
+
+export function dateKeyInTimeZone(date: Date, timeZone: string | null | undefined): string {
   return new Intl.DateTimeFormat("en-CA", {
     ...DATE_KEY_FORMAT,
     timeZone: isValidTimeZone(timeZone) ? timeZone : "UTC",
-  }).format(new Date());
+  }).format(date);
 }
 
 export function currentTimeZone() {

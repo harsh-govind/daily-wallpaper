@@ -15,7 +15,6 @@ export const STREAK_TEMPLATE: TemplateDefinition = {
   description:
     "For sobriety, a habit or a quit: count the days since you began and watch them fill toward the next milestone: 7, 30, 90, 180, a year, 1,000 days and beyond.",
   category: "life",
-  isNew: true,
   usesCells: true,
   fields: [
     {

@@ -14,3 +14,7 @@ export function julianDayAtNoon(dateKey: string) {
 export function normalizeDegrees(value: number) {
   return ((value % 360) + 360) % 360;
 }
+
+export function dateFromJulian(julian: number) {
+  return new Date((julian - JULIAN_UNIX_EPOCH) * 86_400_000);
+}

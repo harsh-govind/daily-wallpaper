@@ -16,7 +16,6 @@ export const DAY_PROGRESS_TEMPLATE: TemplateDefinition = {
   description:
     "Your day as hours, half hours or quarter hours, with your sleeping hours dimmed or hidden. Pair it with an hourly Shortcut automation to watch it fill.",
   category: "time",
-  isNew: true,
   usesCells: true,
   fields: [
     {

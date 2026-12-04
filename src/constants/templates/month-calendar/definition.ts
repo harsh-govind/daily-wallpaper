@@ -21,7 +21,6 @@ export const MONTH_CALENDAR_TEMPLATE: TemplateDefinition = {
   description:
     "A calm month view with day numbers, your own events and public holidays highlighted, and the next thing coming up written underneath.",
   category: "time",
-  isNew: true,
   usesCells: true,
   fields: [
     {

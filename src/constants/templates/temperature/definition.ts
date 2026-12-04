@@ -16,7 +16,6 @@ export const TEMPERATURE_TEMPLATE: TemplateDefinition = {
   description:
     "Every day this year colored by your city's average temperature, from coldest blue to hottest red, plus the next two weeks of forecast.",
   category: "data",
-  isNew: true,
   usesCells: true,
   fields: [
     ...locationFields(""),

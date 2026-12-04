@@ -3,7 +3,11 @@ import { DEG, julianDayAtNoon, normalizeDegrees } from "@/lib/astronomy/julian";
 import type { SunTimes } from "@/types/astronomy/sun";
 
 function solarCoordinates(dateKey: string) {
-  const n = julianDayAtNoon(dateKey) - J2000;
+  return solarCoordinatesAt(julianDayAtNoon(dateKey));
+}
+
+function solarCoordinatesAt(julian: number) {
+  const n = julian - J2000;
   const meanLongitude = normalizeDegrees(280.46 + 0.9856474 * n);
   const meanAnomaly = normalizeDegrees(357.528 + 0.9856003 * n) * DEG;
   const eclipticLongitude = normalizeDegrees(
@@ -21,6 +25,10 @@ function solarCoordinates(dateKey: string) {
   if (equationOfTime < -20) equationOfTime += 1440;
 
   return { eclipticLongitude, declination, equationOfTime };
+}
+
+export function solarLongitudeAt(julian: number) {
+  return solarCoordinatesAt(julian).eclipticLongitude;
 }
 
 export function solarLongitude(dateKey: string) {

@@ -12,7 +12,6 @@ export const SOLAR_TERMS_TEMPLATE: TemplateDefinition = {
   description:
     "The East Asian calendar splits the year into 24 solar terms of about 15 days, set by the sun's position. Each row is one term, and today's sits in the current one.",
   category: "sky",
-  isNew: true,
   usesCells: true,
   fields: [
     {
