@@ -12,9 +12,9 @@ import {
   useMemo,
 } from "react";
 
-import { AUTH_REDIRECTS } from "@/constants/routes";
-import type { AuthContextValue } from "@/types/auth";
-import type { AuthProviderProps } from "@/types/components";
+import { AUTH_REDIRECTS } from "@/constants/app/routes";
+import type { AuthContextValue } from "@/types/auth/session";
+import type { AuthProviderProps } from "@/types/components/common";
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 

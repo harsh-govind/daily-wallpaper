@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
 
 import { AppProvider } from "@/components/providers/app-provider";
-import type { RootLayoutProps } from "@/types/components";
+import type { RootLayoutProps } from "@/types/components/common";
 
 import "./globals.css";
 

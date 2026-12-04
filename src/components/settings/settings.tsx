@@ -1,7 +1,7 @@
 "use client";
 
 import { LogoutButton } from "@/components/settings/logout-button";
-import { useAuth } from "@/hooks/use-auth";
+import { useAuth } from "@/hooks/auth/use-auth";
 
 export function Settings() {
     const { user } = useAuth();

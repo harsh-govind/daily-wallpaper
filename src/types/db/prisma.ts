@@ -1,6 +1,6 @@
 import type { PrismaAdapter } from "@auth/prisma-adapter";
 
-import type { PrismaClient } from "../../prisma/generated/client";
+import type { PrismaClient } from "../../../prisma/generated/client";
 
 export type PrismaAdapterClient = Parameters<typeof PrismaAdapter>[0];
 

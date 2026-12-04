@@ -1,7 +1,7 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 
-import { PrismaClient } from "../../prisma/generated/client";
-import type { PrismaGlobal } from "@/types/prisma";
+import { PrismaClient } from "../../../prisma/generated/client";
+import type { PrismaGlobal } from "@/types/db/prisma";
 
 const globalForPrisma = globalThis as PrismaGlobal;
 

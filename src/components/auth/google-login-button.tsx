@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/hooks/use-auth";
+import { useAuth } from "@/hooks/auth/use-auth";
 
 export function GoogleLoginButton() {
   const { isLoading: isAuthLoading, signInWithGoogle } = useAuth();

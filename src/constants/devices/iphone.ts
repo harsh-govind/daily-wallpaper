@@ -1,19 +1,4 @@
-
-export type ScreenClass = {
-  ptWidth: number;
-  ptHeight: number;
-  pxWidth: number;
-  pxHeight: number;
-  safeTop: number;
-  safeBottom: number;
-  cutout: "dynamicIsland" | "notch" | "none";
-};
-
-export type IphoneModel = ScreenClass & {
-  id: string;
-  label: string;
-  year: number;
-};
+import type { IphoneModel, ScreenClass } from "@/types/devices/iphone";
 
 const SCREENS = {
   se: { ptWidth: 375, ptHeight: 667, pxWidth: 750, pxHeight: 1334, safeTop: 20, safeBottom: 0, cutout: "none" },
@@ -72,17 +57,3 @@ export const IPHONE_MODELS: IphoneModel[] = [
 ];
 
 export const DEFAULT_MODEL_ID = "iphone16pro";
-
-const MODELS_BY_ID = new Map(IPHONE_MODELS.map((device) => [device.id, device]));
-
-export function normalizeModelId(value: string) {
-  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
-}
-
-export function findIphoneModel(value: string | null | undefined): IphoneModel | null {
-  if (!value) {
-    return null;
-  }
-
-  return MODELS_BY_ID.get(normalizeModelId(value)) ?? null;
-}

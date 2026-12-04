@@ -1,13 +1,4 @@
-export type WallpaperTheme = {
-  id: string;
-  label: string;
-  background: string;
-  levels: readonly [string, string, string, string, string];
-  future: string;
-  today: string;
-  text: string;
-  mutedText: string;
-};
+import type { WallpaperTheme } from "@/types/wallpaper/theme";
 
 export const THEMES: WallpaperTheme[] = [
   {
@@ -53,7 +44,3 @@ export const THEMES: WallpaperTheme[] = [
 ];
 
 export const DEFAULT_THEME_ID = "github";
-
-export function findTheme(id: string | null | undefined): WallpaperTheme {
-  return THEMES.find((theme) => theme.id === id) ?? THEMES[0];
-}

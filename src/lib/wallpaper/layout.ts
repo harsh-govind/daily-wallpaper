@@ -1,134 +1,75 @@
-import type { ScreenClass } from "./devices";
-
-export const LOCK_SCREEN_PT = {
-  dateTop: 57,
-  dateHeight: 22,
-  clockTop: 95,
-  clockBottom: 174,
-  widgetsTop: 186,
-  widgetsBottom: 258,
-  controlsBottom: 24,
-  controlsHeight: 50,
-  controlsInset: 79,
-  bottomWidgetsGap: 22,
-  bottomWidgetsHeight: 76,
-} as const;
-
-export type WidgetPlacement = "top" | "none" | "bottom";
-
-export const WIDGET_PLACEMENTS: { id: WidgetPlacement; label: string }[] = [
-  { id: "top", label: "Under clock" },
-  { id: "none", label: "No widgets" },
-  { id: "bottom", label: "Bottom (iOS 26)" },
-];
-
-export function parseWidgetPlacement(value: string | null | undefined): WidgetPlacement {
-  return value === "none" || value === "bottom" ? value : "top";
-}
-
-const CLEARANCE_TOP_PT = 20;
-const CLEARANCE_BOTTOM_PT = 18;
-
-const MAX_GRID_WIDTH_RATIO = 0.62;
-const DOT_RATIO = 0.72;
-
-export const GRID_COLUMNS = 15;
-
-const FOOTER_PT = {
-  gapAboveFooter: 20,
-  primarySize: 15,
-  lineGap: 7,
-  secondarySize: 12,
-} as const;
-
-export type Rect = { x: number; y: number; width: number; height: number };
-
-export type LockScreenRegions = {
-  scale: number;
-  date: Rect;
-  clock: Rect;
-  widgets: Rect | null;
-  flashlight: Rect;
-  camera: Rect;
-  safeZone: Rect;
-};
-
-export type GridLayout = {
-  columns: number;
-  rows: number;
-  dot: number;
-  gap: number;
-  pitch: number;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  footer: {
-    y: number;
-    primarySize: number;
-    lineGap: number;
-    secondarySize: number;
-    height: number;
-  };
-};
+import { FOOTER_PT, GRID } from "@/constants/wallpaper/grid";
+import { LOCK_SCREEN_PT } from "@/constants/wallpaper/lock-screen";
+import { DEFAULT_WIDGET_PLACEMENT } from "@/constants/wallpaper/widgets";
+import type { ScreenClass } from "@/types/devices/iphone";
+import type {
+  GridLayout,
+  LockScreenRegions,
+  Rect,
+  WidgetPlacement,
+} from "@/types/wallpaper/layout";
 
 export function getLockScreenRegions(
   screen: ScreenClass,
-  widgetPlacement: WidgetPlacement = "top",
+  widgetPlacement: WidgetPlacement = DEFAULT_WIDGET_PLACEMENT,
 ): LockScreenRegions {
   const scale = screen.pxWidth / screen.ptWidth;
   const px = (pt: number) => Math.round(pt * scale);
   const top = screen.safeTop;
   const bottom = screen.ptHeight - screen.safeBottom;
+  const maxContentWidth = screen.ptWidth - LOCK_SCREEN_PT.sideMargin * 2;
   const centered = (widthPt: number, topPt: number, heightPt: number): Rect => ({
     x: px((screen.ptWidth - widthPt) / 2),
     y: px(topPt),
     width: px(widthPt),
     height: px(heightPt),
   });
-  const controlsTop = bottom - LOCK_SCREEN_PT.controlsBottom - LOCK_SCREEN_PT.controlsHeight;
-  const controlSize = LOCK_SCREEN_PT.controlsHeight;
-  const widgetWidth = Math.min(316, screen.ptWidth - 60);
+  const square = (centerXPt: number, topPt: number, sizePt: number): Rect => ({
+    x: px(centerXPt - sizePt / 2),
+    y: px(topPt),
+    width: px(sizePt),
+    height: px(sizePt),
+  });
+  const controlsTop = bottom - LOCK_SCREEN_PT.controlsBottom - LOCK_SCREEN_PT.controlsSize;
+  const widgetWidth = Math.min(LOCK_SCREEN_PT.widgetsMaxWidth, maxContentWidth);
   const bottomWidgetsTop =
     controlsTop - LOCK_SCREEN_PT.bottomWidgetsGap - LOCK_SCREEN_PT.bottomWidgetsHeight;
   const safeTopPt =
     top +
     (widgetPlacement === "top" ? LOCK_SCREEN_PT.widgetsBottom : LOCK_SCREEN_PT.clockBottom) +
-    CLEARANCE_TOP_PT;
+    LOCK_SCREEN_PT.clearanceTop;
   const safeBottomPt =
-    (widgetPlacement === "bottom" ? bottomWidgetsTop : controlsTop) - CLEARANCE_BOTTOM_PT;
-  const widgets =
-    widgetPlacement === "top"
-      ? centered(
-          widgetWidth,
-          top + LOCK_SCREEN_PT.widgetsTop,
-          LOCK_SCREEN_PT.widgetsBottom - LOCK_SCREEN_PT.widgetsTop,
-        )
-      : widgetPlacement === "bottom"
-        ? centered(widgetWidth, bottomWidgetsTop, LOCK_SCREEN_PT.bottomWidgetsHeight)
-        : null;
+    (widgetPlacement === "bottom" ? bottomWidgetsTop : controlsTop) -
+    LOCK_SCREEN_PT.clearanceBottom;
+  const widgetRects: Record<WidgetPlacement, Rect | null> = {
+    top: centered(
+      widgetWidth,
+      top + LOCK_SCREEN_PT.widgetsTop,
+      LOCK_SCREEN_PT.widgetsBottom - LOCK_SCREEN_PT.widgetsTop,
+    ),
+    bottom: centered(widgetWidth, bottomWidgetsTop, LOCK_SCREEN_PT.bottomWidgetsHeight),
+    none: null,
+  };
 
   return {
     scale,
-    date: centered(200, top + LOCK_SCREEN_PT.dateTop, LOCK_SCREEN_PT.dateHeight),
+    date: centered(
+      LOCK_SCREEN_PT.dateWidth,
+      top + LOCK_SCREEN_PT.dateTop,
+      LOCK_SCREEN_PT.dateHeight,
+    ),
     clock: centered(
-      Math.min(300, screen.ptWidth - 60),
+      Math.min(LOCK_SCREEN_PT.clockMaxWidth, maxContentWidth),
       top + LOCK_SCREEN_PT.clockTop,
       LOCK_SCREEN_PT.clockBottom - LOCK_SCREEN_PT.clockTop,
     ),
-    widgets,
-    flashlight: {
-      x: px(LOCK_SCREEN_PT.controlsInset - controlSize / 2),
-      y: px(controlsTop),
-      width: px(controlSize),
-      height: px(controlSize),
-    },
-    camera: {
-      x: px(screen.ptWidth - LOCK_SCREEN_PT.controlsInset - controlSize / 2),
-      y: px(controlsTop),
-      width: px(controlSize),
-      height: px(controlSize),
-    },
+    widgets: widgetRects[widgetPlacement],
+    flashlight: square(LOCK_SCREEN_PT.controlsInset, controlsTop, LOCK_SCREEN_PT.controlsSize),
+    camera: square(
+      screen.ptWidth - LOCK_SCREEN_PT.controlsInset,
+      controlsTop,
+      LOCK_SCREEN_PT.controlsSize,
+    ),
     safeZone: {
       x: 0,
       y: px(safeTopPt),
@@ -141,26 +82,26 @@ export function getLockScreenRegions(
 export function createGridLayout(
   screen: ScreenClass,
   dotCount: number,
-  widgetPlacement: WidgetPlacement = "top",
+  widgetPlacement: WidgetPlacement = DEFAULT_WIDGET_PLACEMENT,
 ): GridLayout {
   const { scale, safeZone } = getLockScreenRegions(screen, widgetPlacement);
   const px = (pt: number) => Math.round(pt * scale);
-  const columns = GRID_COLUMNS;
+  const columns = GRID.columns;
   const rows = Math.max(1, Math.ceil(dotCount / columns));
   const footerGap = px(FOOTER_PT.gapAboveFooter);
   const primarySize = px(FOOTER_PT.primarySize);
   const lineGap = px(FOOTER_PT.lineGap);
   const secondarySize = px(FOOTER_PT.secondarySize);
   const footerHeight = primarySize + lineGap + secondarySize;
-  const maxWidth = Math.floor(screen.pxWidth * MAX_GRID_WIDTH_RATIO);
+  const maxWidth = Math.floor(screen.pxWidth * GRID.maxWidthRatio);
   const maxHeight = safeZone.height - footerGap - footerHeight;
-  const span = (count: number) => count - (1 - DOT_RATIO);
+  const span = (count: number) => count - (1 - GRID.dotRatio);
   let pitch = Math.floor(Math.min(maxWidth / span(columns), maxHeight / span(rows)));
   let dot = 0;
   let gap = 0;
 
-  for (; pitch > 2; pitch -= 1) {
-    dot = Math.round(pitch * DOT_RATIO);
+  for (; pitch > GRID.minPitch; pitch -= 1) {
+    dot = Math.round(pitch * GRID.dotRatio);
     gap = pitch - dot;
 
     if (columns * pitch - gap <= maxWidth && rows * pitch - gap <= maxHeight) {
@@ -192,4 +133,17 @@ export function createGridLayout(
       height: footerHeight,
     },
   };
+}
+
+export function placeRectInPercent(rect: Rect, screen: ScreenClass) {
+  return {
+    left: `${(rect.x / screen.pxWidth) * 100}%`,
+    top: `${(rect.y / screen.pxHeight) * 100}%`,
+    width: `${(rect.width / screen.pxWidth) * 100}%`,
+    height: `${(rect.height / screen.pxHeight) * 100}%`,
+  };
+}
+
+export function pointsToContainerWidth(points: number, screen: ScreenClass) {
+  return `${(points / screen.ptWidth) * 100}cqw`;
 }

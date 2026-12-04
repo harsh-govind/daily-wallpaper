@@ -4,6 +4,10 @@ export const ROUTES = {
   settings: "/settings",
 } as const;
 
+export const API_ROUTES = {
+  githubWallpaperV1: "/api/templates/github/v1",
+} as const;
+
 export const PUBLIC_ROUTES = [
   ROUTES.landing,
 ] as const;

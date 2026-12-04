@@ -3,9 +3,9 @@ import type { NextAuthOptions } from "next-auth";
 import type { Adapter } from "next-auth/adapters";
 import GoogleProvider from "next-auth/providers/google";
 
-import { ROUTES } from "@/constants/routes";
-import { prisma } from "@/lib/prisma";
-import type { PrismaAdapterClient } from "@/types/prisma";
+import { ROUTES } from "@/constants/app/routes";
+import { prisma } from "@/lib/db/prisma";
+import type { PrismaAdapterClient } from "@/types/db/prisma";
 
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma as PrismaAdapterClient) as Adapter,
