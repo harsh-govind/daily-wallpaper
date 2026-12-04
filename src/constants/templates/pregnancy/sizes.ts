@@ -1,0 +1,45 @@
+export const PREGNANCY_DAYS = 280;
+
+export const PREGNANCY_WEEKS = 40;
+
+export const TRIMESTER_STARTS = [1, 14, 28] as const;
+
+export const BABY_SIZES: Record<number, string> = {
+  4: "a poppy seed",
+  5: "a sesame seed",
+  6: "a lentil",
+  7: "a blueberry",
+  8: "a raspberry",
+  9: "a cherry",
+  10: "a strawberry",
+  11: "a fig",
+  12: "a lime",
+  13: "a lemon",
+  14: "a peach",
+  15: "an apple",
+  16: "an avocado",
+  17: "a pear",
+  18: "a bell pepper",
+  19: "a mango",
+  20: "a banana",
+  21: "a carrot",
+  22: "a papaya",
+  23: "a grapefruit",
+  24: "an ear of corn",
+  25: "a cauliflower",
+  26: "a head of lettuce",
+  27: "a head of cabbage",
+  28: "an eggplant",
+  29: "an acorn squash",
+  30: "a cucumber",
+  31: "a coconut",
+  32: "a jicama",
+  33: "a pineapple",
+  34: "a cantaloupe",
+  35: "a honeydew melon",
+  36: "a head of romaine",
+  37: "a bunch of chard",
+  38: "a leek",
+  39: "a small watermelon",
+  40: "a pumpkin",
+};

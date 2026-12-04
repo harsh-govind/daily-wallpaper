@@ -164,3 +164,16 @@ export function isoWeekNumber(dateKey: string) {
   const yearStart = Date.UTC(date.getUTCFullYear(), 0, 1);
   return Math.ceil(((date.getTime() - yearStart) / DAY_MS + 1) / 7);
 }
+
+export function formatLongDate(dateKey: string) {
+  return parseDateKey(dateKey).toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export function pluralDays(days: number) {
+  return `${days.toLocaleString("en-US")} ${Math.abs(days) === 1 ? "day" : "days"}`;
+}

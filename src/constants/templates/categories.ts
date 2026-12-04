@@ -7,4 +7,5 @@ export const TEMPLATE_CATEGORIES: { id: TemplateCategory | "all"; label: string 
   { id: "data", label: "Data" },
   { id: "sky", label: "Sky" },
   { id: "words", label: "Words" },
+  { id: "art", label: "Art" },
 ];

@@ -1,4 +1,4 @@
-export type TemplateCategory = "time" | "data" | "life" | "words" | "sky";
+export type TemplateCategory = "time" | "data" | "life" | "words" | "sky" | "art";
 
 export type FieldOption = {
   value: string;

@@ -11,9 +11,9 @@ import { SANS_FAMILY, SERIF_FAMILY } from "@/constants/wallpaper/fonts";
 import { findIphoneModel } from "@/lib/devices/iphone";
 import {
   OptionReader,
-  defaultOptionValues,
   missingRequiredField,
   parseOptionValues,
+  sampleOptionValues,
 } from "@/lib/templates/options";
 import { findTemplateDefinition, templateFields } from "@/lib/templates/registry";
 import { isValidTimeZone, todayInTimeZone } from "@/lib/utils/date";
@@ -41,7 +41,7 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
   const thumbnail = params.get(TEMPLATE_QUERY_KEYS.size) === "thumb";
   const fields = templateFields(definition);
   const values = sample
-    ? { ...defaultOptionValues(fields, todayKey), ...definition.sampleValues }
+    ? sampleOptionValues(fields, definition.sampleValues ?? {}, todayKey)
     : parseOptionValues(fields, params, todayKey);
   const missing = sample ? undefined : missingRequiredField(fields, values);
 

@@ -73,8 +73,10 @@ export function renderCell(cell: Cell, { x, y, size, gap }: CellPosition, contex
       />
     );
 
+  const label = cell.label ? renderCellLabel(cell, { x, y, size }, context) : null;
+
   if (!cell.isToday || context.todayStyle !== "ring") {
-    return [body];
+    return [body, label];
   }
 
   const ring = Math.max(GRID.todayRingMin, Math.round(size * GRID.todayRingRatio));
@@ -98,7 +100,38 @@ export function renderCell(cell: Cell, { x, y, size, gap }: CellPosition, contex
       }}
     />,
     body,
+    label,
   ];
+}
+
+function renderCellLabel(
+  cell: Cell,
+  { x, y, size }: { x: number; y: number; size: number },
+  context: TemplateRenderContext,
+) {
+  const filled = cell.tone === "accent" || cell.tone === "highlight" || cell.tone === "level";
+  const outlined = context.shape === "ring";
+
+  return (
+    <div
+      key={`label-${cell.key}`}
+      style={{
+        position: "absolute",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        left: x,
+        top: y,
+        width: size,
+        height: size,
+        fontSize: Math.round(size * GRID.cellLabelRatio),
+        fontWeight: 600,
+        color: filled && !outlined ? context.palette.background : context.palette.muted,
+      }}
+    >
+      {cell.label}
+    </div>
+  );
 }
 
 function renderMoon(

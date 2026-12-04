@@ -10,6 +10,7 @@ export const GRID = {
   monthTitleMaxPt: 11,
   monthTitleGapRatio: 0.55,
   monthWeeks: 6,
+  cellLabelRatio: 0.4,
 } as const;
 
 export const FOOTER_PT = {

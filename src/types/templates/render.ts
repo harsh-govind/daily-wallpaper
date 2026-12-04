@@ -27,6 +27,7 @@ export type Cell = {
   isToday?: boolean;
   color?: string;
   moonPhase?: number;
+  label?: string;
   mirrorMoon?: boolean;
 };
 

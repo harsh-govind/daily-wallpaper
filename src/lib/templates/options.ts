@@ -127,3 +127,14 @@ export class OptionReader {
 export function oneOf<T extends string>(value: string, allowed: readonly T[], fallback: T): T {
   return allowed.find((candidate) => candidate === value) ?? fallback;
 }
+
+export function sampleOptionValues(fields: TemplateField[], sample: OptionValues, todayKey: string): OptionValues {
+  const resolved = Object.fromEntries(
+    Object.entries(sample).map(([key, value]) => {
+      const field = fields.find((candidate) => candidate.key === key);
+      return [key, field?.type === "date" && typeof value === "string" ? resolveDateToken(value, todayKey) : value];
+    }),
+  );
+
+  return { ...defaultOptionValues(fields, todayKey), ...resolved };
+}
