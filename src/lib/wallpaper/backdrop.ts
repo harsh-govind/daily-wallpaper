@@ -1,7 +1,6 @@
-import { BACKDROP_TUNING as T, CONTENT_PANEL_PT, GRAIN } from "@/constants/wallpaper/backdrop";
+import { BACKDROP_TUNING as T, GRAIN } from "@/constants/wallpaper/backdrop";
 import { mixColors, withAlpha } from "@/lib/wallpaper/colors";
 import type { Palette } from "@/types/templates/render";
-import type { Rect } from "@/types/wallpaper/layout";
 import type { BackdropLayer, BackdropStyle } from "@/types/wallpaper/backdrop";
 
 const fade = (color: string, alpha: number) => withAlpha(color, Math.min(1, Math.max(0, alpha)));
@@ -77,16 +76,4 @@ export function grainDataUri(width: number, height: number) {
 
 export function patternOpacity(intensity: number, min: number, max: number) {
   return min + (max - min) * Math.min(1, Math.max(0, intensity / 100));
-}
-
-function inset(rect: Rect, x: number, y: number): Rect {
-  return { x: rect.x + x, y: rect.y + y, width: rect.width - x * 2, height: rect.height - y * 2 };
-}
-
-export function contentPanelRect(safeZone: Rect, scale: number): Rect {
-  return inset(safeZone, Math.round(CONTENT_PANEL_PT.marginX * scale), Math.round(CONTENT_PANEL_PT.marginY * scale));
-}
-
-export function panelContentArea(panel: Rect, scale: number): Rect {
-  return inset(panel, Math.round(CONTENT_PANEL_PT.paddingX * scale), Math.round(CONTENT_PANEL_PT.paddingY * scale));
 }

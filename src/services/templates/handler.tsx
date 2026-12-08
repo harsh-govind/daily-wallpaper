@@ -17,8 +17,9 @@ import {
 } from "@/lib/templates/options";
 import { findTemplateDefinition, templateFields } from "@/lib/templates/registry";
 import { isValidTimeZone, todayInTimeZone } from "@/lib/utils/date";
-import { contentPanelRect, panelContentArea } from "@/lib/wallpaper/backdrop";
-import { buildPalette } from "@/lib/wallpaper/colors";
+import { contentPanelRect } from "@/lib/wallpaper/bounds";
+import { buildPalette, ensureVisibleCells } from "@/lib/wallpaper/colors";
+import { VISIBLE_CELL_MIX } from "@/constants/wallpaper/backdrop";
 import { getLockScreenRegions } from "@/lib/wallpaper/layout";
 import {
   parseBackdropStyle,
@@ -78,32 +79,32 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
   const customColors = options.boolean(COMMON_FIELD_KEYS.customColors);
   const scale = device.pxWidth / device.ptWidth;
   const backdropStyle = parseBackdropStyle(options.string(COMMON_FIELD_KEYS.backdrop));
-  const panel =
-    backdropStyle !== "solid" && options.boolean(COMMON_FIELD_KEYS.panel)
-      ? contentPanelRect(regions.safeZone, scale)
-      : null;
+  const basePalette = buildPalette(
+    options.string(COMMON_FIELD_KEYS.palette),
+    customColors
+      ? {
+          accent: options.string(COMMON_FIELD_KEYS.accent),
+          background: options.string(COMMON_FIELD_KEYS.background),
+        }
+      : {},
+  );
   const context: TemplateRenderContext = {
     device,
     widgets,
     regions,
-    area: panel ? panelContentArea(panel, scale) : regions.safeZone,
+    area: regions.safeZone,
     scale,
-    palette: buildPalette(
-      options.string(COMMON_FIELD_KEYS.palette),
-      customColors
-        ? {
-            accent: options.string(COMMON_FIELD_KEYS.accent),
-            background: options.string(COMMON_FIELD_KEYS.background),
-          }
-        : {},
-    ),
+    palette:
+      backdropStyle === "solid"
+        ? basePalette
+        : ensureVisibleCells(basePalette, VISIBLE_CELL_MIX.future, VISIBLE_CELL_MIX.empty),
     backdrop: {
       style: backdropStyle,
       intensity: options.number(COMMON_FIELD_KEYS.backdropIntensity),
       grain: options.boolean(COMMON_FIELD_KEYS.grain),
       pattern: parsePatternStyle(options.string(COMMON_FIELD_KEYS.backdropPattern)),
     },
-    panel,
+    panel: null,
     shape: parseCellShape(options.string(COMMON_FIELD_KEYS.shape)),
     todayStyle: parseTodayStyle(options.string(COMMON_FIELD_KEYS.today)),
     widthRatio: (options.number(COMMON_FIELD_KEYS.gridWidth) || 62) / 100,
@@ -112,11 +113,17 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
     fontFamily: SANS_FAMILY,
     serifFamily: SERIF_FAMILY,
   };
+  const content = result.render(context);
+  const showPanel = backdropStyle !== "solid" && options.boolean(COMMON_FIELD_KEYS.panel);
   const fileName = `${slug}${result.fileLabel ? `-${result.fileLabel}` : ""}-${device.id}-${todayKey}.png`;
   const disposition = params.get(TEMPLATE_QUERY_KEYS.download) === "1" ? "attachment" : "inline";
 
   return new ImageResponse(
-    renderFrame(context, result.render(context), params.get(TEMPLATE_QUERY_KEYS.debug) === "1"),
+    renderFrame(
+      { ...context, panel: showPanel ? contentPanelRect(content, context) : null },
+      content,
+      params.get(TEMPLATE_QUERY_KEYS.debug) === "1",
+    ),
     {
       width: device.pxWidth,
       height: device.pxHeight,

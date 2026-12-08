@@ -33,6 +33,22 @@ export function readableTextOn(background: string, light: string, dark: string) 
   return contrast(light) >= contrast(dark) ? light : dark;
 }
 
+export function ensureVisibleCells(palette: Palette, futureMix: number, emptyMix: number): Palette {
+  const floor = (color: string, mix: number) => {
+    const target = mixColors(palette.background, palette.text, mix);
+    const gap = (value: string) => Math.abs(relativeLuminance(value) - relativeLuminance(palette.background));
+    return gap(color) >= gap(target) ? color : target;
+  };
+  const empty = floor(palette.empty, emptyMix);
+
+  return {
+    ...palette,
+    empty,
+    future: floor(palette.future, futureMix),
+    levels: [empty, palette.levels[1], palette.levels[2], palette.levels[3], palette.levels[4]],
+  };
+}
+
 export function withAlpha(hex: string, alpha: number) {
   const [r, g, b] = toRgb(hex);
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;

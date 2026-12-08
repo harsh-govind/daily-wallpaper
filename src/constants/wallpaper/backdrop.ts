@@ -38,16 +38,23 @@ export const BACKDROP_PATTERN = {
 } as const;
 
 export const CONTENT_PANEL_PT = {
-  marginX: 14,
-  marginY: 6,
-  paddingX: 10,
-  paddingY: 22,
-  radius: 32,
+  padding: 5,
+  radius: 12,
   blur: 28,
   border: 1,
 } as const;
 
 export const CONTENT_PANEL_ALPHA = {
-  tint: 0.45,
+  tint: 0.78,
   border: 0.1,
+} as const;
+
+export const CONTENT_BOUNDS = {
+  textWidthRatio: 0.56,
+  fullScreenRatio: 0.9,
+} as const;
+
+export const VISIBLE_CELL_MIX = {
+  future: 0.1,
+  empty: 0.17,
 } as const;

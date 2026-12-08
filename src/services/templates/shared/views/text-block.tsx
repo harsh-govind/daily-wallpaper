@@ -4,17 +4,15 @@ import { footerLineCount, renderFooter } from "@/services/templates/shared/views
 import type { FooterLine, TemplateRenderContext } from "@/types/templates/render";
 import type { TextBlockContent } from "@/types/templates/text";
 
-function fitFontSize(text: string, width: number, height: number, scale: number, charWidth: number) {
-  const max = Math.round(TEXT_BLOCK.maxFontPt * scale);
-  const min = Math.round(TEXT_BLOCK.minFontPt * scale);
+function countLines(text: string, width: number, size: number, charWidth: number) {
+  const charsPerLine = Math.max(1, Math.floor(width / (size * charWidth)));
+  let lines = 0;
 
-  for (let size = max; size > min; size -= 1) {
-    const charsPerLine = Math.max(1, Math.floor(width / (size * charWidth)));
-    const words = text.split(/\s+/);
-    let lines = 1;
+  for (const paragraph of text.split("\n")) {
     let current = 0;
+    lines += 1;
 
-    for (const word of words) {
+    for (const word of paragraph.split(/\s+/).filter(Boolean)) {
       const length = word.length + (current ? 1 : 0);
 
       if (current + length > charsPerLine) {
@@ -24,8 +22,17 @@ function fitFontSize(text: string, width: number, height: number, scale: number,
         current += length;
       }
     }
+  }
 
-    if (lines * size * TEXT_BLOCK.lineHeight <= height) {
+  return lines;
+}
+
+function fitFontSize(text: string, width: number, height: number, scale: number, charWidth: number) {
+  const max = Math.round(TEXT_BLOCK.maxFontPt * scale);
+  const min = Math.round(TEXT_BLOCK.minFontPt * scale);
+
+  for (let size = max; size > min; size -= 1) {
+    if (countLines(text, width, size, charWidth) * size * TEXT_BLOCK.lineHeight <= height) {
       return size;
     }
   }
@@ -46,17 +53,17 @@ export function renderTextBlock(
     (content.eyebrow ? px(TEXT_BLOCK.eyebrowPt + TEXT_BLOCK.stackGapPt) : 0) +
     (content.attribution ? px(TEXT_BLOCK.attributionPt + TEXT_BLOCK.stackGapPt) : 0);
   const available = (block.height - extras) * TEXT_BLOCK.fillRatio;
-  const fitted = fitFontSize(
-    content.body,
-    block.width,
-    available,
-    context.scale,
-    serif ? TEXT_BLOCK.serifCharWidth : TEXT_BLOCK.sansCharWidth,
-  );
+  const charWidth = serif ? TEXT_BLOCK.serifCharWidth : TEXT_BLOCK.sansCharWidth;
+  const fitted = fitFontSize(content.body, block.width, available, context.scale, charWidth);
   const fontSize = Math.max(
     px(TEXT_BLOCK.minFontPt),
     Math.round(fitted * TEXT_BLOCK.sizeScale[content.size]),
   );
+  const textHeight = Math.min(
+    block.height,
+    Math.round(countLines(content.body, block.width, fontSize, charWidth) * fontSize * TEXT_BLOCK.lineHeight + extras),
+  );
+  const textTop = block.y + Math.round((block.height - textHeight) / 2);
   const alignItems = content.align === "center" ? "center" : "flex-start";
 
   return [
@@ -65,9 +72,9 @@ export function renderTextBlock(
       style={{
         position: "absolute",
         left: block.x,
-        top: block.y,
+        top: textTop,
         width: block.width,
-        height: block.height,
+        height: textHeight,
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
