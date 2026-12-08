@@ -8,6 +8,7 @@ import { FieldControl } from "@/components/templates/fields/field-control";
 import { PhonePreview } from "@/components/templates/preview/phone-preview";
 import { ExportPanel } from "@/components/templates/studio/export-panel";
 import { FieldGroup } from "@/components/templates/studio/field-group";
+import { PresetStrip } from "@/components/templates/studio/preset-strip";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -75,6 +76,8 @@ export function TemplateStudio({ slug, saved, preferences }: TemplateStudioProps
             Reset
           </Button>
         </header>
+
+        <PresetStrip activeId={studio.activePresetId} onApply={studio.applyPreset} />
 
         <div
           ref={columnsRef}

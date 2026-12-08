@@ -15,6 +15,7 @@ import type {
 import type { WidgetPlacement } from "@/types/wallpaper/layout";
 import type { SavedWallpaperRecord } from "@/types/wallpapers/saved";
 import type { UserPreferences } from "@/types/profile/profile";
+import type { StylePreset } from "@/types/templates/preset";
 
 export type FormFieldProps = WithChildren & {
   label: string;
@@ -81,4 +82,9 @@ export type ExportPanelProps = {
   onCopyUrl: () => Promise<string>;
   linkNote: string;
   requiresSignIn: boolean;
+};
+
+export type PresetStripProps = {
+  activeId: string | null;
+  onApply: (preset: StylePreset) => void;
 };

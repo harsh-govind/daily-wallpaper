@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { IPHONE_MODELS } from "@/constants/devices/iphone";
+import { STYLE_PRESETS } from "@/constants/templates/presets";
 import { COMMON_FIELD_KEYS } from "@/constants/templates/shared/common-fields";
 import { PREVIEW_DEBOUNCE_MS, STUDIO_MESSAGES } from "@/constants/templates/studio";
 import { templateImagePath } from "@/lib/app/routes";
@@ -15,12 +16,14 @@ import {
   parseOptionValues,
   serializeOptionValues,
 } from "@/lib/templates/options";
+import { isPresetActive, presetValuesFor } from "@/lib/templates/presets";
 import { findTemplateDefinition, templateFields } from "@/lib/templates/registry";
 import { readStoredValues, saveStoredValues } from "@/lib/templates/storage";
 import { buildTemplateQuery, groupFields } from "@/lib/templates/studio";
 import { currentTimeZone, todayInTimeZone } from "@/lib/utils/date";
 import { parseWidgetPlacement } from "@/lib/wallpaper/options";
 import type { OptionValue, OptionValues } from "@/types/templates/definition";
+import type { StylePreset } from "@/types/templates/preset";
 import type { RenderedWallpaper, StudioStatus, TemplateApiError } from "@/types/templates/studio";
 import type { UserPreferences } from "@/types/profile/profile";
 import type { SavedWallpaperRecord } from "@/types/wallpapers/saved";
@@ -144,6 +147,12 @@ export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord, pr
     setValues(defaults);
   }
 
+  function applyPreset(preset: StylePreset) {
+    setValues((current) => ({ ...current, ...presetValuesFor(preset, fields) }));
+  }
+
+  const activePresetId = STYLE_PRESETS.find((preset) => isPresetActive(preset, fields, values))?.id ?? null;
+
   async function download() {
     if (rendered) {
       await saveFile(rendered.blob, rendered.fileName);
@@ -157,6 +166,8 @@ export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord, pr
     values,
     setValue,
     reset,
+    applyPreset,
+    activePresetId,
     device,
     widgets,
     missing,
