@@ -14,11 +14,12 @@ import { Label } from "@/components/ui/label";
 import { SavePanel } from "@/components/wallpapers/save/save-panel";
 import { ROUTES } from "@/constants/app/routes";
 import { STUDIO_COLUMN_MIN_WIDTH, STUDIO_MAX_COLUMNS } from "@/constants/templates/studio";
-import { LINK_NOTES } from "@/constants/wallpapers/saved";
+import { LINK_NOTES, SAVE_MESSAGES } from "@/constants/wallpapers/saved";
 import { useColumnCount } from "@/hooks/templates/use-column-count";
 import { useTemplateStudio } from "@/hooks/templates/use-template-studio";
 import { distributeGroups } from "@/lib/templates/studio";
 import { useSaveWallpaper } from "@/hooks/wallpapers/use-save-wallpaper";
+import { savedImagePath } from "@/lib/app/routes";
 import type { TemplateStudioProps } from "@/types/components/templates";
 
 export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
@@ -35,6 +36,16 @@ export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
 
   if (!studio.definition) {
     return null;
+  }
+
+  async function copyUrl() {
+    const id = await saver.ensureSaved();
+
+    if (!id) {
+      throw new Error(saver.error ?? SAVE_MESSAGES.failed);
+    }
+
+    return `${window.location.origin}${savedImagePath(id)}`;
   }
 
   const linkNote = !saver.isSaved ? LINK_NOTES.unsaved : saver.isDirty ? LINK_NOTES.unsavedChanges : LINK_NOTES.saved;
@@ -123,7 +134,8 @@ export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
         <ExportPanel
           canDownload={Boolean(studio.rendered) && studio.status !== "loading" && !studio.missing}
           onDownload={studio.download}
-          shareUrl={studio.shareUrl}
+          canCopy={!studio.missing}
+          onCopyUrl={copyUrl}
           linkNote={linkNote}
         />
       </aside>

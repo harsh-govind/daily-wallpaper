@@ -1,24 +1,30 @@
 "use client";
 
-import { Check, Copy, Download, HelpCircle } from "lucide-react";
+import { Check, Copy, Download, HelpCircle, Loader2 } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { COPY_FEEDBACK_MS } from "@/constants/templates/studio";
+import { COPY_FEEDBACK_MS, STUDIO_MESSAGES } from "@/constants/templates/studio";
+import { copyDeferredText } from "@/lib/browser/clipboard";
 import type { ExportPanelProps } from "@/types/components/templates";
 
-export function ExportPanel({ canDownload, onDownload, shareUrl, linkNote }: ExportPanelProps) {
-  const [copied, setCopied] = useState(false);
+export function ExportPanel({ canDownload, onDownload, canCopy, onCopyUrl, linkNote }: ExportPanelProps) {
+  const [copyState, setCopyState] = useState<"idle" | "copying" | "copied">("idle");
+  const [copyError, setCopyError] = useState<string | null>(null);
 
   async function copy() {
-    if (!shareUrl) {
-      return;
-    }
+    setCopyState("copying");
+    setCopyError(null);
 
-    await navigator.clipboard.writeText(shareUrl);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), COPY_FEEDBACK_MS);
+    try {
+      await copyDeferredText(onCopyUrl());
+      setCopyState("copied");
+      window.setTimeout(() => setCopyState("idle"), COPY_FEEDBACK_MS);
+    } catch (caught) {
+      setCopyState("idle");
+      setCopyError(caught instanceof Error ? caught.message : STUDIO_MESSAGES.copyFailed);
+    }
   }
 
   return (
@@ -28,11 +34,12 @@ export function ExportPanel({ canDownload, onDownload, shareUrl, linkNote }: Exp
           <Download />
           Download
         </Button>
-        <Button size="lg" onClick={copy} disabled={!shareUrl}>
-          {copied ? <Check /> : <Copy />}
-          {copied ? "Copied" : "Copy URL"}
+        <Button size="lg" onClick={copy} disabled={!canCopy || copyState === "copying"}>
+          {copyState === "copying" ? <Loader2 className="animate-spin" /> : copyState === "copied" ? <Check /> : <Copy />}
+          {copyState === "copying" ? "Saving…" : copyState === "copied" ? "Copied" : "Copy URL"}
         </Button>
       </div>
+      {copyError ? <p className="text-xs text-destructive">{copyError}</p> : null}
       <p className="text-xs text-muted-foreground">{linkNote}</p>
       <Popover>
         <PopoverTrigger asChild>

@@ -7,6 +7,7 @@ export const COPY_FEEDBACK_MS = 1800;
 export const STUDIO_MESSAGES = {
   generationFailed: "Couldn't render this wallpaper. Try again.",
   unknown: "Something went wrong.",
+  copyFailed: "Couldn't copy the link. Try again.",
 } as const;
 
 export const STUDIO_COLUMN_MIN_WIDTH = 320;

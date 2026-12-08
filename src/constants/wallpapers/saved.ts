@@ -24,6 +24,6 @@ export const SAVE_MESSAGES = {
 
 export const LINK_NOTES = {
   saved: "This link always serves your latest saved version. Every fetch shows up in My wallpapers.",
-  unsavedChanges: "Unsaved changes. The link keeps serving the last saved version until you save.",
-  unsaved: "Save to get a permanent link that tracks when it was last fetched.",
+  unsavedChanges: "Copy URL saves your changes first, so the link always matches the preview.",
+  unsaved: "Copy URL saves this wallpaper and copies its permanent link.",
 } as const;

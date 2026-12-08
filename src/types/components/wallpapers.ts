@@ -20,8 +20,10 @@ export type WallpaperCardProps = {
   onDelete: (id: string) => void;
 };
 
-export type FetchLogProps = {
+export type FetchLogDialogProps = {
   wallpaper: SavedWallpaperSummary;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 };
 
 export type WallpaperPageProps = {

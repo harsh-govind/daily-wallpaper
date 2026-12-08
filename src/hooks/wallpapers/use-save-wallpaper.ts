@@ -19,27 +19,36 @@ export function useSaveWallpaper({ slug, saved, query, timeZone, defaultName }: 
   const options = savedOptionsFromQuery(query);
   const isDirty = !saved || savedKey !== savedOptionsKey(options) || savedName !== name.trim();
 
-  async function save() {
+  async function save(): Promise<string | null> {
     setStatus("saving");
     setError(null);
 
     try {
+      const saveName = name.trim() || defaultName;
+
       if (saved) {
-        const updated = await updateWallpaper(saved.id, { name, options, timeZone });
+        const updated = await updateWallpaper(saved.id, { name: saveName, options, timeZone });
         setSavedKey(savedOptionsKey(updated.options));
         setSavedName(updated.name);
         setName(updated.name);
-      } else {
-        const created = await createWallpaper({ name, templateSlug: slug, options, timeZone });
-        router.replace(wallpaperPath(created.id));
+        setStatus("idle");
+        return updated.id;
       }
 
+      const created = await createWallpaper({ name: saveName, templateSlug: slug, options, timeZone });
+      router.replace(wallpaperPath(created.id));
       setStatus("idle");
+      return created.id;
     } catch (caught) {
       setStatus("error");
       setError(caught instanceof Error ? caught.message : SAVE_MESSAGES.failed);
+      return null;
     }
   }
 
-  return { name, setName, status, error, isDirty, isSaved: Boolean(saved), save };
+  async function ensureSaved() {
+    return saved && !isDirty ? saved.id : save();
+  }
+
+  return { name, setName, status, error, isDirty, isSaved: Boolean(saved), save, ensureSaved };
 }

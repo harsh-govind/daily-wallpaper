@@ -75,6 +75,7 @@ export type LockScreenOverlayProps = {
 export type ExportPanelProps = {
   canDownload: boolean;
   onDownload: () => void;
-  shareUrl: string | null;
+  canCopy: boolean;
+  onCopyUrl: () => Promise<string>;
   linkNote: string;
 };

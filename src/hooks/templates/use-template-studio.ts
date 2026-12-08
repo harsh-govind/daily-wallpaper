@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { IPHONE_MODELS } from "@/constants/devices/iphone";
 import { COMMON_FIELD_KEYS } from "@/constants/templates/shared/common-fields";
 import { PREVIEW_DEBOUNCE_MS, STUDIO_MESSAGES } from "@/constants/templates/studio";
-import { savedImagePath, templateImagePath } from "@/lib/app/routes";
+import { templateImagePath } from "@/lib/app/routes";
 import { saveFile } from "@/lib/browser/download";
 import { detectIphoneModel, findIphoneModel } from "@/lib/devices/iphone";
 import {
@@ -149,8 +149,6 @@ export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord) {
     }
   }
 
-  const sharePath = saved ? savedImagePath(saved.id) : templateImagePath(slug, new URLSearchParams(query));
-  const shareUrl = typeof window === "undefined" || missing ? null : `${window.location.origin}${sharePath}`;
 
   return {
     definition,
@@ -165,7 +163,6 @@ export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord) {
     error: missing ? null : error,
     rendered,
     download,
-    shareUrl,
     query,
     timeZone,
   };
