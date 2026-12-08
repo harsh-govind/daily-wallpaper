@@ -7,7 +7,7 @@ import type { PhonePreviewProps } from "@/types/components/templates";
 export function PhonePreview({ device, widgets, imageUrl, loading, showOverlay, placeholder }: PhonePreviewProps) {
   return (
     <div
-      className="relative w-full max-w-[320px] overflow-hidden rounded-[13%/6%] border-[6px] border-neutral-800 bg-black shadow-2xl [container-type:inline-size]"
+      className="relative h-full max-h-full w-auto max-w-full overflow-hidden rounded-[13%/6%] border-[6px] border-neutral-800 bg-black shadow-2xl [container-type:inline-size]"
       style={{ aspectRatio: `${device.pxWidth} / ${device.pxHeight}` }}
     >
       {imageUrl ? (

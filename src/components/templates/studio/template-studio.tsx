@@ -37,10 +37,10 @@ export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
   const placeholder = studio.missing ? `Fill in “${studio.missing.label}” to see your wallpaper` : "Rendering…";
 
   return (
-    <main className="min-h-screen bg-background px-6 py-10">
-      <div className="mx-auto grid w-full max-w-5xl gap-10 md:grid-cols-[minmax(0,1fr)_340px] md:items-start">
-        <div className="flex flex-col gap-6">
-          <header className="space-y-3">
+    <main className="bg-background md:grid md:h-screen md:grid-cols-[minmax(0,1fr)_minmax(320px,380px)] md:overflow-hidden">
+      <div className="flex min-h-0 flex-col gap-6 px-6 py-8 md:overflow-y-auto md:px-8">
+        <header className="flex items-start justify-between gap-4">
+          <div className="min-w-0 space-y-2">
             <Link
               href={saved ? ROUTES.wallpapers : ROUTES.templates}
               className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
@@ -48,18 +48,16 @@ export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
               <ArrowLeft className="size-4" />
               {saved ? "My wallpapers" : "Templates"}
             </Link>
-            <div className="flex items-start justify-between gap-4">
-              <div className="space-y-2">
-                <h1 className="text-3xl font-semibold tracking-normal">{studio.definition.name}</h1>
-                <p className="text-sm text-muted-foreground">{studio.definition.description}</p>
-              </div>
-              <Button variant="ghost" size="sm" onClick={studio.reset}>
-                <RotateCcw />
-                Reset
-              </Button>
-            </div>
-          </header>
+            <h1 className="text-3xl font-semibold tracking-normal">{studio.definition.name}</h1>
+            <p className="max-w-2xl text-sm text-muted-foreground">{studio.definition.description}</p>
+          </div>
+          <Button variant="ghost" size="sm" className="shrink-0" onClick={studio.reset}>
+            <RotateCcw />
+            Reset
+          </Button>
+        </header>
 
+        <div className="columns-1 gap-4 lg:columns-2 2xl:columns-3">
           {studio.groups.map((group) => (
             <FieldGroup key={group.title} title={group.title}>
               {group.fields.map((field) => (
@@ -73,8 +71,10 @@ export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
             </FieldGroup>
           ))}
         </div>
+      </div>
 
-        <aside className="flex flex-col items-center gap-4 md:sticky md:top-10">
+      <aside className="flex flex-col items-center gap-3 border-t bg-muted/30 px-6 pt-6 pb-16 md:h-screen md:min-h-0 md:border-t-0 md:border-l md:pt-6">
+        <div className="flex h-[70vh] w-full min-h-0 items-center justify-center md:h-auto md:flex-1">
           <PhonePreview
             device={studio.rendered?.device ?? studio.device}
             widgets={studio.rendered?.widgets ?? studio.widgets}
@@ -83,35 +83,35 @@ export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
             showOverlay={showOverlay}
             placeholder={placeholder}
           />
-          {studio.error ? <p className="max-w-[320px] text-center text-sm text-destructive">{studio.error}</p> : null}
-          <div className="flex items-center gap-2">
-            <Checkbox
-              id="show-overlay"
-              checked={showOverlay}
-              onCheckedChange={(checked) => setShowOverlay(checked === true)}
-            />
-            <Label htmlFor="show-overlay" className="text-xs font-normal text-muted-foreground">
-              Show lock screen overlay
-            </Label>
-          </div>
-          <SavePanel
-            name={saver.name}
-            onNameChange={saver.setName}
-            onSave={saver.save}
-            status={saver.status}
-            error={saver.error}
-            isDirty={saver.isDirty}
-            isSaved={saver.isSaved}
-            disabled={Boolean(studio.missing)}
+        </div>
+        {studio.error ? <p className="max-w-[320px] text-center text-sm text-destructive">{studio.error}</p> : null}
+        <div className="flex items-center gap-2">
+          <Checkbox
+            id="show-overlay"
+            checked={showOverlay}
+            onCheckedChange={(checked) => setShowOverlay(checked === true)}
           />
-          <ExportPanel
-            canDownload={Boolean(studio.rendered) && studio.status !== "loading" && !studio.missing}
-            onDownload={studio.download}
-            shareUrl={studio.shareUrl}
-            linkNote={linkNote}
-          />
-        </aside>
-      </div>
+          <Label htmlFor="show-overlay" className="text-xs font-normal text-muted-foreground">
+            Show lock screen overlay
+          </Label>
+        </div>
+        <SavePanel
+          name={saver.name}
+          onNameChange={saver.setName}
+          onSave={saver.save}
+          status={saver.status}
+          error={saver.error}
+          isDirty={saver.isDirty}
+          isSaved={saver.isSaved}
+          disabled={Boolean(studio.missing)}
+        />
+        <ExportPanel
+          canDownload={Boolean(studio.rendered) && studio.status !== "loading" && !studio.missing}
+          onDownload={studio.download}
+          shareUrl={studio.shareUrl}
+          linkNote={linkNote}
+        />
+      </aside>
     </main>
   );
 }

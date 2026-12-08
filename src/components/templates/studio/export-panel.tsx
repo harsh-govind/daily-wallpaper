@@ -1,10 +1,10 @@
 "use client";
 
-import { Check, ChevronDown, Copy, Download } from "lucide-react";
+import { Check, Copy, Download, HelpCircle } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { COPY_FEEDBACK_MS } from "@/constants/templates/studio";
 import type { ExportPanelProps } from "@/types/components/templates";
 
@@ -22,36 +22,38 @@ export function ExportPanel({ canDownload, onDownload, shareUrl, linkNote }: Exp
   }
 
   return (
-    <div className="flex w-full max-w-[320px] flex-col gap-4">
+    <div className="flex w-full max-w-[320px] flex-col gap-2">
       <div className="grid grid-cols-2 gap-2">
-        <Button size="lg" onClick={onDownload} disabled={!canDownload}>
+        <Button size="lg" variant="outline" onClick={onDownload} disabled={!canDownload}>
           <Download />
           Download
         </Button>
-        <Button size="lg" variant="outline" onClick={copy} disabled={!shareUrl}>
+        <Button size="lg" onClick={copy} disabled={!shareUrl}>
           {copied ? <Check /> : <Copy />}
           {copied ? "Copied" : "Copy URL"}
         </Button>
       </div>
       <p className="text-xs text-muted-foreground">{linkNote}</p>
-      <Collapsible className="rounded-lg border px-3 py-2 text-xs text-muted-foreground">
-        <CollapsibleTrigger className="group flex w-full items-center justify-between text-left text-foreground">
-          Update it automatically every day
-          <ChevronDown className="size-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" />
-        </CollapsibleTrigger>
-        <CollapsibleContent>
-        <ol className="mt-2 list-decimal space-y-1 pl-4">
-          <li>Copy the URL above.</li>
-          <li>In Shortcuts, create a Personal Automation: Time of Day, 00:01, Daily, Run Immediately.</li>
-          <li>Add “Get Contents of URL” and paste the URL.</li>
-          <li>Add “Set Wallpaper Photo”, choose Lock Screen, and turn off Show Preview and Crop to Subject.</li>
-        </ol>
-        </CollapsibleContent>
-      </Collapsible>
-      <p className="text-xs text-muted-foreground">
-        Manual: save the image, then Settings → Wallpaper → Add New Wallpaper → Photos. Turn off
-        Perspective Zoom so nothing shifts.
-      </p>
+      <Popover>
+        <PopoverTrigger asChild>
+          <Button variant="ghost" size="sm" className="self-start px-0 text-xs text-muted-foreground hover:bg-transparent">
+            <HelpCircle />
+            How to update it automatically every day
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent side="top" align="start" className="w-80 text-xs text-muted-foreground">
+          <ol className="list-decimal space-y-1 pl-4">
+            <li>Copy the URL above.</li>
+            <li>In Shortcuts, create a Personal Automation: Time of Day, 00:01, Daily, Run Immediately.</li>
+            <li>Add “Get Contents of URL” and paste the URL.</li>
+            <li>Add “Set Wallpaper Photo”, choose Lock Screen, and turn off Show Preview and Crop to Subject.</li>
+          </ol>
+          <p className="mt-3">
+            Manual: save the image, then Settings → Wallpaper → Add New Wallpaper → Photos. Turn off Perspective
+            Zoom so nothing shifts.
+          </p>
+        </PopoverContent>
+      </Popover>
     </div>
   );
 }
