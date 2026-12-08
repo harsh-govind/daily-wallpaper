@@ -37,6 +37,7 @@ export const SAVE_MESSAGES = {
 } as const;
 
 export const LINK_NOTES = {
+  signedOut: "Sign in with Google to save this wallpaper and get a link that refreshes your lock screen every day.",
   saved: "This link always serves your latest saved version. Every fetch shows up in My wallpapers.",
   unsavedChanges: "Copy URL saves your changes first, so the link always matches the preview.",
   unsaved: "Copy URL saves this wallpaper and copies its permanent link.",

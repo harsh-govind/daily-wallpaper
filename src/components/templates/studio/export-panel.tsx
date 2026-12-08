@@ -3,13 +3,14 @@
 import { Check, Copy, Download, HelpCircle, Loader2 } from "lucide-react";
 import { useState } from "react";
 
+import { GoogleLoginButton } from "@/components/auth/google-login-button";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { COPY_FEEDBACK_MS, STUDIO_MESSAGES } from "@/constants/templates/studio";
 import { copyDeferredText } from "@/lib/browser/clipboard";
 import type { ExportPanelProps } from "@/types/components/templates";
 
-export function ExportPanel({ canDownload, onDownload, canCopy, onCopyUrl, linkNote }: ExportPanelProps) {
+export function ExportPanel({ canDownload, onDownload, canCopy, onCopyUrl, linkNote, requiresSignIn }: ExportPanelProps) {
   const [copyState, setCopyState] = useState<"idle" | "copying" | "copied">("idle");
   const [copyError, setCopyError] = useState<string | null>(null);
 
@@ -34,10 +35,14 @@ export function ExportPanel({ canDownload, onDownload, canCopy, onCopyUrl, linkN
           <Download />
           Download
         </Button>
-        <Button size="lg" onClick={copy} disabled={!canCopy || copyState === "copying"}>
-          {copyState === "copying" ? <Loader2 className="animate-spin" /> : copyState === "copied" ? <Check /> : <Copy />}
-          {copyState === "copying" ? "Saving…" : copyState === "copied" ? "Copied" : "Copy URL"}
-        </Button>
+        {requiresSignIn ? (
+          <GoogleLoginButton label="Get URL" size="lg" className="h-10 px-4" returnHere />
+        ) : (
+          <Button size="lg" onClick={copy} disabled={!canCopy || copyState === "copying"}>
+            {copyState === "copying" ? <Loader2 className="animate-spin" /> : copyState === "copied" ? <Check /> : <Copy />}
+            {copyState === "copying" ? "Saving…" : copyState === "copied" ? "Copied" : "Copy URL"}
+          </Button>
+        )}
       </div>
       {copyError ? <p className="text-xs text-destructive">{copyError}</p> : null}
       <p className="text-xs text-muted-foreground">{linkNote}</p>

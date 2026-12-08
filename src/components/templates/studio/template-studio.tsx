@@ -15,6 +15,7 @@ import { SavePanel } from "@/components/wallpapers/save/save-panel";
 import { ROUTES } from "@/constants/app/routes";
 import { STUDIO_COLUMN_MIN_WIDTH, STUDIO_MAX_COLUMNS } from "@/constants/templates/studio";
 import { LINK_NOTES, SAVE_MESSAGES } from "@/constants/wallpapers/saved";
+import { useAuth } from "@/hooks/auth/use-auth";
 import { useColumnCount } from "@/hooks/templates/use-column-count";
 import { useTemplateStudio } from "@/hooks/templates/use-template-studio";
 import { distributeGroups } from "@/lib/templates/studio";
@@ -31,6 +32,7 @@ export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
     timeZone: studio.timeZone,
     defaultName: studio.definition?.name ?? slug,
   });
+  const { isAuthenticated } = useAuth();
   const [showOverlay, setShowOverlay] = useState(true);
   const [columnsRef, columnCount] = useColumnCount(STUDIO_COLUMN_MIN_WIDTH, STUDIO_MAX_COLUMNS);
 
@@ -48,7 +50,9 @@ export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
     return `${window.location.origin}${savedImagePath(publicId)}`;
   }
 
-  const linkNote = !saver.isSaved ? LINK_NOTES.unsaved : saver.isDirty ? LINK_NOTES.unsavedChanges : LINK_NOTES.saved;
+  const linkNote = !isAuthenticated
+    ? LINK_NOTES.signedOut
+    : !saver.isSaved ? LINK_NOTES.unsaved : saver.isDirty ? LINK_NOTES.unsavedChanges : LINK_NOTES.saved;
   const placeholder = studio.missing ? `Fill in “${studio.missing.label}” to see your wallpaper` : "Rendering…";
 
   return (
@@ -121,7 +125,7 @@ export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
             Show lock screen overlay
           </Label>
         </div>
-        <SavePanel
+        {isAuthenticated ? <SavePanel
           name={saver.name}
           onNameChange={saver.setName}
           onSave={saver.save}
@@ -130,13 +134,14 @@ export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
           isDirty={saver.isDirty}
           isSaved={saver.isSaved}
           disabled={Boolean(studio.missing)}
-        />
+        /> : null}
         <ExportPanel
           canDownload={Boolean(studio.rendered) && studio.status !== "loading" && !studio.missing}
           onDownload={studio.download}
           canCopy={!studio.missing}
           onCopyUrl={copyUrl}
           linkNote={linkNote}
+          requiresSignIn={!isAuthenticated}
         />
       </aside>
     </main>

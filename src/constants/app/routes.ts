@@ -14,10 +14,10 @@ export const API_ROUTES = {
 
 export const PUBLIC_ROUTES = [
   ROUTES.landing,
+  ROUTES.templates,
 ] as const;
 
 export const PROTECTED_ROUTES = [
-  ROUTES.templates,
   ROUTES.wallpapers,
   ROUTES.settings,
 ] as const;

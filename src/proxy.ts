@@ -28,5 +28,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/templates/:path*", "/wallpapers/:path*", "/settings/:path*", "/api/wallpapers/:path*"],
+  matcher: ["/wallpapers/:path*", "/settings/:path*", "/api/wallpapers/:path*"],
 };

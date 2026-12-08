@@ -9,3 +9,15 @@ export type AppProviderProps = WithChildren;
 export type AuthProviderProps = WithChildren;
 
 export type RootLayoutProps = Readonly<WithChildren>;
+
+export type GoogleLoginButtonProps = {
+  label?: string;
+  returnHere?: boolean;
+  size?: "sm" | "default" | "lg";
+  variant?: "default" | "outline" | "ghost";
+  className?: string;
+};
+
+export type SiteHeaderProps = {
+  className?: string;
+};

@@ -10,7 +10,7 @@ export type AuthContextValue = {
   status: AuthStatus;
   isAuthenticated: boolean;
   isLoading: boolean;
-  signInWithGoogle: () => Promise<void>;
+  signInWithGoogle: (callbackUrl?: string) => Promise<void>;
   signOutUser: () => Promise<void>;
   refreshSession: () => Promise<Session | null>;
 };

@@ -4,8 +4,16 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/auth/use-auth";
+import { cn } from "@/lib/utils";
+import type { GoogleLoginButtonProps } from "@/types/components/common";
 
-export function GoogleLoginButton() {
+export function GoogleLoginButton({
+  label = "Continue with Google",
+  returnHere = false,
+  size = "lg",
+  variant = "default",
+  className,
+}: GoogleLoginButtonProps) {
   const { isLoading: isAuthLoading, signInWithGoogle } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
   const isPending = isLoading || isAuthLoading;
@@ -13,17 +21,19 @@ export function GoogleLoginButton() {
   return (
     <Button
       type="button"
-      size="lg"
+      size={size}
+      variant={variant}
       disabled={isPending}
       onClick={() => {
         setIsLoading(true);
-        void signInWithGoogle().finally(() => {
+        const callbackUrl = returnHere ? `${window.location.pathname}${window.location.search}` : undefined;
+        void signInWithGoogle(callbackUrl).finally(() => {
           setIsLoading(false);
         });
       }}
-      className="h-11 px-5"
+      className={cn(size === "lg" && "h-11 px-5", className)}
     >
-      {isPending ? "Opening Google..." : "Continue with Google"}
+      {isPending ? "Opening Google…" : label}
     </Button>
   );
 }

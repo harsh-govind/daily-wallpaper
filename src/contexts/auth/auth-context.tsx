@@ -36,8 +36,8 @@ function AuthContextProvider({ children }: AuthProviderProps) {
       status,
       isAuthenticated: status === "authenticated",
       isLoading: status === "loading",
-      signInWithGoogle: async () => {
-        await signIn("google", { callbackUrl: AUTH_REDIRECTS.afterSignIn });
+      signInWithGoogle: async (callbackUrl?: string) => {
+        await signIn("google", { callbackUrl: callbackUrl ?? AUTH_REDIRECTS.afterSignIn });
       },
       signOutUser: async () => {
         await signOut({ callbackUrl: AUTH_REDIRECTS.afterSignOut });

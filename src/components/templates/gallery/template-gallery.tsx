@@ -1,13 +1,10 @@
 "use client";
 
-import { Bookmark } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 
+import { SiteHeader } from "@/components/layout/site-header";
 import { TemplateCard } from "@/components/templates/gallery/template-card";
-import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { ROUTES } from "@/constants/app/routes";
 import { TEMPLATE_CATEGORIES } from "@/constants/templates/categories";
 import { TEMPLATE_DEFINITIONS } from "@/constants/templates/registry";
 import type { TemplateCategory } from "@/types/templates/definition";
@@ -19,21 +16,14 @@ export function TemplateGallery() {
   );
 
   return (
-    <main className="min-h-screen bg-background px-6 py-10">
+    <main className="min-h-screen bg-background px-6 pt-5 pb-10">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
-        <header className="flex items-start justify-between gap-4">
-          <div className="min-w-0 space-y-2">
-            <h1 className="text-3xl font-semibold tracking-normal">Templates</h1>
-            <p className="text-sm text-muted-foreground">
-              Living lock screen wallpapers for iPhone. Pick one, make it yours, and let it update itself every day.
-            </p>
-          </div>
-          <Button variant="outline" className="shrink-0" asChild>
-            <Link href={ROUTES.wallpapers}>
-              <Bookmark />
-              My wallpapers
-            </Link>
-          </Button>
+        <SiteHeader />
+        <header className="space-y-2">
+          <h1 className="text-3xl font-semibold tracking-normal">Templates</h1>
+          <p className="text-sm text-muted-foreground">
+            Living lock screen wallpapers for iPhone. Pick one, make it yours, and let it update itself every day.
+          </p>
         </header>
 
         <ToggleGroup

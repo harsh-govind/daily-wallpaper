@@ -78,4 +78,5 @@ export type ExportPanelProps = {
   canCopy: boolean;
   onCopyUrl: () => Promise<string>;
   linkNote: string;
+  requiresSignIn: boolean;
 };
