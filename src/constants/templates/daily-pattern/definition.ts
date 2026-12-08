@@ -1,3 +1,4 @@
+import { PATTERN_STYLE_OPTIONS } from "@/constants/templates/daily-pattern/pattern";
 import { FIELD_GROUPS } from "@/constants/templates/shared/common-fields";
 import type { TemplateDefinition } from "@/types/templates/definition";
 
@@ -14,7 +15,7 @@ export const DAILY_PATTERN_TEMPLATE: TemplateDefinition = {
   name: "Daily Pattern",
   tagline: "New generative art every morning",
   description:
-    "A pattern grown from today's date, so your lock screen is different every day but the same all day. Truchet arcs, a maze, scattered dots or folded triangles, in your colors.",
+    "A pattern grown from today's date, so your lock screen is different every day but the same all day. Arcs, mazes, petals, weaves, rings, moons and more, in your colors.",
   category: "art",
   usesCells: false,
   fields: [
@@ -23,13 +24,7 @@ export const DAILY_PATTERN_TEMPLATE: TemplateDefinition = {
       label: "Pattern",
       group: FIELD_GROUPS.content,
       type: "select",
-      display: "segmented",
-      options: [
-        { value: "truchet", label: "Arcs" },
-        { value: "maze", label: "Maze" },
-        { value: "dots", label: "Dots" },
-        { value: "triangles", label: "Folds" },
-      ],
+      options: PATTERN_STYLE_OPTIONS,
       defaultValue: "truchet",
     },
     {
