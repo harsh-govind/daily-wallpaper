@@ -1,4 +1,6 @@
+import { PATTERN_STYLES } from "@/constants/templates/daily-pattern/pattern";
 import { BACKDROP_STYLES } from "@/constants/wallpaper/backdrop";
+import type { PatternStyle } from "@/types/templates/pattern";
 import { DEFAULT_WIDGET_PLACEMENT } from "@/constants/wallpaper/widgets";
 import type { BackdropStyle } from "@/types/wallpaper/backdrop";
 import type { WidgetPlacement } from "@/types/wallpaper/layout";
@@ -25,4 +27,8 @@ export function parseTodayStyle(value: string): TodayStyle {
 
 export function parseBackdropStyle(value: string): BackdropStyle {
   return BACKDROP_STYLES.find((style) => style === value) ?? "solid";
+}
+
+export function parsePatternStyle(value: string): PatternStyle {
+  return PATTERN_STYLES.find((style) => style === value) ?? "truchet";
 }

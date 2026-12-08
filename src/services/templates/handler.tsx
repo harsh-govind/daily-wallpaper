@@ -17,11 +17,13 @@ import {
 } from "@/lib/templates/options";
 import { findTemplateDefinition, templateFields } from "@/lib/templates/registry";
 import { isValidTimeZone, todayInTimeZone } from "@/lib/utils/date";
+import { contentPanelRect, panelContentArea } from "@/lib/wallpaper/backdrop";
 import { buildPalette } from "@/lib/wallpaper/colors";
 import { getLockScreenRegions } from "@/lib/wallpaper/layout";
 import {
   parseBackdropStyle,
   parseCellShape,
+  parsePatternStyle,
   parseTodayStyle,
   parseWidgetPlacement,
 } from "@/lib/wallpaper/options";
@@ -74,12 +76,18 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
   const widgets = parseWidgetPlacement(options.string(COMMON_FIELD_KEYS.widgets));
   const regions = getLockScreenRegions(device, widgets);
   const customColors = options.boolean(COMMON_FIELD_KEYS.customColors);
+  const scale = device.pxWidth / device.ptWidth;
+  const backdropStyle = parseBackdropStyle(options.string(COMMON_FIELD_KEYS.backdrop));
+  const panel =
+    backdropStyle !== "solid" && options.boolean(COMMON_FIELD_KEYS.panel)
+      ? contentPanelRect(regions.safeZone, scale)
+      : null;
   const context: TemplateRenderContext = {
     device,
     widgets,
     regions,
-    area: regions.safeZone,
-    scale: device.pxWidth / device.ptWidth,
+    area: panel ? panelContentArea(panel, scale) : regions.safeZone,
+    scale,
     palette: buildPalette(
       options.string(COMMON_FIELD_KEYS.palette),
       customColors
@@ -90,10 +98,12 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
         : {},
     ),
     backdrop: {
-      style: parseBackdropStyle(options.string(COMMON_FIELD_KEYS.backdrop)),
+      style: backdropStyle,
       intensity: options.number(COMMON_FIELD_KEYS.backdropIntensity),
       grain: options.boolean(COMMON_FIELD_KEYS.grain),
+      pattern: parsePatternStyle(options.string(COMMON_FIELD_KEYS.backdropPattern)),
     },
+    panel,
     shape: parseCellShape(options.string(COMMON_FIELD_KEYS.shape)),
     todayStyle: parseTodayStyle(options.string(COMMON_FIELD_KEYS.today)),
     widthRatio: (options.number(COMMON_FIELD_KEYS.gridWidth) || 62) / 100,

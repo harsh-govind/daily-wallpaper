@@ -49,6 +49,7 @@ export type TemplateRenderContext = {
   scale: number;
   palette: Palette;
   backdrop: Backdrop;
+  panel: Rect | null;
   shape: CellShape;
   todayStyle: TodayStyle;
   widthRatio: number;

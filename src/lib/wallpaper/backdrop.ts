@@ -1,6 +1,7 @@
-import { BACKDROP_TUNING as T, GRAIN } from "@/constants/wallpaper/backdrop";
+import { BACKDROP_TUNING as T, CONTENT_PANEL_PT, GRAIN } from "@/constants/wallpaper/backdrop";
 import { mixColors, withAlpha } from "@/lib/wallpaper/colors";
 import type { Palette } from "@/types/templates/render";
+import type { Rect } from "@/types/wallpaper/layout";
 import type { BackdropLayer, BackdropStyle } from "@/types/wallpaper/backdrop";
 
 const fade = (color: string, alpha: number) => withAlpha(color, Math.min(1, Math.max(0, alpha)));
@@ -63,6 +64,7 @@ export function backdropLayers(
           backgroundImage: `radial-gradient(circle at 50% ${focus}, ${fade("#000000", 0)} 45%, ${fade("#000000", T.vignetteAlpha * t)} 100%)`,
         },
       ];
+    case "pattern":
     case "solid":
       return [];
   }
@@ -71,4 +73,20 @@ export function backdropLayers(
 export function grainDataUri(width: number, height: number) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="${GRAIN.baseFrequency}" numOctaves="${GRAIN.octaves}" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>`;
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+}
+
+export function patternOpacity(intensity: number, min: number, max: number) {
+  return min + (max - min) * Math.min(1, Math.max(0, intensity / 100));
+}
+
+function inset(rect: Rect, x: number, y: number): Rect {
+  return { x: rect.x + x, y: rect.y + y, width: rect.width - x * 2, height: rect.height - y * 2 };
+}
+
+export function contentPanelRect(safeZone: Rect, scale: number): Rect {
+  return inset(safeZone, Math.round(CONTENT_PANEL_PT.marginX * scale), Math.round(CONTENT_PANEL_PT.marginY * scale));
+}
+
+export function panelContentArea(panel: Rect, scale: number): Rect {
+  return inset(panel, Math.round(CONTENT_PANEL_PT.paddingX * scale), Math.round(CONTENT_PANEL_PT.paddingY * scale));
 }

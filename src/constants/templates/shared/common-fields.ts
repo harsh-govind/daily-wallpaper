@@ -1,4 +1,5 @@
 import { DEFAULT_MODEL_ID, IPHONE_MODELS } from "@/constants/devices/iphone";
+import { PATTERN_STYLE_OPTIONS } from "@/constants/templates/daily-pattern/pattern";
 import { BACKDROP_DEFAULT_INTENSITY, BACKDROP_OPTIONS, BACKDROP_STYLES } from "@/constants/wallpaper/backdrop";
 import { DEFAULT_PALETTE_ID, PALETTES } from "@/constants/wallpaper/palettes";
 import { DEFAULT_WIDGET_PLACEMENT, WIDGET_PLACEMENTS } from "@/constants/wallpaper/widgets";
@@ -23,6 +24,8 @@ export const COMMON_FIELD_KEYS = {
   backdrop: "backdrop",
   backdropIntensity: "backdropIntensity",
   grain: "grain",
+  backdropPattern: "backdropPattern",
+  panel: "panel",
   shape: "shape",
   today: "today",
   footer: "footer",
@@ -103,6 +106,24 @@ export const STYLE_FIELDS: TemplateField[] = [
     step: 5,
     unit: "%",
     defaultValue: BACKDROP_DEFAULT_INTENSITY,
+    showWhen: { key: COMMON_FIELD_KEYS.backdrop, equals: BACKDROP_STYLES.filter((style) => style !== "solid") },
+  },
+  {
+    key: COMMON_FIELD_KEYS.backdropPattern,
+    label: "Background pattern",
+    group: FIELD_GROUPS.style,
+    type: "select",
+    options: PATTERN_STYLE_OPTIONS,
+    defaultValue: "truchet",
+    showWhen: { key: COMMON_FIELD_KEYS.backdrop, equals: "pattern" },
+  },
+  {
+    key: COMMON_FIELD_KEYS.panel,
+    label: "Frosted panel behind content",
+    group: FIELD_GROUPS.style,
+    hint: "A blurred panel that keeps dots and text clear over busy backgrounds.",
+    type: "toggle",
+    defaultValue: true,
     showWhen: { key: COMMON_FIELD_KEYS.backdrop, equals: BACKDROP_STYLES.filter((style) => style !== "solid") },
   },
   {

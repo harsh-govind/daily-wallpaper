@@ -1,8 +1,16 @@
 import type { ReactNode } from "react";
 
-import { GRAIN } from "@/constants/wallpaper/backdrop";
+import {
+  BACKDROP_PATTERN,
+  CONTENT_PANEL_ALPHA,
+  CONTENT_PANEL_PT,
+  GRAIN,
+} from "@/constants/wallpaper/backdrop";
 import { DEBUG_COLORS } from "@/constants/wallpaper/debug";
-import { backdropLayers, grainDataUri } from "@/lib/wallpaper/backdrop";
+import { patternTiles } from "@/lib/templates/pattern";
+import { backdropLayers, grainDataUri, patternOpacity } from "@/lib/wallpaper/backdrop";
+import { withAlpha } from "@/lib/wallpaper/colors";
+import { tileShapes } from "@/services/templates/shared/views/pattern-tiles";
 import type { TemplateRenderContext } from "@/types/templates/render";
 import type { Rect } from "@/types/wallpaper/layout";
 
@@ -25,29 +33,113 @@ export function renderFrame(context: TemplateRenderContext, content: ReactNode, 
   );
 }
 
-function renderBackdrop(context: TemplateRenderContext) {
+function backdropFill(context: TemplateRenderContext) {
   const { area, device, backdrop, palette } = context;
   const focusY = (area.y + area.height / 2) / device.pxHeight;
-  const fill = { position: "absolute", left: 0, top: 0, width: device.pxWidth, height: device.pxHeight } as const;
   const layers = backdropLayers(backdrop.style, backdrop.intensity, palette, focusY).map((layer) => (
-    <div key={layer.key} style={{ ...fill, display: "flex", backgroundImage: layer.backgroundImage }} />
+    <div key={layer.key} style={{ ...fullScreen(context), display: "flex", backgroundImage: layer.backgroundImage }} />
   ));
 
-  if (!backdrop.grain) {
+  if (backdrop.style !== "pattern") {
     return layers;
   }
 
+  const size = device.pxWidth / BACKDROP_PATTERN.columns;
+  const rows = Math.ceil(device.pxHeight / size);
+
   return [
-    ...layers,
+    <div
+      key="pattern"
+      style={{
+        ...fullScreen(context),
+        display: "flex",
+        opacity: patternOpacity(backdrop.intensity, BACKDROP_PATTERN.minOpacity, BACKDROP_PATTERN.maxOpacity),
+      }}
+    >
+      <svg width={device.pxWidth} height={device.pxHeight} viewBox={`0 0 ${device.pxWidth} ${device.pxHeight}`}>
+        {patternTiles(`${BACKDROP_PATTERN.seed}:${backdrop.pattern}`, BACKDROP_PATTERN.columns, rows).flatMap((tile) =>
+          tileShapes(backdrop.pattern, tile, size, context),
+        )}
+      </svg>
+    </div>,
+  ];
+}
+
+function fullScreen({ device }: TemplateRenderContext) {
+  return { position: "absolute", left: 0, top: 0, width: device.pxWidth, height: device.pxHeight } as const;
+}
+
+function renderGrain(context: TemplateRenderContext) {
+  const { device } = context;
+
+  return (
     <div
       key="grain"
       style={{
-        ...fill,
+        ...fullScreen(context),
         display: "flex",
         opacity: GRAIN.opacity,
         backgroundImage: `url(${grainDataUri(device.pxWidth, device.pxHeight)})`,
       }}
-    />,
+    />
+  );
+}
+
+function renderPanel(rect: Rect, context: TemplateRenderContext) {
+  const { scale, palette, device } = context;
+  const px = (pt: number) => Math.round(pt * scale);
+
+  return (
+    <div
+      key="panel"
+      style={{
+        position: "absolute",
+        display: "flex",
+        left: rect.x,
+        top: rect.y,
+        width: rect.width,
+        height: rect.height,
+        borderRadius: px(CONTENT_PANEL_PT.radius),
+        overflow: "hidden",
+        backgroundColor: palette.background,
+        border: `${px(CONTENT_PANEL_PT.border)}px solid ${withAlpha(palette.text, CONTENT_PANEL_ALPHA.border)}`,
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          display: "flex",
+          left: -rect.x,
+          top: -rect.y,
+          width: device.pxWidth,
+          height: device.pxHeight,
+          filter: `blur(${px(CONTENT_PANEL_PT.blur)}px)`,
+        }}
+      >
+        {backdropFill(context)}
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          display: "flex",
+          left: 0,
+          top: 0,
+          width: rect.width,
+          height: rect.height,
+          backgroundColor: withAlpha(palette.background, CONTENT_PANEL_ALPHA.tint),
+        }}
+      />
+    </div>
+  );
+}
+
+function renderBackdrop(context: TemplateRenderContext) {
+  const { backdrop, panel } = context;
+
+  return [
+    ...backdropFill(context),
+    ...(backdrop.grain ? [renderGrain(context)] : []),
+    ...(panel ? [renderPanel(panel, context)] : []),
   ];
 }
 
