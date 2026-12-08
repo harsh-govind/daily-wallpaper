@@ -4,3 +4,27 @@ export const APP_TAGLINE = "Lock screen wallpapers that update themselves.";
 
 export const APP_DESCRIPTION =
   "Living iPhone lock screen wallpapers: life calendars, year progress, GitHub streaks, moon phases and more. Customize one, copy its link, and a Shortcut refreshes it every day.";
+
+export const SITE_URL_FALLBACK = "http://localhost:3000";
+
+export const BRAND_COLORS = {
+  background: "#0a0a0a",
+  foreground: "#fafafa",
+  muted: "#a1a1a1",
+  dim: "#2a2a2a",
+  accent: "#f97316",
+} as const;
+
+export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
+
+export const APPLE_ICON_SIZE = { width: 180, height: 180 } as const;
+
+export const BRAND_MARK_GRID = { columns: 4, rows: 4, filled: 10 } as const;
+
+export const PAGE_TITLES = {
+  templates: "Templates",
+  wallpapers: "My wallpapers",
+  editWallpaper: "Edit wallpaper",
+  settings: "Settings",
+  notFound: "Page not found",
+} as const;

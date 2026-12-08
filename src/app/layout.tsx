@@ -1,9 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist_Mono } from "next/font/google";
 
 import { AppProvider } from "@/components/providers/app-provider";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE, BRAND_COLORS } from "@/constants/app/site";
 import { THEME_INIT_SCRIPT } from "@/constants/theme/theme";
+import { siteUrl } from "@/lib/app/site-url";
 import type { RootLayoutProps } from "@/types/components/common";
 
 import "./globals.css";
@@ -14,8 +16,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Wallpaper Garden",
-  description: "Template wallpapers",
+  metadataBase: siteUrl(),
+  title: { default: `${APP_NAME} · ${APP_TAGLINE}`, template: `%s · ${APP_NAME}` },
+  description: APP_DESCRIPTION,
+  applicationName: APP_NAME,
+  openGraph: { type: "website", siteName: APP_NAME, title: APP_NAME, description: APP_DESCRIPTION },
+  twitter: { card: "summary_large_image", title: APP_NAME, description: APP_DESCRIPTION },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: BRAND_COLORS.background },
+  ],
 };
 
 export default function RootLayout({ children }: RootLayoutProps) {

@@ -1,8 +1,9 @@
 "use client";
 
-import { Bookmark, Sprout } from "lucide-react";
+import { Bookmark } from "lucide-react";
 import Link from "next/link";
 
+import { BrandMark } from "@/components/brand/brand-mark";
 import { GoogleLoginButton } from "@/components/auth/google-login-button";
 import { Button } from "@/components/ui/button";
 import { APP_NAME } from "@/constants/app/site";
@@ -17,8 +18,8 @@ export function SiteHeader({ className }: SiteHeaderProps) {
   return (
     <header className={cn("flex items-center justify-between gap-4", className)}>
       <Link href={ROUTES.landing} className="flex items-center gap-2 text-sm font-semibold">
-        <span className="grid size-7 place-items-center rounded-lg bg-foreground text-background">
-          <Sprout className="size-4" />
+        <span className="overflow-hidden rounded-lg ring-1 ring-border">
+          <BrandMark size={28} />
         </span>
         {APP_NAME}
       </Link>

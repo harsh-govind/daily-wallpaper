@@ -1,11 +1,15 @@
+import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
 import { TemplateStudioLoader } from "@/components/templates/studio/template-studio-loader";
 import { AUTH_REDIRECTS } from "@/constants/app/routes";
+import { PAGE_TITLES } from "@/constants/app/site";
 import { findTemplateDefinition } from "@/lib/templates/registry";
 import { getSessionUserId } from "@/services/auth/session";
 import { findOwnedWallpaper } from "@/services/wallpapers/saved";
 import type { WallpaperPageProps } from "@/types/components/wallpapers";
+
+export const metadata: Metadata = { title: PAGE_TITLES.editWallpaper };
 
 export default async function WallpaperPage({ params }: WallpaperPageProps) {
   const userId = await getSessionUserId();
