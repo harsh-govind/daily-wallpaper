@@ -13,7 +13,8 @@ export function useTheme() {
   const theme = useSyncExternalStore(subscribeToTheme, readResolvedTheme, serverResolvedTheme);
 
   function toggle() {
-    writeThemePreference(theme === "dark" ? "light" : "dark");
+    const next: ResolvedTheme = theme === "dark" ? "light" : "dark";
+    writeThemePreference(next === resolveTheme("system") ? "system" : next);
   }
 
   return { theme, toggle };
