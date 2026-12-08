@@ -1,4 +1,5 @@
 import { DEFAULT_MODEL_ID, IPHONE_MODELS } from "@/constants/devices/iphone";
+import { BACKDROP_DEFAULT_INTENSITY, BACKDROP_OPTIONS, BACKDROP_STYLES } from "@/constants/wallpaper/backdrop";
 import { DEFAULT_PALETTE_ID, PALETTES } from "@/constants/wallpaper/palettes";
 import { DEFAULT_WIDGET_PLACEMENT, WIDGET_PLACEMENTS } from "@/constants/wallpaper/widgets";
 import type { TemplateField } from "@/types/templates/definition";
@@ -19,6 +20,9 @@ export const COMMON_FIELD_KEYS = {
   customColors: "customColors",
   accent: "accent",
   background: "background",
+  backdrop: "backdrop",
+  backdropIntensity: "backdropIntensity",
+  grain: "grain",
   shape: "shape",
   today: "today",
   footer: "footer",
@@ -79,6 +83,35 @@ export const STYLE_FIELDS: TemplateField[] = [
     type: "color",
     defaultValue: "#000000",
     showWhen: { key: COMMON_FIELD_KEYS.customColors, equals: "true" },
+  },
+  {
+    key: COMMON_FIELD_KEYS.backdrop,
+    label: "Background",
+    group: FIELD_GROUPS.style,
+    hint: "Built from your palette colors.",
+    type: "select",
+    options: BACKDROP_OPTIONS,
+    defaultValue: "solid",
+  },
+  {
+    key: COMMON_FIELD_KEYS.backdropIntensity,
+    label: "Background intensity",
+    group: FIELD_GROUPS.style,
+    type: "number",
+    min: 10,
+    max: 100,
+    step: 5,
+    unit: "%",
+    defaultValue: BACKDROP_DEFAULT_INTENSITY,
+    showWhen: { key: COMMON_FIELD_KEYS.backdrop, equals: BACKDROP_STYLES.filter((style) => style !== "solid") },
+  },
+  {
+    key: COMMON_FIELD_KEYS.grain,
+    label: "Film grain",
+    group: FIELD_GROUPS.style,
+    hint: "A fine noise texture over the background.",
+    type: "toggle",
+    defaultValue: false,
   },
 ];
 

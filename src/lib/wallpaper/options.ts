@@ -1,4 +1,6 @@
+import { BACKDROP_STYLES } from "@/constants/wallpaper/backdrop";
 import { DEFAULT_WIDGET_PLACEMENT } from "@/constants/wallpaper/widgets";
+import type { BackdropStyle } from "@/types/wallpaper/backdrop";
 import type { WidgetPlacement } from "@/types/wallpaper/layout";
 import type { CellShape, TodayStyle } from "@/types/templates/render";
 
@@ -19,4 +21,8 @@ export function parseCellShape(value: string): CellShape {
 
 export function parseTodayStyle(value: string): TodayStyle {
   return TODAY_STYLES.find((style) => style === value) ?? "ring";
+}
+
+export function parseBackdropStyle(value: string): BackdropStyle {
+  return BACKDROP_STYLES.find((style) => style === value) ?? "solid";
 }

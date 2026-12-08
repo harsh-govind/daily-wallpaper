@@ -19,7 +19,12 @@ import { findTemplateDefinition, templateFields } from "@/lib/templates/registry
 import { isValidTimeZone, todayInTimeZone } from "@/lib/utils/date";
 import { buildPalette } from "@/lib/wallpaper/colors";
 import { getLockScreenRegions } from "@/lib/wallpaper/layout";
-import { parseCellShape, parseTodayStyle, parseWidgetPlacement } from "@/lib/wallpaper/options";
+import {
+  parseBackdropStyle,
+  parseCellShape,
+  parseTodayStyle,
+  parseWidgetPlacement,
+} from "@/lib/wallpaper/options";
 import { TEMPLATE_SERVER_MODULES } from "@/services/templates/registry";
 import { loadWallpaperFonts } from "@/services/templates/shared/fonts";
 import { renderFrame } from "@/services/templates/shared/views/frame";
@@ -84,6 +89,11 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
           }
         : {},
     ),
+    backdrop: {
+      style: parseBackdropStyle(options.string(COMMON_FIELD_KEYS.backdrop)),
+      intensity: options.number(COMMON_FIELD_KEYS.backdropIntensity),
+      grain: options.boolean(COMMON_FIELD_KEYS.grain),
+    },
     shape: parseCellShape(options.string(COMMON_FIELD_KEYS.shape)),
     todayStyle: parseTodayStyle(options.string(COMMON_FIELD_KEYS.today)),
     widthRatio: (options.number(COMMON_FIELD_KEYS.gridWidth) || 62) / 100,

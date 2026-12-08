@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import type { IphoneModel } from "@/types/devices/iphone";
+import type { Backdrop } from "@/types/wallpaper/backdrop";
 import type { OptionReader } from "@/lib/templates/options";
 import type { LockScreenRegions, Rect, WidgetPlacement } from "@/types/wallpaper/layout";
 
@@ -47,6 +48,7 @@ export type TemplateRenderContext = {
   area: Rect;
   scale: number;
   palette: Palette;
+  backdrop: Backdrop;
   shape: CellShape;
   todayStyle: TodayStyle;
   widthRatio: number;
