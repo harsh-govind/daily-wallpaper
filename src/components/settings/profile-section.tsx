@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { toast } from "sonner";
 
 import { SettingsSection } from "@/components/settings/settings-section";
 import { Button } from "@/components/ui/button";
@@ -15,20 +16,18 @@ import type { ProfileSectionProps } from "@/types/components/settings";
 export function ProfileSection({ profile, onSaved }: ProfileSectionProps) {
   const [name, setName] = useState(profile.name ?? "");
   const [pending, setPending] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
   const trimmed = name.trim();
   const dirty = trimmed !== (profile.name ?? "");
 
   async function save(event: React.FormEvent) {
     event.preventDefault();
     setPending(true);
-    setMessage(null);
 
     try {
       onSaved(await updateProfile({ name: trimmed }));
-      setMessage(PROFILE_MESSAGES.saved);
+      toast.success(PROFILE_MESSAGES.saved);
     } catch (caught) {
-      setMessage(caught instanceof Error ? caught.message : PROFILE_MESSAGES.saveFailed);
+      toast.error(caught instanceof Error ? caught.message : PROFILE_MESSAGES.saveFailed);
     } finally {
       setPending(false);
     }
@@ -56,16 +55,12 @@ export function ProfileSection({ profile, onSaved }: ProfileSectionProps) {
             id="profile-name"
             value={name}
             maxLength={PROFILE_NAME_MAX_LENGTH}
-            onChange={(event) => {
-              setName(event.target.value);
-              setMessage(null);
-            }}
+            onChange={(event) => setName(event.target.value)}
           />
           <Button type="submit" disabled={!dirty || !trimmed || pending}>
             Save
           </Button>
         </div>
-        {message ? <p className="text-xs text-muted-foreground">{message}</p> : null}
       </form>
     </SettingsSection>
   );

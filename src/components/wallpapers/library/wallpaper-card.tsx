@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
 
 import {
   AlertDialog,
@@ -28,7 +29,7 @@ import { FetchLogDialog } from "@/components/wallpapers/library/fetch-log";
 import { RenameWallpaperDialog } from "@/components/wallpapers/library/rename-dialog";
 import { TEMPLATE_QUERY_KEYS } from "@/constants/templates/shared/api";
 import { COPY_FEEDBACK_MS } from "@/constants/templates/studio";
-import { SAVE_MESSAGES } from "@/constants/wallpapers/saved";
+import { SAVE_MESSAGES, WALLPAPER_TOASTS } from "@/constants/wallpapers/saved";
 import { savedImagePath, templateImagePath, wallpaperPath } from "@/lib/app/routes";
 import { findTemplateDefinition } from "@/lib/templates/registry";
 import { cn } from "@/lib/utils";
@@ -37,7 +38,7 @@ import { formatRelativeTime, isSuccessStatus } from "@/lib/wallpapers/format";
 import { savedOptionsToParams } from "@/lib/wallpapers/options";
 import type { WallpaperCardProps } from "@/types/components/wallpapers";
 
-export function WallpaperCard({ wallpaper, onDelete, onError }: WallpaperCardProps) {
+export function WallpaperCard({ wallpaper, onDelete }: WallpaperCardProps) {
   const router = useRouter();
   const [copied, setCopied] = useState(false);
   const [logOpen, setLogOpen] = useState(false);
@@ -51,15 +52,17 @@ export function WallpaperCard({ wallpaper, onDelete, onError }: WallpaperCardPro
   async function copyLink() {
     await navigator.clipboard.writeText(`${window.location.origin}${savedImagePath(wallpaper.publicId)}`);
     setCopied(true);
+    toast.success(WALLPAPER_TOASTS.linkCopied);
     window.setTimeout(() => setCopied(false), COPY_FEEDBACK_MS);
   }
 
-  async function run(action: () => Promise<unknown>) {
+  async function run(action: () => Promise<unknown>, message: string, description?: string) {
     try {
       await action();
       router.refresh();
+      toast.success(message, { description });
     } catch (caught) {
-      onError(caught instanceof Error ? caught.message : SAVE_MESSAGES.actionFailed);
+      toast.error(caught instanceof Error ? caught.message : SAVE_MESSAGES.actionFailed);
     }
   }
 
@@ -105,7 +108,7 @@ export function WallpaperCard({ wallpaper, onDelete, onError }: WallpaperCardPro
                 <TextCursorInput />
                 Rename
               </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => run(() => duplicateWallpaper(wallpaper.id))}>
+              <DropdownMenuItem onSelect={() => run(() => duplicateWallpaper(wallpaper.id), WALLPAPER_TOASTS.duplicated)}>
                 <CopyPlus />
                 Duplicate
               </DropdownMenuItem>
@@ -170,7 +173,6 @@ export function WallpaperCard({ wallpaper, onDelete, onError }: WallpaperCardPro
         open={renameOpen}
         onOpenChange={setRenameOpen}
         onRenamed={() => router.refresh()}
-        onError={onError}
       />
       <AlertDialog open={regenerateOpen} onOpenChange={setRegenerateOpen}>
         <AlertDialogContent>
@@ -180,7 +182,11 @@ export function WallpaperCard({ wallpaper, onDelete, onError }: WallpaperCardPro
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={() => run(() => regenerateWallpaperLink(wallpaper.id))}>
+            <AlertDialogAction onClick={() => run(
+                  () => regenerateWallpaperLink(wallpaper.id),
+                  WALLPAPER_TOASTS.linkRegenerated,
+                  WALLPAPER_TOASTS.linkRegeneratedDescription,
+                )}>
               Regenerate
             </AlertDialogAction>
           </AlertDialogFooter>

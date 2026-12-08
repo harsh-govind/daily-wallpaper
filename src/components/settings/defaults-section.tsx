@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "sonner";
 
 import { SettingsSection } from "@/components/settings/settings-section";
 import { Button } from "@/components/ui/button";
@@ -28,7 +29,6 @@ export function DefaultsSection({ profile, onSaved }: ProfileSectionProps) {
   const [timeZone, setTimeZone] = useState(profile.timeZone ?? AUTO_OPTION);
   const [applyToAll, setApplyToAll] = useState(false);
   const [pending, setPending] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
   const [zones] = useState(supportedTimeZones);
   const [deviceZone] = useState(currentTimeZone);
   const modelGroups = [...groupModelsByYear().entries()].sort(([a], [b]) => b - a);
@@ -38,7 +38,6 @@ export function DefaultsSection({ profile, onSaved }: ProfileSectionProps) {
   async function save(event: React.FormEvent) {
     event.preventDefault();
     setPending(true);
-    setMessage(null);
 
     try {
       onSaved(
@@ -49,19 +48,12 @@ export function DefaultsSection({ profile, onSaved }: ProfileSectionProps) {
         }),
       );
       setApplyToAll(false);
-      setMessage(PROFILE_MESSAGES.saved);
+      toast.success(PROFILE_MESSAGES.saved);
     } catch (caught) {
-      setMessage(caught instanceof Error ? caught.message : PROFILE_MESSAGES.saveFailed);
+      toast.error(caught instanceof Error ? caught.message : PROFILE_MESSAGES.saveFailed);
     } finally {
       setPending(false);
     }
-  }
-
-  function change(setter: (value: string) => void) {
-    return (value: string) => {
-      setter(value);
-      setMessage(null);
-    };
   }
 
   return (
@@ -72,7 +64,7 @@ export function DefaultsSection({ profile, onSaved }: ProfileSectionProps) {
       <form onSubmit={save} className="grid gap-4">
         <div className="grid gap-2">
           <Label htmlFor="default-model">iPhone model</Label>
-          <Select value={model} onValueChange={change(setModel)}>
+          <Select value={model} onValueChange={setModel}>
             <SelectTrigger id="default-model" className="w-full">
               <SelectValue />
             </SelectTrigger>
@@ -95,7 +87,7 @@ export function DefaultsSection({ profile, onSaved }: ProfileSectionProps) {
 
         <div className="grid gap-2">
           <Label htmlFor="default-time-zone">Time zone</Label>
-          <Select value={timeZone} onValueChange={change(setTimeZone)}>
+          <Select value={timeZone} onValueChange={setTimeZone}>
             <SelectTrigger id="default-time-zone" className="w-full">
               <SelectValue />
             </SelectTrigger>
@@ -117,10 +109,7 @@ export function DefaultsSection({ profile, onSaved }: ProfileSectionProps) {
             <Checkbox
               id="apply-time-zone"
               checked={applyToAll}
-              onCheckedChange={(checked) => {
-                setApplyToAll(checked === true);
-                setMessage(null);
-              }}
+              onCheckedChange={(checked) => setApplyToAll(checked === true)}
             />
             <Label htmlFor="apply-time-zone" className="text-sm font-normal">
               Also use it for my {profile.wallpaperCount} saved{" "}
@@ -133,8 +122,7 @@ export function DefaultsSection({ profile, onSaved }: ProfileSectionProps) {
           <Button type="submit" disabled={!dirty || pending}>
             Save defaults
           </Button>
-          {message ? <p className="text-xs text-muted-foreground">{message}</p> : null}
-        </div>
+          </div>
       </form>
     </SettingsSection>
   );

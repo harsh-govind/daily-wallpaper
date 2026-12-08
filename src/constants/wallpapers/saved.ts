@@ -36,6 +36,15 @@ export const SAVE_MESSAGES = {
   deleteDescription: "Its link will stop working and any Shortcut using it will fail to update.",
 } as const;
 
+export const WALLPAPER_TOASTS = {
+  linkCopied: "Link copied",
+  renamed: "Renamed",
+  duplicated: "Duplicated",
+  deleted: "Wallpaper deleted",
+  linkRegenerated: "New link ready",
+  linkRegeneratedDescription: "Copy it again and paste it into your Shortcut.",
+} as const;
+
 export const LINK_NOTES = {
   signedOut: "Sign in with Google to save this wallpaper and get a link that refreshes your lock screen every day.",
   saved: "This link always serves your latest saved version. Every fetch shows up in My wallpapers.",
@@ -47,3 +56,5 @@ export const RENDER_CACHE = {
   ttlMs: 15 * 60 * 1000,
   maxEntries: 200,
 } as const;
+
+export const LIBRARY_SKELETON_CARDS = 4;

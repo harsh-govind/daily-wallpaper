@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -12,11 +13,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { SAVE_MESSAGES, SAVED_NAME_MAX_LENGTH } from "@/constants/wallpapers/saved";
+import { SAVE_MESSAGES, SAVED_NAME_MAX_LENGTH, WALLPAPER_TOASTS } from "@/constants/wallpapers/saved";
 import { updateWallpaper } from "@/lib/wallpapers/api-client";
 import type { RenameWallpaperDialogProps } from "@/types/components/wallpapers";
 
-export function RenameWallpaperDialog({ wallpaper, open, onOpenChange, onRenamed, onError }: RenameWallpaperDialogProps) {
+export function RenameWallpaperDialog({ wallpaper, open, onOpenChange, onRenamed }: RenameWallpaperDialogProps) {
   const [name, setName] = useState(wallpaper.name);
   const [pending, setPending] = useState(false);
   const trimmed = name.trim();
@@ -43,8 +44,9 @@ export function RenameWallpaperDialog({ wallpaper, open, onOpenChange, onRenamed
       await updateWallpaper(wallpaper.id, { name: trimmed });
       onOpenChange(false);
       onRenamed();
+      toast.success(WALLPAPER_TOASTS.renamed);
     } catch (caught) {
-      onError(caught instanceof Error ? caught.message : SAVE_MESSAGES.actionFailed);
+      toast.error(caught instanceof Error ? caught.message : SAVE_MESSAGES.actionFailed);
     } finally {
       setPending(false);
     }

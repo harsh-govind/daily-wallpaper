@@ -3,6 +3,7 @@ import { Geist_Mono } from "next/font/google";
 
 import { AppProvider } from "@/components/providers/app-provider";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { Toaster } from "@/components/ui/sonner";
 import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE, BRAND_COLORS } from "@/constants/app/site";
 import { THEME_INIT_SCRIPT } from "@/constants/theme/theme";
 import { siteUrl } from "@/lib/app/site-url";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body className="min-h-full flex flex-col">
         <AppProvider>{children}</AppProvider>
         <ThemeToggle />
+        <Toaster position="bottom-center" />
       </body>
     </html>
   );

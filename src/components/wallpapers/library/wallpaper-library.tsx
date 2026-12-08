@@ -1,15 +1,16 @@
 "use client";
 
-import { Plus, RefreshCw } from "lucide-react";
+import { ImageIcon, Plus, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { toast } from "sonner";
 
 import { SiteHeader } from "@/components/layout/site-header";
 import { Button } from "@/components/ui/button";
 import { WallpaperCard } from "@/components/wallpapers/library/wallpaper-card";
 import { ROUTES } from "@/constants/app/routes";
-import { SAVE_MESSAGES } from "@/constants/wallpapers/saved";
+import { SAVE_MESSAGES, WALLPAPER_TOASTS } from "@/constants/wallpapers/saved";
 import { deleteWallpaper } from "@/lib/wallpapers/api-client";
 import type { WallpaperLibraryProps } from "@/types/components/wallpapers";
 
@@ -17,17 +18,15 @@ export function WallpaperLibrary({ wallpapers }: WallpaperLibraryProps) {
   const router = useRouter();
   const [refreshing, startRefresh] = useTransition();
   const [removed, setRemoved] = useState<string[]>([]);
-  const [error, setError] = useState<string | null>(null);
   const visible = wallpapers.filter((wallpaper) => !removed.includes(wallpaper.id));
 
   async function remove(id: string) {
-    setError(null);
-
     try {
       await deleteWallpaper(id);
       setRemoved((current) => [...current, id]);
+      toast.success(WALLPAPER_TOASTS.deleted);
     } catch {
-      setError(SAVE_MESSAGES.deleteFailed);
+      toast.error(SAVE_MESSAGES.deleteFailed);
     }
   }
 
@@ -56,17 +55,27 @@ export function WallpaperLibrary({ wallpapers }: WallpaperLibraryProps) {
           </div>
         </header>
 
-        {error ? <p className="text-sm text-destructive">{error}</p> : null}
-
         {visible.length ? (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {visible.map((wallpaper) => (
-              <WallpaperCard key={wallpaper.id} wallpaper={wallpaper} onDelete={remove} onError={setError} />
+              <WallpaperCard key={wallpaper.id} wallpaper={wallpaper} onDelete={remove} />
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed p-10 text-center text-sm text-muted-foreground">
-            Nothing saved yet. Pick a template, customize it, and hit Save.
+          <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed px-6 py-16 text-center">
+            <span className="grid size-12 place-items-center rounded-full bg-muted">
+              <ImageIcon className="size-5 text-muted-foreground" />
+            </span>
+            <div className="space-y-1">
+              <h2 className="font-medium">No saved wallpapers yet</h2>
+              <p className="max-w-sm text-sm text-muted-foreground">
+                Pick a template, make it yours and hit Save. You get a permanent link your Shortcut can fetch every
+                day.
+              </p>
+            </div>
+            <Button asChild>
+              <Link href={ROUTES.templates}>Browse templates</Link>
+            </Button>
           </div>
         )}
       </div>

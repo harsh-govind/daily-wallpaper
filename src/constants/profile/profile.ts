@@ -19,3 +19,5 @@ export const PROFILE_MESSAGES = {
 } as const;
 
 export const EXPORT_FILE_NAME = "wallpaper-garden-export.json";
+
+export const SETTINGS_SKELETON_SECTIONS = [176, 246, 118, 118, 138] as const;

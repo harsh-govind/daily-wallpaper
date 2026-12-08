@@ -13,3 +13,5 @@ export const STUDIO_MESSAGES = {
 export const STUDIO_COLUMN_MIN_WIDTH = 320;
 
 export const STUDIO_MAX_COLUMNS = 3;
+
+export const STUDIO_SKELETON_TILES = [220, 180, 260, 200] as const;

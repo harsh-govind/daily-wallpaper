@@ -2,6 +2,7 @@
 
 import { Download, Trash2 } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 
 import { SiteHeader } from "@/components/layout/site-header";
 import { DefaultsSection } from "@/components/settings/defaults-section";
@@ -31,18 +32,16 @@ export function Settings({ profile: initialProfile }: SettingsProps) {
   const { signOutUser } = useAuth();
   const [profile, setProfile] = useState(initialProfile);
   const [deleting, setDeleting] = useState(false);
-  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   async function removeAccount() {
     setDeleting(true);
-    setDeleteError(null);
 
     try {
       await deleteAccount();
       await signOutUser();
     } catch (caught) {
       setDeleting(false);
-      setDeleteError(caught instanceof Error ? caught.message : PROFILE_MESSAGES.deleteFailed);
+      toast.error(caught instanceof Error ? caught.message : PROFILE_MESSAGES.deleteFailed);
     }
   }
 
@@ -101,7 +100,6 @@ export function Settings({ profile: initialProfile }: SettingsProps) {
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
-          {deleteError ? <p className="text-sm text-destructive">{deleteError}</p> : null}
         </SettingsSection>
       </div>
     </main>
