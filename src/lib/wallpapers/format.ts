@@ -43,9 +43,15 @@ export function formatDuration(ms: number) {
   return ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(1)} s`;
 }
 
+const CLIENT_LABELS = new Set([...CLIENT_PATTERNS.map(([, label]) => label), "Other", "Unknown"]);
+
 export function describeClient(userAgent: string | null) {
   if (!userAgent) {
     return "Unknown";
+  }
+
+  if (CLIENT_LABELS.has(userAgent)) {
+    return userAgent;
   }
 
   return CLIENT_PATTERNS.find(([pattern]) => pattern.test(userAgent))?.[1] ?? "Other";

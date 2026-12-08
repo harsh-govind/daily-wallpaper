@@ -13,6 +13,7 @@ import type {
 export function toSavedRecord(wallpaper: SavedWallpaper): SavedWallpaperRecord {
   return {
     id: wallpaper.id,
+    version: wallpaper.updatedAt.toISOString(),
     name: wallpaper.name,
     templateSlug: wallpaper.templateSlug,
     options: isSavedOptions(wallpaper.options) ? wallpaper.options : {},

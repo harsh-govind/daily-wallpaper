@@ -28,6 +28,7 @@ export const GRAIN = {
   baseFrequency: 0.85,
   octaves: 3,
   opacity: 0.13,
+  tile: 192,
 } as const;
 
 export const BACKDROP_PATTERN = {

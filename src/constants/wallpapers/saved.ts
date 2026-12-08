@@ -27,3 +27,8 @@ export const LINK_NOTES = {
   unsavedChanges: "Copy URL saves your changes first, so the link always matches the preview.",
   unsaved: "Copy URL saves this wallpaper and copies its permanent link.",
 } as const;
+
+export const RENDER_CACHE = {
+  ttlMs: 15 * 60 * 1000,
+  maxEntries: 200,
+} as const;

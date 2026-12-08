@@ -20,6 +20,7 @@ export type FetchLogEntry = {
 
 export type SavedWallpaperRecord = {
   id: string;
+  version: string;
   name: string;
   templateSlug: string;
   options: SavedOptions;
@@ -61,4 +62,11 @@ export type UseSaveWallpaperOptions = {
   query: string;
   timeZone: string;
   defaultName: string;
+};
+
+export type CachedRender = {
+  body: ArrayBuffer;
+  status: number;
+  headers: [string, string][];
+  expiresAt: number;
 };

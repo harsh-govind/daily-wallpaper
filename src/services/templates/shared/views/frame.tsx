@@ -70,8 +70,6 @@ function fullScreen({ device }: TemplateRenderContext) {
 }
 
 function renderGrain(context: TemplateRenderContext) {
-  const { device } = context;
-
   return (
     <div
       key="grain"
@@ -79,7 +77,9 @@ function renderGrain(context: TemplateRenderContext) {
         ...fullScreen(context),
         display: "flex",
         opacity: GRAIN.opacity,
-        backgroundImage: `url(${grainDataUri(device.pxWidth, device.pxHeight)})`,
+        backgroundImage: `url(${grainDataUri(GRAIN.tile)})`,
+        backgroundSize: `${GRAIN.tile}px ${GRAIN.tile}px`,
+        backgroundRepeat: "repeat",
       }}
     />
   );

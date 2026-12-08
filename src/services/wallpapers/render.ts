@@ -3,7 +3,10 @@ import { after } from "next/server";
 import { TEMPLATE_QUERY_KEYS } from "@/constants/templates/shared/api";
 import { SAVED_ERRORS, SAVED_IMAGE_CACHE_CONTROL } from "@/constants/wallpapers/saved";
 import { savedOptionsToParams } from "@/lib/wallpapers/options";
+import { todayInTimeZone } from "@/lib/utils/date";
+import { describeClient } from "@/lib/wallpapers/format";
 import { createTemplateResponse } from "@/services/templates/handler";
+import { cacheRender, readCachedRender } from "@/services/wallpapers/render-cache";
 import { recordFetch } from "@/services/wallpapers/fetch-log";
 import { findWallpaperById } from "@/services/wallpapers/saved";
 import type { TemplateApiError } from "@/types/templates/studio";
@@ -32,13 +35,19 @@ export async function createSavedWallpaperResponse(id: string, request: Request)
     params.set(TEMPLATE_QUERY_KEYS.download, download);
   }
 
-  const response = await createTemplateResponse(wallpaper.templateSlug, params).catch(
-    (error: unknown) =>
-      Response.json({ error: error instanceof Error ? error.message : String(error) }, { status: 500 }),
-  );
+  const cacheKey = [wallpaper.id, wallpaper.version, todayInTimeZone(wallpaper.timeZone), download ?? ""].join(":");
+  const response =
+    readCachedRender(cacheKey) ??
+    (await cacheRender(
+      cacheKey,
+      await createTemplateResponse(wallpaper.templateSlug, params).catch(
+        (error: unknown) =>
+          Response.json({ error: error instanceof Error ? error.message : String(error) }, { status: 500 }),
+      ),
+    ));
   const error = await readError(response);
   const durationMs = Date.now() - startedAt;
-  const userAgent = request.headers.get("user-agent");
+  const userAgent = describeClient(request.headers.get("user-agent"));
 
   after(() =>
     recordFetch({ wallpaperId: wallpaper.id, status: response.status, durationMs, userAgent, error }).catch(
