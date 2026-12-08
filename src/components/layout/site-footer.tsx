@@ -12,8 +12,14 @@ export function SiteFooter() {
           <Link href={ROUTES.templates} className="hover:text-foreground">
             Templates
           </Link>
-          <Link href={ROUTES.wallpapers} className="hover:text-foreground">
-            My wallpapers
+          <Link href={ROUTES.guide} className="hover:text-foreground">
+            Setup guide
+          </Link>
+          <Link href={ROUTES.privacy} className="hover:text-foreground">
+            Privacy
+          </Link>
+          <Link href={ROUTES.terms} className="hover:text-foreground">
+            Terms
           </Link>
         </nav>
       </div>

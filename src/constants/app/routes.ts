@@ -3,6 +3,9 @@ export const ROUTES = {
   templates: "/templates",
   wallpapers: "/wallpapers",
   settings: "/settings",
+  guide: "/guide",
+  privacy: "/privacy",
+  terms: "/terms",
 } as const;
 
 export const API_ROUTES = {
@@ -17,6 +20,9 @@ export const API_ROUTES = {
 export const PUBLIC_ROUTES = [
   ROUTES.landing,
   ROUTES.templates,
+  ROUTES.guide,
+  ROUTES.privacy,
+  ROUTES.terms,
 ] as const;
 
 export const PROTECTED_ROUTES = [

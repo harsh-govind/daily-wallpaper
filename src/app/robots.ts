@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: [ROUTES.landing, ROUTES.templates],
+      allow: ROUTES.landing,
       disallow: [ROUTES.wallpapers, ROUTES.settings, API_ROUTES.wallpapers, API_ROUTES.profile, API_ROUTES.savedImage],
     },
     sitemap: new URL("/sitemap.xml", siteUrl()).toString(),

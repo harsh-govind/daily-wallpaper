@@ -38,7 +38,10 @@ export function WallpaperLibrary({ wallpapers }: WallpaperLibraryProps) {
           <div className="min-w-0 space-y-2">
             <h1 className="text-3xl font-semibold tracking-normal">My wallpapers</h1>
             <p className="text-sm text-muted-foreground">
-              Each saved wallpaper has a permanent link. Edit it anytime and your Shortcut picks up the change.
+              Each saved wallpaper has a permanent link. Edit it anytime and your Shortcut picks up the change.{" "}
+              <Link href={ROUTES.guide} className="text-foreground underline-offset-4 hover:underline">
+                Setup guide
+              </Link>
             </p>
           </div>
           <div className="flex shrink-0 gap-2">

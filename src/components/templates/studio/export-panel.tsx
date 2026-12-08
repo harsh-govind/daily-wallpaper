@@ -1,11 +1,13 @@
 "use client";
 
 import { Check, Copy, Download, HelpCircle, Loader2 } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 
 import { GoogleLoginButton } from "@/components/auth/google-login-button";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { ROUTES } from "@/constants/app/routes";
 import { COPY_FEEDBACK_MS, STUDIO_MESSAGES } from "@/constants/templates/studio";
 import { copyDeferredText } from "@/lib/browser/clipboard";
 import type { ExportPanelProps } from "@/types/components/templates";
@@ -64,6 +66,9 @@ export function ExportPanel({ canDownload, onDownload, canCopy, onCopyUrl, linkN
             Manual: save the image, then Settings → Wallpaper → Add New Wallpaper → Photos. Turn off Perspective
             Zoom so nothing shifts.
           </p>
+          <Link href={ROUTES.guide} target="_blank" className="mt-3 inline-block font-medium text-foreground underline-offset-4 hover:underline">
+            Full setup guide
+          </Link>
         </PopoverContent>
       </Popover>
     </div>
