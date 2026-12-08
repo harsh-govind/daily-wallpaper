@@ -1,4 +1,5 @@
 import { API_ROUTES, ROUTES } from "@/constants/app/routes";
+import type { WallpaperAction } from "@/types/wallpapers/saved";
 
 export function templatePath(slug: string) {
   return `${ROUTES.templates}/${slug}`;
@@ -19,4 +20,8 @@ export function wallpaperApiPath(id?: string) {
 
 export function savedImagePath(id: string) {
   return `${API_ROUTES.savedImage}/${id}`;
+}
+
+export function wallpaperActionPath(id: string, action: WallpaperAction) {
+  return `${wallpaperApiPath(id)}/${action}`;
 }

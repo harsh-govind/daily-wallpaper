@@ -1,5 +1,13 @@
 export const SAVED_NAME_MAX_LENGTH = 60;
 
+export const MAX_SAVED_WALLPAPERS = 50;
+
+export const MAX_OPTIONS_BYTES = 8000;
+
+export const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export const COPY_SUFFIX = " (copy)";
+
 export const FETCH_LOG_RETAINED = 50;
 
 export const FETCH_LOG_SHOWN = 10;
@@ -13,11 +21,17 @@ export const SAVED_ERRORS = {
   invalidName: `Give it a name up to ${SAVED_NAME_MAX_LENGTH} characters.`,
   unknownTemplate: "Unknown template.",
   invalidTimeZone: "Invalid time zone.",
+  tooMany: `You can save up to ${MAX_SAVED_WALLPAPERS} wallpapers. Delete one to make room.`,
+  optionsTooLarge: "These settings are too large to save.",
 } as const;
 
 export const SAVE_MESSAGES = {
   failed: "Couldn't save. Try again.",
   deleteFailed: "Couldn't delete. Try again.",
+  regenerateTitle: "Regenerate link?",
+  regenerateDescription:
+    "The current link stops working immediately. Paste the new link into your Shortcut to keep it updating.",
+  actionFailed: "Something went wrong. Try again.",
   deleteTitle: (name: string) => `Delete “${name}”?`,
   deleteDescription: "Its link will stop working and any Shortcut using it will fail to update.",
 } as const;

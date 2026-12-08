@@ -32,13 +32,13 @@ export function useSaveWallpaper({ slug, saved, query, timeZone, defaultName }: 
         setSavedName(updated.name);
         setName(updated.name);
         setStatus("idle");
-        return updated.id;
+        return updated.publicId;
       }
 
       const created = await createWallpaper({ name: saveName, templateSlug: slug, options, timeZone });
       router.replace(wallpaperPath(created.id));
       setStatus("idle");
-      return created.id;
+      return created.publicId;
     } catch (caught) {
       setStatus("error");
       setError(caught instanceof Error ? caught.message : SAVE_MESSAGES.failed);
@@ -47,7 +47,7 @@ export function useSaveWallpaper({ slug, saved, query, timeZone, defaultName }: 
   }
 
   async function ensureSaved() {
-    return saved && !isDirty ? saved.id : save();
+    return saved && !isDirty ? saved.publicId : save();
   }
 
   return { name, setName, status, error, isDirty, isSaved: Boolean(saved), save, ensureSaved };

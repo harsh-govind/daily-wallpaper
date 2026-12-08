@@ -62,7 +62,7 @@ export function WallpaperLibrary({ wallpapers }: WallpaperLibraryProps) {
         {visible.length ? (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {visible.map((wallpaper) => (
-              <WallpaperCard key={wallpaper.id} wallpaper={wallpaper} onDelete={remove} />
+              <WallpaperCard key={wallpaper.id} wallpaper={wallpaper} onDelete={remove} onError={setError} />
             ))}
           </div>
         ) : (

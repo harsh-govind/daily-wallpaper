@@ -1,8 +1,9 @@
 "use client";
 
-import { Check, Copy, History, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import { Check, Copy, CopyPlus, History, Link2, MoreHorizontal, Pencil, TextCursorInput, Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import {
@@ -24,28 +25,42 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { FetchLogDialog } from "@/components/wallpapers/library/fetch-log";
+import { RenameWallpaperDialog } from "@/components/wallpapers/library/rename-dialog";
 import { TEMPLATE_QUERY_KEYS } from "@/constants/templates/shared/api";
 import { COPY_FEEDBACK_MS } from "@/constants/templates/studio";
 import { SAVE_MESSAGES } from "@/constants/wallpapers/saved";
 import { savedImagePath, templateImagePath, wallpaperPath } from "@/lib/app/routes";
 import { findTemplateDefinition } from "@/lib/templates/registry";
 import { cn } from "@/lib/utils";
+import { duplicateWallpaper, regenerateWallpaperLink } from "@/lib/wallpapers/api-client";
 import { formatRelativeTime, isSuccessStatus } from "@/lib/wallpapers/format";
 import { savedOptionsToParams } from "@/lib/wallpapers/options";
 import type { WallpaperCardProps } from "@/types/components/wallpapers";
 
-export function WallpaperCard({ wallpaper, onDelete }: WallpaperCardProps) {
+export function WallpaperCard({ wallpaper, onDelete, onError }: WallpaperCardProps) {
+  const router = useRouter();
   const [copied, setCopied] = useState(false);
   const [logOpen, setLogOpen] = useState(false);
+  const [renameOpen, setRenameOpen] = useState(false);
+  const [regenerateOpen, setRegenerateOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const template = findTemplateDefinition(wallpaper.templateSlug);
   const thumbnailParams = savedOptionsToParams(wallpaper.options, wallpaper.timeZone);
   thumbnailParams.set(TEMPLATE_QUERY_KEYS.size, "thumb");
 
   async function copyLink() {
-    await navigator.clipboard.writeText(`${window.location.origin}${savedImagePath(wallpaper.id)}`);
+    await navigator.clipboard.writeText(`${window.location.origin}${savedImagePath(wallpaper.publicId)}`);
     setCopied(true);
     window.setTimeout(() => setCopied(false), COPY_FEEDBACK_MS);
+  }
+
+  async function run(action: () => Promise<unknown>) {
+    try {
+      await action();
+      router.refresh();
+    } catch (caught) {
+      onError(caught instanceof Error ? caught.message : SAVE_MESSAGES.actionFailed);
+    }
   }
 
   const templateName = template?.name ?? wallpaper.templateSlug;
@@ -86,9 +101,21 @@ export function WallpaperCard({ wallpaper, onDelete }: WallpaperCardProps) {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
+              <DropdownMenuItem onSelect={() => setRenameOpen(true)}>
+                <TextCursorInput />
+                Rename
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => run(() => duplicateWallpaper(wallpaper.id))}>
+                <CopyPlus />
+                Duplicate
+              </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => setLogOpen(true)}>
                 <History />
                 Fetch log
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => setRegenerateOpen(true)}>
+                <Link2 />
+                Regenerate link
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem variant="destructive" onSelect={() => setDeleteOpen(true)}>
@@ -138,6 +165,27 @@ export function WallpaperCard({ wallpaper, onDelete }: WallpaperCardProps) {
       </div>
 
       <FetchLogDialog wallpaper={wallpaper} open={logOpen} onOpenChange={setLogOpen} />
+      <RenameWallpaperDialog
+        wallpaper={wallpaper}
+        open={renameOpen}
+        onOpenChange={setRenameOpen}
+        onRenamed={() => router.refresh()}
+        onError={onError}
+      />
+      <AlertDialog open={regenerateOpen} onOpenChange={setRegenerateOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{SAVE_MESSAGES.regenerateTitle}</AlertDialogTitle>
+            <AlertDialogDescription>{SAVE_MESSAGES.regenerateDescription}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={() => run(() => regenerateWallpaperLink(wallpaper.id))}>
+              Regenerate
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>

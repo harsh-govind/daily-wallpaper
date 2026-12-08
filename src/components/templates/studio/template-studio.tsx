@@ -39,13 +39,13 @@ export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
   }
 
   async function copyUrl() {
-    const id = await saver.ensureSaved();
+    const publicId = await saver.ensureSaved();
 
-    if (!id) {
+    if (!publicId) {
       throw new Error(saver.error ?? SAVE_MESSAGES.failed);
     }
 
-    return `${window.location.origin}${savedImagePath(id)}`;
+    return `${window.location.origin}${savedImagePath(publicId)}`;
   }
 
   const linkNote = !saver.isSaved ? LINK_NOTES.unsaved : saver.isDirty ? LINK_NOTES.unsavedChanges : LINK_NOTES.saved;

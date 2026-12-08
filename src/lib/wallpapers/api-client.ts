@@ -1,5 +1,5 @@
 import { SAVE_MESSAGES } from "@/constants/wallpapers/saved";
-import { wallpaperApiPath } from "@/lib/app/routes";
+import { wallpaperActionPath, wallpaperApiPath } from "@/lib/app/routes";
 import type {
   SavedWallpaperInput,
   SavedWallpaperRecord,
@@ -36,4 +36,12 @@ export async function deleteWallpaper(id: string) {
   if (!response.ok) {
     throw new Error(SAVE_MESSAGES.deleteFailed);
   }
+}
+
+export function duplicateWallpaper(id: string) {
+  return send(wallpaperActionPath(id, "duplicate"), "POST", {});
+}
+
+export function regenerateWallpaperLink(id: string) {
+  return send(wallpaperActionPath(id, "link"), "POST", {});
 }

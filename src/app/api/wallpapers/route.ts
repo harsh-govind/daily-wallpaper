@@ -1,3 +1,4 @@
+import { SAVED_ERRORS } from "@/constants/wallpapers/saved";
 import { parseSavedInput } from "@/lib/wallpapers/validate";
 import { jsonError, readJson, requireMutationUser } from "@/services/wallpapers/api";
 import { createSavedWallpaper } from "@/services/wallpapers/saved";
@@ -15,5 +16,7 @@ export async function POST(request: Request) {
     return jsonError(parsed.error, 400);
   }
 
-  return Response.json({ wallpaper: await createSavedWallpaper(userId, parsed.value) }, { status: 201 });
+  const wallpaper = await createSavedWallpaper(userId, parsed.value);
+
+  return wallpaper ? Response.json({ wallpaper }, { status: 201 }) : jsonError(SAVED_ERRORS.tooMany, 409);
 }

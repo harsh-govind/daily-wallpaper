@@ -1,5 +1,13 @@
 import type { SavedWallpaper, WallpaperFetch } from "../../../prisma/generated/client";
-import { FETCH_LOG_SHOWN } from "@/constants/wallpapers/saved";
+import { randomUUID } from "node:crypto";
+
+import {
+  COPY_SUFFIX,
+  FETCH_LOG_SHOWN,
+  MAX_SAVED_WALLPAPERS,
+  SAVED_NAME_MAX_LENGTH,
+  UUID_PATTERN,
+} from "@/constants/wallpapers/saved";
 import { prisma } from "@/lib/db/prisma";
 import { isSavedOptions, sanitizeOptions } from "@/lib/wallpapers/validate";
 import type {
@@ -13,6 +21,7 @@ import type {
 export function toSavedRecord(wallpaper: SavedWallpaper): SavedWallpaperRecord {
   return {
     id: wallpaper.id,
+    publicId: wallpaper.publicId,
     version: wallpaper.updatedAt.toISOString(),
     name: wallpaper.name,
     templateSlug: wallpaper.templateSlug,
@@ -60,14 +69,55 @@ export async function findOwnedWallpaper(id: string, userId: string) {
   return wallpaper ? toSavedRecord(wallpaper) : null;
 }
 
-export async function findWallpaperById(id: string) {
-  const wallpaper = await prisma.savedWallpaper.findUnique({ where: { id } });
+export async function findWallpaperByPublicId(publicId: string) {
+  if (!UUID_PATTERN.test(publicId)) {
+    return null;
+  }
+
+  const wallpaper = await prisma.savedWallpaper.findUnique({ where: { publicId } });
   return wallpaper ? toSavedRecord(wallpaper) : null;
 }
 
+async function hasRoomForAnother(userId: string) {
+  return (await prisma.savedWallpaper.count({ where: { userId } })) < MAX_SAVED_WALLPAPERS;
+}
+
 export async function createSavedWallpaper(userId: string, input: SavedWallpaperInput) {
+  if (!(await hasRoomForAnother(userId))) {
+    return null;
+  }
+
   const wallpaper = await prisma.savedWallpaper.create({ data: { ...input, userId } });
   return toSavedRecord(wallpaper);
+}
+
+export async function duplicateSavedWallpaper(id: string, userId: string) {
+  const source = await prisma.savedWallpaper.findFirst({ where: { id, userId } });
+
+  if (!source || !(await hasRoomForAnother(userId))) {
+    return null;
+  }
+
+  const wallpaper = await prisma.savedWallpaper.create({
+    data: {
+      userId,
+      name: `${source.name.slice(0, SAVED_NAME_MAX_LENGTH - COPY_SUFFIX.length)}${COPY_SUFFIX}`,
+      templateSlug: source.templateSlug,
+      options: source.options ?? {},
+      timeZone: source.timeZone,
+    },
+  });
+
+  return toSavedRecord(wallpaper);
+}
+
+export async function regenerateWallpaperLink(id: string, userId: string) {
+  const { count } = await prisma.savedWallpaper.updateMany({
+    where: { id, userId },
+    data: { publicId: randomUUID(), updatedAt: new Date() },
+  });
+
+  return count > 0 ? findOwnedWallpaper(id, userId) : null;
 }
 
 export async function updateSavedWallpaper(id: string, userId: string, update: SavedWallpaperUpdate) {

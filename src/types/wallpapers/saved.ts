@@ -20,6 +20,7 @@ export type FetchLogEntry = {
 
 export type SavedWallpaperRecord = {
   id: string;
+  publicId: string;
   version: string;
   name: string;
   templateSlug: string;
@@ -70,3 +71,5 @@ export type CachedRender = {
   headers: [string, string][];
   expiresAt: number;
 };
+
+export type WallpaperAction = "duplicate" | "link";

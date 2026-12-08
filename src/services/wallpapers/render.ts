@@ -8,7 +8,7 @@ import { describeClient } from "@/lib/wallpapers/format";
 import { createTemplateResponse } from "@/services/templates/handler";
 import { cacheRender, readCachedRender } from "@/services/wallpapers/render-cache";
 import { recordFetch } from "@/services/wallpapers/fetch-log";
-import { findWallpaperById } from "@/services/wallpapers/saved";
+import { findWallpaperByPublicId } from "@/services/wallpapers/saved";
 import type { TemplateApiError } from "@/types/templates/studio";
 
 async function readError(response: Response) {
@@ -22,7 +22,7 @@ async function readError(response: Response) {
 
 export async function createSavedWallpaperResponse(id: string, request: Request) {
   const startedAt = Date.now();
-  const wallpaper = await findWallpaperById(id);
+  const wallpaper = await findWallpaperByPublicId(id);
 
   if (!wallpaper) {
     return Response.json({ error: SAVED_ERRORS.notFound }, { status: 404 });

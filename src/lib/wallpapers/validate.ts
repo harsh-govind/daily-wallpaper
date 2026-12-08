@@ -1,4 +1,4 @@
-import { SAVED_ERRORS, SAVED_NAME_MAX_LENGTH } from "@/constants/wallpapers/saved";
+import { MAX_OPTIONS_BYTES, SAVED_ERRORS, SAVED_NAME_MAX_LENGTH } from "@/constants/wallpapers/saved";
 import { findTemplateDefinition, templateFields } from "@/lib/templates/registry";
 import { isValidTimeZone } from "@/lib/utils/date";
 import type { SavedOptions, SavedWallpaperInput, SavedWallpaperUpdate } from "@/types/wallpapers/saved";
@@ -11,6 +11,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 export function isSavedOptions(value: unknown): value is SavedOptions {
   return isRecord(value) && Object.values(value).every((entry) => typeof entry === "string");
+}
+
+function isWithinSize(value: unknown) {
+  return JSON.stringify(value).length <= MAX_OPTIONS_BYTES;
 }
 
 function parseName(value: unknown) {
@@ -28,6 +32,10 @@ export function sanitizeOptions(templateSlug: string, options: SavedOptions): Sa
 export function parseSavedInput(body: unknown): Parsed<SavedWallpaperInput> {
   if (!isRecord(body) || !isSavedOptions(body.options)) {
     return { ok: false, error: SAVED_ERRORS.invalidBody };
+  }
+
+  if (!isWithinSize(body.options)) {
+    return { ok: false, error: SAVED_ERRORS.optionsTooLarge };
   }
 
   const name = parseName(body.name);
@@ -74,6 +82,10 @@ export function parseSavedUpdate(body: unknown): Parsed<SavedWallpaperUpdate> {
   if (body.options !== undefined) {
     if (!isSavedOptions(body.options)) {
       return { ok: false, error: SAVED_ERRORS.invalidBody };
+    }
+
+    if (!isWithinSize(body.options)) {
+      return { ok: false, error: SAVED_ERRORS.optionsTooLarge };
     }
 
     update.options = body.options;

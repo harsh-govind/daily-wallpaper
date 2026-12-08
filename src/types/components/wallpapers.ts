@@ -18,6 +18,15 @@ export type WallpaperLibraryProps = {
 export type WallpaperCardProps = {
   wallpaper: SavedWallpaperSummary;
   onDelete: (id: string) => void;
+  onError: (message: string) => void;
+};
+
+export type RenameWallpaperDialogProps = {
+  wallpaper: SavedWallpaperSummary;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onRenamed: () => void;
+  onError: (message: string) => void;
 };
 
 export type FetchLogDialogProps = {
