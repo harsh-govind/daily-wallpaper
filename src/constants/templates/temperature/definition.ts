@@ -34,7 +34,7 @@ export const TEMPERATURE_TEMPLATE: TemplateDefinition = {
     {
       key: TEMPERATURE_FIELD_KEYS.colors,
       label: "Color scale",
-      group: FIELD_GROUPS.style,
+      group: FIELD_GROUPS.colors,
       type: "select",
       display: "segmented",
       options: [

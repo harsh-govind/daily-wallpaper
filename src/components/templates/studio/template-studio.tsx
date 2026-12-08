@@ -13,8 +13,11 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { SavePanel } from "@/components/wallpapers/save/save-panel";
 import { ROUTES } from "@/constants/app/routes";
+import { STUDIO_COLUMN_MIN_WIDTH, STUDIO_MAX_COLUMNS } from "@/constants/templates/studio";
 import { LINK_NOTES } from "@/constants/wallpapers/saved";
+import { useColumnCount } from "@/hooks/templates/use-column-count";
 import { useTemplateStudio } from "@/hooks/templates/use-template-studio";
+import { distributeGroups } from "@/lib/templates/studio";
 import { useSaveWallpaper } from "@/hooks/wallpapers/use-save-wallpaper";
 import type { TemplateStudioProps } from "@/types/components/templates";
 
@@ -28,6 +31,7 @@ export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
     defaultName: studio.definition?.name ?? slug,
   });
   const [showOverlay, setShowOverlay] = useState(true);
+  const [columnsRef, columnCount] = useColumnCount(STUDIO_COLUMN_MIN_WIDTH, STUDIO_MAX_COLUMNS);
 
   if (!studio.definition) {
     return null;
@@ -38,7 +42,7 @@ export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
 
   return (
     <main className="bg-background md:grid md:h-screen md:grid-cols-[minmax(0,1fr)_minmax(320px,380px)] md:overflow-hidden">
-      <div className="flex min-h-0 flex-col gap-6 px-6 py-8 md:overflow-y-auto md:px-8">
+      <div className="flex min-h-0 flex-col gap-6 px-6 pt-8 md:h-screen md:px-8">
         <header className="flex items-start justify-between gap-4">
           <div className="min-w-0 space-y-2">
             <Link
@@ -57,18 +61,29 @@ export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
           </Button>
         </header>
 
-        <div className="columns-1 gap-4 lg:columns-2 2xl:columns-3">
-          {studio.groups.map((group) => (
-            <FieldGroup key={group.title} title={group.title}>
-              {group.fields.map((field) => (
-                <FieldControl
-                  key={field.key}
-                  field={field}
-                  value={studio.values[field.key] ?? field.defaultValue}
-                  onChange={(value) => studio.setValue(field.key, value)}
-                />
+        <div
+          ref={columnsRef}
+          className="grid min-h-0 flex-1 gap-4"
+          style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}
+        >
+          {distributeGroups(studio.groups, columnCount).map((column) => (
+            <div
+              key={column.map((group) => group.title).join("|")}
+              className="flex min-h-0 flex-col gap-4 pb-8 md:-mr-2 md:overflow-y-auto md:pr-2"
+            >
+              {column.map((group) => (
+                <FieldGroup key={group.title} title={group.title}>
+                  {group.fields.map((field) => (
+                    <FieldControl
+                      key={field.key}
+                      field={field}
+                      value={studio.values[field.key] ?? field.defaultValue}
+                      onChange={(value) => studio.setValue(field.key, value)}
+                    />
+                  ))}
+                </FieldGroup>
               ))}
-            </FieldGroup>
+            </div>
           ))}
         </div>
       </div>

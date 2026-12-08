@@ -8,3 +8,7 @@ export const STUDIO_MESSAGES = {
   generationFailed: "Couldn't render this wallpaper. Try again.",
   unknown: "Something went wrong.",
 } as const;
+
+export const STUDIO_COLUMN_MIN_WIDTH = 320;
+
+export const STUDIO_MAX_COLUMNS = 3;

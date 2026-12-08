@@ -34,3 +34,16 @@ export function buildTemplateQuery(
   params.set(TEMPLATE_QUERY_KEYS.timeZone, timeZone);
   return params;
 }
+
+export function distributeGroups<F>(groups: FieldGroupEntry<F>[], columns: number): FieldGroupEntry<F>[][] {
+  const result: FieldGroupEntry<F>[][] = Array.from({ length: Math.max(1, columns) }, () => []);
+  const heights = result.map(() => 0);
+
+  for (const group of groups) {
+    const shortest = heights.indexOf(Math.min(...heights));
+    result[shortest].push(group);
+    heights[shortest] += group.fields.length + 1;
+  }
+
+  return result.filter((column) => column.length);
+}

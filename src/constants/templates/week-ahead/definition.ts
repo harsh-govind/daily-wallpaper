@@ -46,7 +46,7 @@ export const WEEK_AHEAD_TEMPLATE: TemplateDefinition = {
     {
       key: WEEK_AHEAD_FIELD_KEYS.colors,
       label: "Bar colors",
-      group: FIELD_GROUPS.style,
+      group: FIELD_GROUPS.colors,
       type: "select",
       display: "segmented",
       options: [

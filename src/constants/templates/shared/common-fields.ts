@@ -10,7 +10,9 @@ export const FIELD_GROUPS = {
   range: "Range",
   layout: "Layout",
   text: "Text",
-  style: "Style",
+  colors: "Colors",
+  backdrop: "Background",
+  dots: "Dots",
   device: "Device",
 } as const;
 
@@ -58,7 +60,7 @@ export const STYLE_FIELDS: TemplateField[] = [
   {
     key: COMMON_FIELD_KEYS.palette,
     label: "Palette",
-    group: FIELD_GROUPS.style,
+    group: FIELD_GROUPS.colors,
     type: "select",
     display: "palette",
     options: PALETTES.map((palette) => ({ value: palette.id, label: palette.label })),
@@ -67,14 +69,14 @@ export const STYLE_FIELDS: TemplateField[] = [
   {
     key: COMMON_FIELD_KEYS.customColors,
     label: "Custom colors",
-    group: FIELD_GROUPS.style,
+    group: FIELD_GROUPS.colors,
     type: "toggle",
     defaultValue: false,
   },
   {
     key: COMMON_FIELD_KEYS.accent,
     label: "Accent",
-    group: FIELD_GROUPS.style,
+    group: FIELD_GROUPS.colors,
     type: "color",
     defaultValue: "#39d353",
     showWhen: { key: COMMON_FIELD_KEYS.customColors, equals: "true" },
@@ -82,15 +84,15 @@ export const STYLE_FIELDS: TemplateField[] = [
   {
     key: COMMON_FIELD_KEYS.background,
     label: "Background",
-    group: FIELD_GROUPS.style,
+    group: FIELD_GROUPS.colors,
     type: "color",
     defaultValue: "#000000",
     showWhen: { key: COMMON_FIELD_KEYS.customColors, equals: "true" },
   },
   {
     key: COMMON_FIELD_KEYS.backdrop,
-    label: "Background",
-    group: FIELD_GROUPS.style,
+    label: "Style",
+    group: FIELD_GROUPS.backdrop,
     hint: "Built from your palette colors.",
     type: "select",
     options: BACKDROP_OPTIONS,
@@ -98,8 +100,8 @@ export const STYLE_FIELDS: TemplateField[] = [
   },
   {
     key: COMMON_FIELD_KEYS.backdropIntensity,
-    label: "Background intensity",
-    group: FIELD_GROUPS.style,
+    label: "Intensity",
+    group: FIELD_GROUPS.backdrop,
     type: "number",
     min: 10,
     max: 100,
@@ -110,8 +112,8 @@ export const STYLE_FIELDS: TemplateField[] = [
   },
   {
     key: COMMON_FIELD_KEYS.backdropPattern,
-    label: "Background pattern",
-    group: FIELD_GROUPS.style,
+    label: "Pattern",
+    group: FIELD_GROUPS.backdrop,
     type: "select",
     options: PATTERN_STYLE_OPTIONS,
     defaultValue: "truchet",
@@ -120,7 +122,7 @@ export const STYLE_FIELDS: TemplateField[] = [
   {
     key: COMMON_FIELD_KEYS.panel,
     label: "Frosted panel behind content",
-    group: FIELD_GROUPS.style,
+    group: FIELD_GROUPS.backdrop,
     hint: "A blurred panel that keeps dots and text clear over busy backgrounds.",
     type: "toggle",
     defaultValue: true,
@@ -129,7 +131,7 @@ export const STYLE_FIELDS: TemplateField[] = [
   {
     key: COMMON_FIELD_KEYS.grain,
     label: "Film grain",
-    group: FIELD_GROUPS.style,
+    group: FIELD_GROUPS.backdrop,
     hint: "A fine noise texture over the background.",
     type: "toggle",
     defaultValue: false,
@@ -140,7 +142,7 @@ export const CELL_STYLE_FIELDS: TemplateField[] = [
   {
     key: COMMON_FIELD_KEYS.shape,
     label: "Shape",
-    group: FIELD_GROUPS.style,
+    group: FIELD_GROUPS.dots,
     type: "select",
     display: "segmented",
     options: [
@@ -155,7 +157,7 @@ export const CELL_STYLE_FIELDS: TemplateField[] = [
   {
     key: COMMON_FIELD_KEYS.today,
     label: "Today marker",
-    group: FIELD_GROUPS.style,
+    group: FIELD_GROUPS.dots,
     type: "select",
     display: "segmented",
     options: [
@@ -168,7 +170,7 @@ export const CELL_STYLE_FIELDS: TemplateField[] = [
   {
     key: COMMON_FIELD_KEYS.gridWidth,
     label: "Grid width",
-    group: FIELD_GROUPS.style,
+    group: FIELD_GROUPS.dots,
     type: "number",
     min: 40,
     max: 90,
@@ -179,7 +181,7 @@ export const CELL_STYLE_FIELDS: TemplateField[] = [
   {
     key: COMMON_FIELD_KEYS.dotSize,
     label: "Dot size",
-    group: FIELD_GROUPS.style,
+    group: FIELD_GROUPS.dots,
     hint: "Share of each cell filled by the dot.",
     type: "number",
     min: 40,
