@@ -13,6 +13,7 @@ import type {
   ToggleField,
 } from "@/types/templates/definition";
 import type { WidgetPlacement } from "@/types/wallpaper/layout";
+import type { SavedWallpaperRecord } from "@/types/wallpapers/saved";
 
 export type FormFieldProps = WithChildren & {
   label: string;
@@ -50,6 +51,7 @@ export type TemplateCardProps = {
 
 export type TemplateStudioProps = {
   slug: string;
+  saved?: SavedWallpaperRecord;
 };
 
 export type TemplatePageProps = {
@@ -74,4 +76,5 @@ export type ExportPanelProps = {
   canDownload: boolean;
   onDownload: () => void;
   shareUrl: string | null;
+  linkNote: string;
 };

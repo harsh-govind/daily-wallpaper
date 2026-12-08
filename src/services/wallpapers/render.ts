@@ -1,0 +1,53 @@
+import { after } from "next/server";
+
+import { TEMPLATE_QUERY_KEYS } from "@/constants/templates/shared/api";
+import { SAVED_ERRORS, SAVED_IMAGE_CACHE_CONTROL } from "@/constants/wallpapers/saved";
+import { savedOptionsToParams } from "@/lib/wallpapers/options";
+import { createTemplateResponse } from "@/services/templates/handler";
+import { recordFetch } from "@/services/wallpapers/fetch-log";
+import { findWallpaperById } from "@/services/wallpapers/saved";
+import type { TemplateApiError } from "@/types/templates/studio";
+
+async function readError(response: Response) {
+  if (response.ok) {
+    return null;
+  }
+
+  const body: TemplateApiError | null = await response.clone().json().catch(() => null);
+  return body?.error ?? response.statusText;
+}
+
+export async function createSavedWallpaperResponse(id: string, request: Request) {
+  const startedAt = Date.now();
+  const wallpaper = await findWallpaperById(id);
+
+  if (!wallpaper) {
+    return Response.json({ error: SAVED_ERRORS.notFound }, { status: 404 });
+  }
+
+  const params = savedOptionsToParams(wallpaper.options, wallpaper.timeZone);
+  const download = new URL(request.url).searchParams.get(TEMPLATE_QUERY_KEYS.download);
+
+  if (download) {
+    params.set(TEMPLATE_QUERY_KEYS.download, download);
+  }
+
+  const response = await createTemplateResponse(wallpaper.templateSlug, params).catch(
+    (error: unknown) =>
+      Response.json({ error: error instanceof Error ? error.message : String(error) }, { status: 500 }),
+  );
+  const error = await readError(response);
+  const durationMs = Date.now() - startedAt;
+  const userAgent = request.headers.get("user-agent");
+
+  after(() =>
+    recordFetch({ wallpaperId: wallpaper.id, status: response.status, durationMs, userAgent, error }).catch(
+      () => undefined,
+    ),
+  );
+
+  const headers = new Headers(response.headers);
+  headers.set("Cache-Control", SAVED_IMAGE_CACHE_CONTROL);
+
+  return new Response(response.body, { status: response.status, headers });
+}

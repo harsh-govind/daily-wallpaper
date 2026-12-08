@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { COPY_FEEDBACK_MS } from "@/constants/templates/studio";
 import type { ExportPanelProps } from "@/types/components/templates";
 
-export function ExportPanel({ canDownload, onDownload, shareUrl }: ExportPanelProps) {
+export function ExportPanel({ canDownload, onDownload, shareUrl, linkNote }: ExportPanelProps) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -32,6 +32,7 @@ export function ExportPanel({ canDownload, onDownload, shareUrl }: ExportPanelPr
           {copied ? "Copied" : "Copy URL"}
         </Button>
       </div>
+      <p className="text-xs text-muted-foreground">{linkNote}</p>
       <details className="rounded-lg border px-3 py-2 text-xs text-muted-foreground">
         <summary className="cursor-pointer text-foreground">Update it automatically every day</summary>
         <ol className="mt-2 list-decimal space-y-1 pl-4">

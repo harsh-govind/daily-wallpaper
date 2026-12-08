@@ -1,12 +1,15 @@
 export const ROUTES = {
   landing: "/",
   templates: "/templates",
+  wallpapers: "/wallpapers",
   settings: "/settings",
 } as const;
 
 export const API_ROUTES = {
   templatesBase: "/api/templates",
   templateVersion: "v1",
+  wallpapers: "/api/wallpapers",
+  savedImage: "/api/w",
 } as const;
 
 export const PUBLIC_ROUTES = [
@@ -15,6 +18,7 @@ export const PUBLIC_ROUTES = [
 
 export const PROTECTED_ROUTES = [
   ROUTES.templates,
+  ROUTES.wallpapers,
   ROUTES.settings,
 ] as const;
 

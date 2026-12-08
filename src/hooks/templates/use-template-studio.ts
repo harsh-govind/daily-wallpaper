@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { IPHONE_MODELS } from "@/constants/devices/iphone";
 import { COMMON_FIELD_KEYS } from "@/constants/templates/shared/common-fields";
 import { PREVIEW_DEBOUNCE_MS, STUDIO_MESSAGES } from "@/constants/templates/studio";
-import { templateImagePath } from "@/lib/app/routes";
+import { savedImagePath, templateImagePath } from "@/lib/app/routes";
 import { saveFile } from "@/lib/browser/download";
 import { detectIphoneModel, findIphoneModel } from "@/lib/devices/iphone";
 import {
@@ -22,8 +22,9 @@ import { currentTimeZone, todayInTimeZone } from "@/lib/utils/date";
 import { parseWidgetPlacement } from "@/lib/wallpaper/options";
 import type { OptionValue, OptionValues } from "@/types/templates/definition";
 import type { RenderedWallpaper, StudioStatus, TemplateApiError } from "@/types/templates/studio";
+import type { SavedWallpaperRecord } from "@/types/wallpapers/saved";
 
-function initialValues(slug: string): OptionValues {
+function initialValues(slug: string, saved?: SavedWallpaperRecord): OptionValues {
   const definition = findTemplateDefinition(slug);
 
   if (!definition) {
@@ -32,6 +33,11 @@ function initialValues(slug: string): OptionValues {
 
   const fields = templateFields(definition);
   const todayKey = todayInTimeZone(currentTimeZone());
+
+  if (saved) {
+    return parseOptionValues(fields, new URLSearchParams(saved.options), todayKey);
+  }
+
   const detected = detectIphoneModel();
   const stored = readStoredValues(slug);
   const seeded = {
@@ -42,12 +48,12 @@ function initialValues(slug: string): OptionValues {
   return parseOptionValues(fields, new URLSearchParams(serializeOptionValues(seeded)), todayKey);
 }
 
-export function useTemplateStudio(slug: string) {
+export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord) {
   const definition = findTemplateDefinition(slug);
   const fields = useMemo(() => (definition ? templateFields(definition) : []), [definition]);
   const [timeZone] = useState(currentTimeZone);
   const defaults = useMemo(() => defaultOptionValues(fields, todayInTimeZone(timeZone)), [fields, timeZone]);
-  const [values, setValues] = useState<OptionValues>(() => initialValues(slug));
+  const [values, setValues] = useState<OptionValues>(() => initialValues(slug, saved));
   const [status, setStatus] = useState<StudioStatus>("loading");
   const [error, setError] = useState<string | null>(null);
   const [rendered, setRendered] = useState<RenderedWallpaper | null>(null);
@@ -64,8 +70,10 @@ export function useTemplateStudio(slug: string) {
   );
 
   useEffect(() => {
-    saveStoredValues(slug, values);
-  }, [slug, values]);
+    if (!saved) {
+      saveStoredValues(slug, values);
+    }
+  }, [slug, saved, values]);
 
   useEffect(
     () => () => {
@@ -141,10 +149,8 @@ export function useTemplateStudio(slug: string) {
     }
   }
 
-  const shareUrl =
-    typeof window === "undefined" || missing
-      ? null
-      : `${window.location.origin}${templateImagePath(slug, new URLSearchParams(query))}`;
+  const sharePath = saved ? savedImagePath(saved.id) : templateImagePath(slug, new URLSearchParams(query));
+  const shareUrl = typeof window === "undefined" || missing ? null : `${window.location.origin}${sharePath}`;
 
   return {
     definition,
@@ -160,5 +166,7 @@ export function useTemplateStudio(slug: string) {
     rendered,
     download,
     shareUrl,
+    query,
+    timeZone,
   };
 }

@@ -9,18 +9,29 @@ import { PhonePreview } from "@/components/templates/preview/phone-preview";
 import { ExportPanel } from "@/components/templates/studio/export-panel";
 import { FieldGroup } from "@/components/templates/studio/field-group";
 import { Button } from "@/components/ui/button";
+import { SavePanel } from "@/components/wallpapers/save/save-panel";
 import { ROUTES } from "@/constants/app/routes";
+import { LINK_NOTES } from "@/constants/wallpapers/saved";
 import { useTemplateStudio } from "@/hooks/templates/use-template-studio";
+import { useSaveWallpaper } from "@/hooks/wallpapers/use-save-wallpaper";
 import type { TemplateStudioProps } from "@/types/components/templates";
 
-export function TemplateStudio({ slug }: TemplateStudioProps) {
-  const studio = useTemplateStudio(slug);
+export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
+  const studio = useTemplateStudio(slug, saved);
+  const saver = useSaveWallpaper({
+    slug,
+    saved,
+    query: studio.query,
+    timeZone: studio.timeZone,
+    defaultName: studio.definition?.name ?? slug,
+  });
   const [showOverlay, setShowOverlay] = useState(true);
 
   if (!studio.definition) {
     return null;
   }
 
+  const linkNote = !saver.isSaved ? LINK_NOTES.unsaved : saver.isDirty ? LINK_NOTES.unsavedChanges : LINK_NOTES.saved;
   const placeholder = studio.missing ? `Fill in “${studio.missing.label}” to see your wallpaper` : "Rendering…";
 
   return (
@@ -29,11 +40,11 @@ export function TemplateStudio({ slug }: TemplateStudioProps) {
         <div className="flex flex-col gap-6">
           <header className="space-y-3">
             <Link
-              href={ROUTES.templates}
+              href={saved ? ROUTES.wallpapers : ROUTES.templates}
               className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
             >
               <ArrowLeft className="size-4" />
-              Templates
+              {saved ? "My wallpapers" : "Templates"}
             </Link>
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-2">
@@ -79,10 +90,21 @@ export function TemplateStudio({ slug }: TemplateStudioProps) {
             />
             Show lock screen overlay
           </label>
+          <SavePanel
+            name={saver.name}
+            onNameChange={saver.setName}
+            onSave={saver.save}
+            status={saver.status}
+            error={saver.error}
+            isDirty={saver.isDirty}
+            isSaved={saver.isSaved}
+            disabled={Boolean(studio.missing)}
+          />
           <ExportPanel
             canDownload={Boolean(studio.rendered) && studio.status !== "loading" && !studio.missing}
             onDownload={studio.download}
             shareUrl={studio.shareUrl}
+            linkNote={linkNote}
           />
         </aside>
       </div>
