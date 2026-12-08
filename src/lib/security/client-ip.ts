@@ -1,0 +1,6 @@
+import { UNKNOWN_CLIENT } from "@/constants/app/rate-limits";
+
+export function clientIp(request: Request) {
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return forwarded || request.headers.get("x-real-ip") || UNKNOWN_CLIENT;
+}

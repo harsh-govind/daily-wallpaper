@@ -1,14 +1,13 @@
 import { parseSavedUpdate } from "@/lib/wallpapers/validate";
-import { getSessionUserId } from "@/services/auth/session";
-import { jsonError, notFound, readJson, unauthorized } from "@/services/wallpapers/api";
+import { jsonError, notFound, readJson, requireMutationUser } from "@/services/wallpapers/api";
 import { deleteSavedWallpaper, updateSavedWallpaper } from "@/services/wallpapers/saved";
 import type { WallpaperRouteContext } from "@/types/wallpapers/saved";
 
 export async function PATCH(request: Request, { params }: WallpaperRouteContext) {
-  const userId = await getSessionUserId();
+  const userId = await requireMutationUser();
 
-  if (!userId) {
-    return unauthorized();
+  if (userId instanceof Response) {
+    return userId;
   }
 
   const parsed = parseSavedUpdate(await readJson(request));
@@ -24,10 +23,10 @@ export async function PATCH(request: Request, { params }: WallpaperRouteContext)
 }
 
 export async function DELETE(_request: Request, { params }: WallpaperRouteContext) {
-  const userId = await getSessionUserId();
+  const userId = await requireMutationUser();
 
-  if (!userId) {
-    return unauthorized();
+  if (userId instanceof Response) {
+    return userId;
   }
 
   const { id } = await params;
