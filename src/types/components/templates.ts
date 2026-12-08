@@ -14,6 +14,7 @@ import type {
 } from "@/types/templates/definition";
 import type { WidgetPlacement } from "@/types/wallpaper/layout";
 import type { SavedWallpaperRecord } from "@/types/wallpapers/saved";
+import type { UserPreferences } from "@/types/profile/profile";
 
 export type FormFieldProps = WithChildren & {
   label: string;
@@ -52,6 +53,7 @@ export type TemplateCardProps = {
 export type TemplateStudioProps = {
   slug: string;
   saved?: SavedWallpaperRecord;
+  preferences?: UserPreferences | null;
 };
 
 export type TemplatePageProps = {

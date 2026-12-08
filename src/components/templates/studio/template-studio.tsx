@@ -23,8 +23,8 @@ import { useSaveWallpaper } from "@/hooks/wallpapers/use-save-wallpaper";
 import { savedImagePath } from "@/lib/app/routes";
 import type { TemplateStudioProps } from "@/types/components/templates";
 
-export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
-  const studio = useTemplateStudio(slug, saved);
+export function TemplateStudio({ slug, saved, preferences }: TemplateStudioProps) {
+  const studio = useTemplateStudio(slug, saved, preferences);
   const saver = useSaveWallpaper({
     slug,
     saved,

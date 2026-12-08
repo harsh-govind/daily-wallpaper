@@ -21,7 +21,6 @@ export function LogoutButton() {
           setIsLoading(false);
         });
       }}
-      className="h-11 px-5"
     >
       <LogOut />
       {isLoading ? "Logging out..." : "Log out"}

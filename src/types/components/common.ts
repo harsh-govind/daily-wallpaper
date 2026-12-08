@@ -33,3 +33,9 @@ export type ErrorPageProps = {
   error: Error & { digest?: string };
   reset: () => void;
 };
+
+export type SettingsSectionProps = WithChildren & {
+  title: string;
+  description: string;
+  tone?: "default" | "danger";
+};

@@ -22,9 +22,10 @@ import { currentTimeZone, todayInTimeZone } from "@/lib/utils/date";
 import { parseWidgetPlacement } from "@/lib/wallpaper/options";
 import type { OptionValue, OptionValues } from "@/types/templates/definition";
 import type { RenderedWallpaper, StudioStatus, TemplateApiError } from "@/types/templates/studio";
+import type { UserPreferences } from "@/types/profile/profile";
 import type { SavedWallpaperRecord } from "@/types/wallpapers/saved";
 
-function initialValues(slug: string, saved?: SavedWallpaperRecord): OptionValues {
+function initialValues(slug: string, saved?: SavedWallpaperRecord, preferences?: UserPreferences | null): OptionValues {
   const definition = findTemplateDefinition(slug);
 
   if (!definition) {
@@ -38,22 +39,22 @@ function initialValues(slug: string, saved?: SavedWallpaperRecord): OptionValues
     return parseOptionValues(fields, new URLSearchParams(saved.options), todayKey);
   }
 
-  const detected = detectIphoneModel();
+  const preferred = findIphoneModel(preferences?.defaultModel) ?? detectIphoneModel();
   const stored = readStoredValues(slug);
   const seeded = {
-    ...(detected ? { [COMMON_FIELD_KEYS.model]: detected.id } : {}),
+    ...(preferred ? { [COMMON_FIELD_KEYS.model]: preferred.id } : {}),
     ...stored,
   };
 
   return parseOptionValues(fields, new URLSearchParams(serializeOptionValues(seeded)), todayKey);
 }
 
-export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord) {
+export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord, preferences?: UserPreferences | null) {
   const definition = findTemplateDefinition(slug);
   const fields = useMemo(() => (definition ? templateFields(definition) : []), [definition]);
-  const [timeZone] = useState(currentTimeZone);
+  const [timeZone] = useState(() => saved?.timeZone ?? preferences?.timeZone ?? currentTimeZone());
   const defaults = useMemo(() => defaultOptionValues(fields, todayInTimeZone(timeZone)), [fields, timeZone]);
-  const [values, setValues] = useState<OptionValues>(() => initialValues(slug, saved));
+  const [values, setValues] = useState<OptionValues>(() => initialValues(slug, saved, preferences));
   const [status, setStatus] = useState<StudioStatus>("loading");
   const [error, setError] = useState<string | null>(null);
   const [rendered, setRendered] = useState<RenderedWallpaper | null>(null);

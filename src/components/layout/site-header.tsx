@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { BrandMark } from "@/components/brand/brand-mark";
 import { GoogleLoginButton } from "@/components/auth/google-login-button";
+import { UserMenu } from "@/components/layout/user-menu";
 import { Button } from "@/components/ui/button";
 import { APP_NAME } from "@/constants/app/site";
 import { ROUTES } from "@/constants/app/routes";
@@ -28,12 +29,15 @@ export function SiteHeader({ className }: SiteHeaderProps) {
           <Link href={ROUTES.templates}>Templates</Link>
         </Button>
         {isLoading ? null : isAuthenticated ? (
-          <Button variant="outline" size="sm" asChild>
-            <Link href={ROUTES.wallpapers}>
-              <Bookmark />
-              My wallpapers
-            </Link>
-          </Button>
+          <>
+            <Button variant="outline" size="sm" asChild>
+              <Link href={ROUTES.wallpapers}>
+                <Bookmark />
+                My wallpapers
+              </Link>
+            </Button>
+            <UserMenu />
+          </>
         ) : (
           <GoogleLoginButton label="Sign in" size="sm" variant="outline" returnHere />
         )}

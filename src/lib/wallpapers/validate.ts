@@ -1,13 +1,10 @@
 import { MAX_OPTIONS_BYTES, SAVED_ERRORS, SAVED_NAME_MAX_LENGTH } from "@/constants/wallpapers/saved";
 import { findTemplateDefinition, templateFields } from "@/lib/templates/registry";
 import { isValidTimeZone } from "@/lib/utils/date";
+import { isRecord } from "@/lib/utils/guards";
+import type { ParseResult } from "@/types/app/validation";
 import type { SavedOptions, SavedWallpaperInput, SavedWallpaperUpdate } from "@/types/wallpapers/saved";
 
-type Parsed<T> = { ok: true; value: T } | { ok: false; error: string };
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
 
 export function isSavedOptions(value: unknown): value is SavedOptions {
   return isRecord(value) && Object.values(value).every((entry) => typeof entry === "string");
@@ -29,7 +26,7 @@ export function sanitizeOptions(templateSlug: string, options: SavedOptions): Sa
   return Object.fromEntries(Object.entries(options).filter(([key]) => keys.has(key)));
 }
 
-export function parseSavedInput(body: unknown): Parsed<SavedWallpaperInput> {
+export function parseSavedInput(body: unknown): ParseResult<SavedWallpaperInput> {
   if (!isRecord(body) || !isSavedOptions(body.options)) {
     return { ok: false, error: SAVED_ERRORS.invalidBody };
   }
@@ -62,7 +59,7 @@ export function parseSavedInput(body: unknown): Parsed<SavedWallpaperInput> {
   };
 }
 
-export function parseSavedUpdate(body: unknown): Parsed<SavedWallpaperUpdate> {
+export function parseSavedUpdate(body: unknown): ParseResult<SavedWallpaperUpdate> {
   if (!isRecord(body)) {
     return { ok: false, error: SAVED_ERRORS.invalidBody };
   }
