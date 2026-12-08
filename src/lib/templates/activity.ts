@@ -1,5 +1,12 @@
+import { COMPACT_COUNT_THRESHOLD } from "@/constants/templates/shared/activity";
 import { daysBetween, formatHumanDate } from "@/lib/utils/date";
-import type { ActivityCounts, ActivityStatId, ActivityStats } from "@/types/templates/activity";
+import type {
+  ActivityCounts,
+  ActivityStatId,
+  ActivityStats,
+  DayLabelMode,
+  StreakHighlight,
+} from "@/types/templates/activity";
 
 export function computeActivityStats(dates: string[], counts: ActivityCounts, todayKey: string): ActivityStats {
   const past = dates.filter((date) => date <= todayKey);
@@ -96,4 +103,65 @@ export function formatActivityStat(
 
 export function daysLeftInRange(endKey: string, todayKey: string) {
   return Math.max(0, daysBetween(todayKey, endKey));
+}
+
+export function streakDates(
+  dates: string[],
+  counts: ActivityCounts,
+  todayKey: string,
+  highlight: StreakHighlight,
+): Set<string> {
+  const past = dates.filter((date) => date <= todayKey);
+  const active = (date: string) => (counts.get(date) ?? 0) > 0;
+
+  if (highlight === "current") {
+    const streak = new Set<string>();
+
+    for (let index = past.length - 1; index >= 0; index -= 1) {
+      if (active(past[index])) {
+        streak.add(past[index]);
+      } else if (past[index] !== todayKey) {
+        break;
+      }
+    }
+
+    return streak;
+  }
+
+  if (highlight === "longest") {
+    let best: string[] = [];
+    let run: string[] = [];
+
+    for (const date of past) {
+      if (active(date)) {
+        run.push(date);
+
+        if (run.length >= best.length) {
+          best = [...run];
+        }
+      } else if (date !== todayKey) {
+        run = [];
+      }
+    }
+
+    return new Set(best);
+  }
+
+  return new Set();
+}
+
+function compactCount(count: number) {
+  return count >= COMPACT_COUNT_THRESHOLD ? `${Math.floor(count / COMPACT_COUNT_THRESHOLD)}k` : String(count);
+}
+
+export function dayLabel(mode: DayLabelMode, date: string, count: number, isFuture: boolean) {
+  if (mode === "date") {
+    return String(Number(date.slice(8, 10)));
+  }
+
+  if (mode === "count" && !isFuture && count > 0) {
+    return compactCount(count);
+  }
+
+  return undefined;
 }

@@ -1,4 +1,9 @@
-import { ACTIVITY_STAT_OPTIONS, LEVEL_MODE_OPTIONS } from "@/constants/templates/shared/activity";
+import {
+  ACTIVITY_STAT_OPTIONS,
+  DAY_LABEL_OPTIONS,
+  LEVEL_MODE_OPTIONS,
+  STREAK_HIGHLIGHT_OPTIONS,
+} from "@/constants/templates/shared/activity";
 import { FIELD_GROUPS } from "@/constants/templates/shared/common-fields";
 import {
   DATE_RANGE_OPTIONS,
@@ -16,6 +21,8 @@ export const SHARED_FIELD_KEYS = {
   primaryStat: "primaryStat",
   secondaryStat: "secondaryStat",
   levels: "levels",
+  dayLabels: "dayLabels",
+  streak: "streak",
 } as const;
 
 type RangeFieldOptions = {
@@ -115,4 +122,29 @@ export function levelModeField(): TemplateField {
     options: LEVEL_MODE_OPTIONS,
     defaultValue: "quartiles",
   };
+}
+
+export function activityCellFields(): TemplateField[] {
+  return [
+    {
+      key: SHARED_FIELD_KEYS.dayLabels,
+      label: "Show on each day",
+      group: FIELD_GROUPS.layout,
+      hint: "Count prints that day's total inside the dot. Works best with fewer, larger dots.",
+      type: "select",
+      display: "segmented",
+      options: DAY_LABEL_OPTIONS,
+      defaultValue: "none",
+    },
+    {
+      key: SHARED_FIELD_KEYS.streak,
+      label: "Highlight streak",
+      group: FIELD_GROUPS.layout,
+      hint: "Paints the days of that streak in your text color.",
+      type: "select",
+      display: "segmented",
+      options: STREAK_HIGHLIGHT_OPTIONS,
+      defaultValue: "none",
+    },
+  ];
 }

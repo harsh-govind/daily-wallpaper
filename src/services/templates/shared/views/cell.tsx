@@ -1,4 +1,5 @@
 import { GRID } from "@/constants/wallpaper/grid";
+import { readableTextOn } from "@/lib/wallpaper/colors";
 import type { Cell, Palette, TemplateRenderContext } from "@/types/templates/render";
 
 export function cellColor(cell: Cell, palette: Palette) {
@@ -124,9 +125,14 @@ function renderCellLabel(
         top: y,
         width: size,
         height: size,
-        fontSize: Math.round(size * GRID.cellLabelRatio),
+        fontSize: Math.round(
+          size * GRID.cellLabelRatio * (GRID.cellLabelFit[(cell.label ?? "").length] ?? GRID.cellLabelFitMin),
+        ),
         fontWeight: 600,
-        color: filled && !outlined ? context.palette.background : context.palette.muted,
+        color:
+          filled && !outlined
+            ? readableTextOn(cellColor(cell, context.palette), context.palette.text, context.palette.background)
+            : context.palette.muted,
       }}
     >
       {cell.label}

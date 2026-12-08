@@ -1,5 +1,6 @@
 import { FIELD_GROUPS } from "@/constants/templates/shared/common-fields";
 import {
+  activityCellFields,
   activityStatFields,
   dayLayoutFields,
   levelModeField,
@@ -35,6 +36,7 @@ export const GITHUB_TEMPLATE: TemplateDefinition = {
     ...rangeFields({ allowPickYear: true }),
     ...dayLayoutFields(),
     levelModeField(),
+    ...activityCellFields(),
     ...activityStatFields(),
   ],
   sampleValues: { username: "octocat" },

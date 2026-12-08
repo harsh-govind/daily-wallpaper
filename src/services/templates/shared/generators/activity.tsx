@@ -1,11 +1,13 @@
-import { ACTIVITY_STAT_IDS } from "@/constants/templates/shared/activity";
+import { ACTIVITY_STAT_IDS, DAY_LABEL_IDS, STREAK_HIGHLIGHT_IDS } from "@/constants/templates/shared/activity";
 import { SHARED_FIELD_KEYS } from "@/constants/templates/shared/field-factories";
 import { DATE_RANGE_IDS, DAY_LAYOUTS } from "@/constants/templates/shared/ranges";
 import {
   activityLevels,
   computeActivityStats,
+  dayLabel,
   daysLeftInRange,
   formatActivityStat,
+  streakDates,
 } from "@/lib/templates/activity";
 import { resolveDateRange } from "@/lib/templates/date-ranges";
 import { oneOf, type OptionReader } from "@/lib/templates/options";
@@ -60,6 +62,13 @@ export async function generateActivityWallpaper({
     .filter((date) => date <= context.todayKey)
     .map((date) => counts.get(date) ?? 0);
   const levelOf = activityLevels(pastCounts, options.string(SHARED_FIELD_KEYS.levels));
+  const labelMode = oneOf(options.string(SHARED_FIELD_KEYS.dayLabels), DAY_LABEL_IDS, "none");
+  const streak = streakDates(
+    dates,
+    counts,
+    context.todayKey,
+    oneOf(options.string(SHARED_FIELD_KEYS.streak), STREAK_HIGHLIGHT_IDS, "none"),
+  );
   const days: DayEntry[] = dates.map((date) => {
     const isFuture = date > context.todayKey;
     const count = counts.get(date) ?? 0;
@@ -68,9 +77,10 @@ export async function generateActivityWallpaper({
       date,
       cell: {
         key: date,
-        tone: isFuture ? "future" : "level",
+        tone: isFuture ? "future" : streak.has(date) ? "highlight" : "level",
         level: isFuture ? 0 : levelOf(count),
         isToday: date === context.todayKey,
+        label: dayLabel(labelMode, date, count, isFuture),
       },
     };
   });

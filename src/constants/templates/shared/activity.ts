@@ -1,4 +1,4 @@
-import type { ActivityStatId } from "@/types/templates/activity";
+import type { ActivityStatId, DayLabelMode, StreakHighlight } from "@/types/templates/activity";
 import type { FieldOption } from "@/types/templates/definition";
 
 export const ACTIVITY_STAT_OPTIONS: FieldOption[] = [
@@ -28,3 +28,21 @@ export const ACTIVITY_STAT_IDS = [
   "days-left",
   "none",
 ] as const satisfies readonly ActivityStatId[];
+
+export const DAY_LABEL_OPTIONS: FieldOption[] = [
+  { value: "none", label: "None" },
+  { value: "count", label: "Count" },
+  { value: "date", label: "Date" },
+];
+
+export const DAY_LABEL_IDS = ["none", "count", "date"] as const satisfies readonly DayLabelMode[];
+
+export const STREAK_HIGHLIGHT_OPTIONS: FieldOption[] = [
+  { value: "none", label: "None" },
+  { value: "current", label: "Current" },
+  { value: "longest", label: "Longest" },
+];
+
+export const STREAK_HIGHLIGHT_IDS = ["none", "current", "longest"] as const satisfies readonly StreakHighlight[];
+
+export const COMPACT_COUNT_THRESHOLD = 1000;

@@ -11,6 +11,8 @@ export const GRID = {
   monthTitleGapRatio: 0.55,
   monthWeeks: 6,
   cellLabelRatio: 0.4,
+  cellLabelFit: [1, 1, 1, 0.8] as readonly number[],
+  cellLabelFitMin: 0.7,
 } as const;
 
 export const FOOTER_PT = {

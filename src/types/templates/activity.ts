@@ -18,3 +18,7 @@ export type ActivityStatId =
   | "average"
   | "days-left"
   | "none";
+
+export type DayLabelMode = "none" | "count" | "date";
+
+export type StreakHighlight = "none" | "current" | "longest";

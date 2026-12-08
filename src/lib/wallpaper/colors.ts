@@ -16,6 +16,23 @@ export function mixColors(from: string, to: string, amount: number) {
   return toHex(a.map((channel, index) => channel + (b[index] - channel) * amount));
 }
 
+export function relativeLuminance(hex: string) {
+  const [r, g, b] = toRgb(hex).map((channel) => {
+    const value = channel / 255;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+export function readableTextOn(background: string, light: string, dark: string) {
+  const luminance = relativeLuminance(background);
+  const contrast = (text: string) => {
+    const other = relativeLuminance(text);
+    return (Math.max(luminance, other) + 0.05) / (Math.min(luminance, other) + 0.05);
+  };
+  return contrast(light) >= contrast(dark) ? light : dark;
+}
+
 export function withAlpha(hex: string, alpha: number) {
   const [r, g, b] = toRgb(hex);
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
