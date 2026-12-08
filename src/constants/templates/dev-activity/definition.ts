@@ -1,5 +1,6 @@
 import { FIELD_GROUPS } from "@/constants/templates/shared/common-fields";
 import {
+  activityCellFields,
   activityStatFields,
   dayLayoutFields,
   levelModeField,
@@ -53,6 +54,7 @@ export const DEV_ACTIVITY_TEMPLATE: TemplateDefinition = {
     }),
     ...dayLayoutFields(),
     levelModeField(),
+    ...activityCellFields(),
     ...activityStatFields("total", "longest-streak"),
     {
       key: DEV_ACTIVITY_FIELD_KEYS.breakdown,
