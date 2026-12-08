@@ -31,7 +31,7 @@ export function WallpaperLibrary({ wallpapers }: WallpaperLibraryProps) {
   }
 
   return (
-    <main className="min-h-screen bg-background px-6 pt-5 pb-10">
+    <main id="main-content" className="min-h-screen bg-background px-6 pt-5 pb-10">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
         <SiteHeader />
         <header className="flex items-start justify-between gap-4">

@@ -46,7 +46,7 @@ export function ExportPanel({ canDownload, onDownload, canCopy, onCopyUrl, linkN
           </Button>
         )}
       </div>
-      {copyError ? <p className="text-xs text-destructive">{copyError}</p> : null}
+      {copyError ? <p role="alert" className="text-xs text-destructive">{copyError}</p> : null}
       <p className="text-xs text-muted-foreground">{linkNote}</p>
       <Popover>
         <PopoverTrigger asChild>

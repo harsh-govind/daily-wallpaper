@@ -56,7 +56,7 @@ export function TemplateStudio({ slug, saved, preferences }: TemplateStudioProps
   const placeholder = studio.missing ? `Fill in “${studio.missing.label}” to see your wallpaper` : "Rendering…";
 
   return (
-    <main className="bg-background md:grid md:h-screen md:grid-cols-[minmax(0,1fr)_minmax(320px,380px)] md:overflow-hidden">
+    <main id="main-content" className="bg-background md:grid md:h-screen md:grid-cols-[minmax(0,1fr)_minmax(320px,380px)] md:overflow-hidden">
       <div className="flex min-h-0 flex-col gap-6 px-6 pt-8 md:h-screen md:px-8">
         <header className="flex items-start justify-between gap-4">
           <div className="min-w-0 space-y-2">
@@ -114,7 +114,7 @@ export function TemplateStudio({ slug, saved, preferences }: TemplateStudioProps
             placeholder={placeholder}
           />
         </div>
-        {studio.error ? <p className="max-w-[320px] text-center text-sm text-destructive">{studio.error}</p> : null}
+        {studio.error ? <p role="alert" className="max-w-[320px] text-center text-sm text-destructive">{studio.error}</p> : null}
         <div className="flex items-center gap-2">
           <Checkbox
             id="show-overlay"

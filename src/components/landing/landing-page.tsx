@@ -26,7 +26,7 @@ export function LandingPage() {
     <div className="flex min-h-screen flex-col bg-background">
       <SiteHeader className="mx-auto w-full max-w-6xl px-6 py-5" />
 
-      <main className="flex flex-1 flex-col">
+      <main id="main-content" className="flex flex-1 flex-col">
         <section className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-6 pt-12 pb-20 text-center md:pt-20">
           <p className="rounded-full border px-3 py-1 text-xs text-muted-foreground">
             {TEMPLATE_DEFINITIONS.length} templates · free

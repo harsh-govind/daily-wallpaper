@@ -6,7 +6,7 @@ import type { StatusPageProps } from "@/types/components/common";
 
 export function StatusPage({ code, title, description, action }: StatusPageProps) {
   return (
-    <main className="grid min-h-screen place-items-center bg-background px-6">
+    <main id="main-content" className="grid min-h-screen place-items-center bg-background px-6">
       <div className="flex max-w-md flex-col items-center gap-4 text-center">
         <p className="font-mono text-sm text-muted-foreground">{code}</p>
         <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>

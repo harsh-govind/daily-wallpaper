@@ -144,6 +144,11 @@ export function WallpaperCard({ wallpaper, onDelete }: WallpaperCardProps) {
                   : "bg-destructive",
             )}
           />
+          {wallpaper.lastFetchedAt ? (
+            <span className="sr-only">
+              {isSuccessStatus(wallpaper.lastStatus) ? "Last fetch succeeded." : "Last fetch failed."}
+            </span>
+          ) : null}
           <span className="truncate" suppressHydrationWarning>
             {wallpaper.lastFetchedAt ? `Fetched ${formatRelativeTime(wallpaper.lastFetchedAt)}` : "Never fetched"}
           </span>

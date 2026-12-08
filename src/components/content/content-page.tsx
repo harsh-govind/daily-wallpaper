@@ -6,7 +6,7 @@ export function ContentPage({ document }: ContentPageProps) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <SiteHeader className="mx-auto w-full max-w-6xl px-6 py-5" />
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-10 px-6 pt-10 pb-20">
+      <main id="main-content" className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-10 px-6 pt-10 pb-20">
         <header className="space-y-3">
           <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{document.title}</h1>
           <p className="text-muted-foreground">{document.description}</p>

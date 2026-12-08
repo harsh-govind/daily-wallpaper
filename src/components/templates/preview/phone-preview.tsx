@@ -7,11 +7,14 @@ import type { PhonePreviewProps } from "@/types/components/templates";
 export function PhonePreview({ device, widgets, imageUrl, loading, showOverlay, placeholder }: PhonePreviewProps) {
   return (
     <div
+      role="img"
+      aria-label={imageUrl ? `Wallpaper preview for ${device.label}` : placeholder}
+      aria-busy={loading}
       className="relative h-full max-h-full w-auto max-w-full overflow-hidden rounded-[13%/6%] border-[6px] border-neutral-800 bg-black shadow-2xl [container-type:inline-size]"
       style={{ aspectRatio: `${device.pxWidth} / ${device.pxHeight}` }}
     >
       {imageUrl ? (
-        <Image src={imageUrl} alt="Generated wallpaper" fill unoptimized sizes="320px" />
+        <Image src={imageUrl} alt="" fill unoptimized sizes="320px" />
       ) : (
         <div className="absolute inset-0 grid place-items-center px-8 text-center text-xs text-neutral-500">
           {placeholder}

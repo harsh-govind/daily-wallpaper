@@ -46,7 +46,7 @@ export function Settings({ profile: initialProfile }: SettingsProps) {
   }
 
   return (
-    <main className="min-h-screen bg-background px-6 pt-5 pb-16">
+    <main id="main-content" className="min-h-screen bg-background px-6 pt-5 pb-16">
       <div className="mx-auto flex w-full max-w-4xl flex-col gap-8">
         <SiteHeader />
         <header className="space-y-2">
