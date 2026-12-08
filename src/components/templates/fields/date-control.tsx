@@ -1,17 +1,51 @@
+"use client";
+
+import { CalendarIcon } from "lucide-react";
+import { useState } from "react";
+
 import { FormField } from "@/components/templates/fields/form-field";
-import { FIELD_INPUT_CLASS } from "@/constants/templates/fields";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { CALENDAR_END_YEAR, CALENDAR_START_YEAR } from "@/constants/templates/fields";
+import { dateKeyToLocalDate, formatHumanDate, isDateKey, localDateToDateKey } from "@/lib/utils/date";
 import type { DateControlProps } from "@/types/components/templates";
 
 export function DateControl({ field, value, onChange }: DateControlProps) {
+  const [open, setOpen] = useState(false);
+  const selected = isDateKey(value) ? dateKeyToLocalDate(value) : undefined;
+
   return (
     <FormField label={field.required ? `${field.label} *` : field.label} htmlFor={field.key} hint={field.hint}>
-      <input
-        id={field.key}
-        type="date"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className={FIELD_INPUT_CLASS}
-      />
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger asChild>
+          <Button
+            id={field.key}
+            variant="outline"
+            className="h-10 w-full justify-between font-normal data-[empty=true]:text-muted-foreground"
+            data-empty={!selected}
+          >
+            {selected ? formatHumanDate(value) : "Pick a date"}
+            <CalendarIcon className="text-muted-foreground" />
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+          <Calendar
+            mode="single"
+            selected={selected}
+            defaultMonth={selected}
+            captionLayout="dropdown"
+            startMonth={new Date(CALENDAR_START_YEAR, 0)}
+            endMonth={new Date(CALENDAR_END_YEAR, 11)}
+            onSelect={(date) => {
+              if (date) {
+                onChange(localDateToDateKey(date));
+                setOpen(false);
+              }
+            }}
+          />
+        </PopoverContent>
+      </Popover>
     </FormField>
   );
 }

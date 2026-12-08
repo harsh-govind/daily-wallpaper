@@ -5,6 +5,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { FetchLog } from "@/components/wallpapers/library/fetch-log";
 import { TEMPLATE_QUERY_KEYS } from "@/constants/templates/shared/api";
@@ -83,18 +94,26 @@ export function WallpaperCard({ wallpaper, onDelete }: WallpaperCardProps) {
               Edit
             </Link>
           </Button>
-          <Button
-            size="sm"
-            variant="destructive"
-            onClick={() => {
-              if (window.confirm(SAVE_MESSAGES.confirmDelete(wallpaper.name))) {
-                onDelete(wallpaper.id);
-              }
-            }}
-          >
-            <Trash2 />
-            Delete
-          </Button>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button size="sm" variant="destructive">
+                <Trash2 />
+                Delete
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>{SAVE_MESSAGES.deleteTitle(wallpaper.name)}</AlertDialogTitle>
+                <AlertDialogDescription>{SAVE_MESSAGES.deleteDescription}</AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction variant="destructive" onClick={() => onDelete(wallpaper.id)}>
+                  Delete
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
         <FetchLog wallpaper={wallpaper} />
       </div>

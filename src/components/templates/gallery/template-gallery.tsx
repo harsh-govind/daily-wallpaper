@@ -6,11 +6,10 @@ import { useState } from "react";
 
 import { TemplateCard } from "@/components/templates/gallery/template-card";
 import { Button } from "@/components/ui/button";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { ROUTES } from "@/constants/app/routes";
 import { TEMPLATE_CATEGORIES } from "@/constants/templates/categories";
 import { TEMPLATE_DEFINITIONS } from "@/constants/templates/registry";
-import { SEGMENT_CLASS } from "@/constants/templates/fields";
-import { cn } from "@/lib/utils";
 import type { TemplateCategory } from "@/types/templates/definition";
 
 export function TemplateGallery() {
@@ -37,23 +36,25 @@ export function TemplateGallery() {
           </Button>
         </header>
 
-        <nav className="flex flex-wrap gap-1">
+        <ToggleGroup
+          type="single"
+          size="sm"
+          value={category}
+          onValueChange={(next) => {
+            const match = TEMPLATE_CATEGORIES.find((option) => option.id === next);
+            if (match) {
+              setCategory(match.id);
+            }
+          }}
+          aria-label="Category"
+          className="flex-wrap"
+        >
           {TEMPLATE_CATEGORIES.map((option) => (
-            <button
-              key={option.id}
-              type="button"
-              onClick={() => setCategory(option.id)}
-              aria-pressed={option.id === category}
-              className={cn(
-                SEGMENT_CLASS,
-                "px-3",
-                option.id === category ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted",
-              )}
-            >
+            <ToggleGroupItem key={option.id} value={option.id} className="px-3">
               {option.label}
-            </button>
+            </ToggleGroupItem>
           ))}
-        </nav>
+        </ToggleGroup>
 
         <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
           {templates.map((template) => (

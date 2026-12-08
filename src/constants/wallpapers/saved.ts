@@ -18,7 +18,8 @@ export const SAVED_ERRORS = {
 export const SAVE_MESSAGES = {
   failed: "Couldn't save. Try again.",
   deleteFailed: "Couldn't delete. Try again.",
-  confirmDelete: (name: string) => `Delete “${name}”? Its link will stop working.`,
+  deleteTitle: (name: string) => `Delete “${name}”?`,
+  deleteDescription: "Its link will stop working and any Shortcut using it will fail to update.",
 } as const;
 
 export const LINK_NOTES = {

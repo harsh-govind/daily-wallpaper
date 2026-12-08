@@ -3,7 +3,8 @@
 import { Check, Save } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { FIELD_INPUT_CLASS } from "@/constants/templates/fields";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { SAVED_NAME_MAX_LENGTH } from "@/constants/wallpapers/saved";
 import type { SavePanelProps } from "@/types/components/wallpapers";
 
@@ -28,17 +29,17 @@ export function SavePanel({
         onSave();
       }}
     >
-      <label htmlFor="wallpaper-name" className="text-xs font-medium text-muted-foreground">
+      <Label htmlFor="wallpaper-name" className="text-xs text-muted-foreground">
         Name
-      </label>
+      </Label>
       <div className="flex gap-2">
-        <input
+        <Input
           id="wallpaper-name"
           value={name}
           maxLength={SAVED_NAME_MAX_LENGTH}
           autoComplete="off"
           onChange={(event) => onNameChange(event.target.value)}
-          className={FIELD_INPUT_CLASS}
+          className="h-10"
         />
         <Button
           type="submit"

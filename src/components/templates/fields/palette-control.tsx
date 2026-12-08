@@ -1,25 +1,27 @@
 import { FormField } from "@/components/templates/fields/form-field";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { buildPalette } from "@/lib/wallpaper/colors";
-import { cn } from "@/lib/utils";
 import type { SelectControlProps } from "@/types/components/templates";
 
 export function PaletteControl({ field, value, onChange }: SelectControlProps) {
   return (
     <FormField label={field.label} hint={field.hint}>
-      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+      <ToggleGroup
+        type="single"
+        value={value}
+        onValueChange={(next) => next && onChange(next)}
+        aria-label={field.label}
+        className="grid w-full grid-cols-3 sm:grid-cols-4"
+      >
         {field.options.map((option) => {
           const palette = buildPalette(option.value);
 
           return (
-            <button
+            <ToggleGroupItem
               key={option.value}
-              type="button"
-              onClick={() => onChange(option.value)}
-              aria-pressed={option.value === value}
-              className={cn(
-                "flex flex-col gap-1.5 rounded-lg border p-1.5 text-left text-xs transition-colors",
-                option.value === value ? "border-foreground" : "hover:bg-muted",
-              )}
+              value={option.value}
+              aria-label={option.label}
+              className="h-auto flex-col items-stretch gap-1.5 border p-1.5 text-left text-xs font-normal data-[state=on]:border-foreground"
             >
               <span
                 className="flex h-7 items-center justify-center gap-0.5 rounded-md"
@@ -30,10 +32,10 @@ export function PaletteControl({ field, value, onChange }: SelectControlProps) {
                 ))}
               </span>
               <span className="px-0.5">{option.label}</span>
-            </button>
+            </ToggleGroupItem>
           );
         })}
-      </div>
+      </ToggleGroup>
     </FormField>
   );
 }

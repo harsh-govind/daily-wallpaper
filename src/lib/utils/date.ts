@@ -181,3 +181,16 @@ export function formatLongDate(dateKey: string) {
 export function pluralDays(days: number) {
   return `${days.toLocaleString("en-US")} ${Math.abs(days) === 1 ? "day" : "days"}`;
 }
+
+export function dateKeyToLocalDate(dateKey: string) {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
+export function localDateToDateKey(date: Date) {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0"),
+  ].join("-");
+}

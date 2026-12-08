@@ -9,6 +9,8 @@ import { PhonePreview } from "@/components/templates/preview/phone-preview";
 import { ExportPanel } from "@/components/templates/studio/export-panel";
 import { FieldGroup } from "@/components/templates/studio/field-group";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 import { SavePanel } from "@/components/wallpapers/save/save-panel";
 import { ROUTES } from "@/constants/app/routes";
 import { LINK_NOTES } from "@/constants/wallpapers/saved";
@@ -82,14 +84,16 @@ export function TemplateStudio({ slug, saved }: TemplateStudioProps) {
             placeholder={placeholder}
           />
           {studio.error ? <p className="max-w-[320px] text-center text-sm text-destructive">{studio.error}</p> : null}
-          <label className="flex items-center gap-2 text-xs text-muted-foreground">
-            <input
-              type="checkbox"
+          <div className="flex items-center gap-2">
+            <Checkbox
+              id="show-overlay"
               checked={showOverlay}
-              onChange={(event) => setShowOverlay(event.target.checked)}
+              onCheckedChange={(checked) => setShowOverlay(checked === true)}
             />
-            Show lock screen overlay
-          </label>
+            <Label htmlFor="show-overlay" className="text-xs font-normal text-muted-foreground">
+              Show lock screen overlay
+            </Label>
+          </div>
           <SavePanel
             name={saver.name}
             onNameChange={saver.setName}

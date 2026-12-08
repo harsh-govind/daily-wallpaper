@@ -2,6 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import { useTheme } from "@/hooks/theme/use-theme";
 import { cn } from "@/lib/utils";
 
@@ -11,13 +12,14 @@ export function ThemeToggle() {
   const label = isDark ? "Switch to light mode" : "Switch to dark mode";
 
   return (
-    <button
-      type="button"
+    <Button
+      variant="outline"
+      size="icon-lg"
       onClick={toggle}
       aria-label={label}
       title={label}
       className={cn(
-        "fixed right-4 bottom-4 z-50 grid size-10 place-items-center overflow-hidden rounded-full border bg-background/80 text-foreground shadow-lg backdrop-blur-md transition-[scale,background-color] duration-200 outline-none hover:scale-105 hover:bg-muted active:scale-95 focus-visible:ring-3 focus-visible:ring-ring/50",
+        "fixed right-4 bottom-4 z-50 grid size-10 place-items-center overflow-hidden rounded-full bg-background/80 shadow-lg backdrop-blur-md hover:scale-105 active:scale-95 dark:bg-background/80",
         theme === null && "invisible",
       )}
     >
@@ -33,6 +35,6 @@ export function ThemeToggle() {
           isDark ? "-translate-y-6 -rotate-90 opacity-0" : "translate-y-0 rotate-0 opacity-100",
         )}
       />
-    </button>
+    </Button>
   );
 }
