@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wallpaper Garden
 
-## Getting Started
+Living iPhone lock screen wallpapers. Pick a template (life calendar, year progress, GitHub streak, moon phase and more), customize it, and copy its link. A daily Shortcuts automation fetches the link and sets a freshly rendered wallpaper every morning.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router, `src/proxy.ts` for route guards)
+- Prisma 7 with Postgres (`@prisma/adapter-pg`, client generated into `prisma/generated`)
+- NextAuth with Google sign-in
+- Satori `ImageResponse` for rendering wallpapers
+- Tailwind CSS 4 and shadcn/ui
+- Vitest for unit tests
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env     # fill in the values below
+pnpm db:deploy           # apply migrations
+pnpm db:generate         # generate the Prisma client
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Postgres connection string |
+| `NEXTAUTH_URL` | Public base URL, also used for metadata, sitemap and robots |
+| `NEXTAUTH_SECRET` | Session signing secret (`openssl rand -base64 32`) |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth client. Redirect URI: `<NEXTAUTH_URL>/api/auth/callback/google` |
+| `GITHUB_TOKEN` | Optional. Uses the GraphQL API for GitHub contributions instead of scraping the public page |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Restart `pnpm dev` after changing the Prisma schema. The dev server keeps the old client cached.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Start the dev server |
+| `pnpm build` / `pnpm start` | Production build and server |
+| `pnpm typecheck` | TypeScript check |
+| `pnpm lint` | ESLint |
+| `pnpm test` | Unit tests (`pnpm test:watch` to watch) |
+| `pnpm db:migrate` | Create a migration from schema changes (interactive) |
+| `pnpm db:deploy` | Apply pending migrations |
+| `pnpm db:generate` | Regenerate the Prisma client |
 
-To learn more about Next.js, take a look at the following resources:
+## How it fits together
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Templates** live in `src/constants/templates/<slug>/definition.ts` (fields and metadata) and `src/services/templates/<slug>/` (rendering). `src/constants/templates/registry.ts` lists them.
+- **Rendering**: `GET /api/templates/<slug>/v1?<options>` renders a wallpaper from query options. The studio preview, gallery thumbnails and downloads all use it.
+- **Saved wallpapers** store a template slug, options and time zone. `GET /api/w/<publicId>` renders the saved version for today, records a fetch log entry, and is what a Shortcut calls. The public id is a random UUID that can be regenerated without changing the record.
+- **Security**: `src/proxy.ts` blocks signed-out and cross-origin requests to the mutation APIs. Security headers are set in `next.config.ts`. Renders and mutations are rate limited with a Postgres fixed window (`src/services/security/rate-limit.ts`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project layout
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/          routes: (public) pages, (protected) pages, api/
+  components/   UI by domain, shadcn primitives in components/ui
+  constants/    all constants by domain
+  hooks/        React hooks by domain
+  lib/          pure helpers by domain
+  services/     server-side logic (database, rendering, external sources)
+  types/        all types by domain
+tests/          Vitest suites mirroring src/
+prisma/         schema and migrations
+```
