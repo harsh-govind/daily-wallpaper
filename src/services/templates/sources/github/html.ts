@@ -1,3 +1,4 @@
+import { SOURCE_TIMEOUT_MS } from "@/constants/templates/sources/api";
 import {
   GITHUB_CONTRIBUTIONS_REVALIDATE_SECONDS,
   GITHUB_USER_AGENT,
@@ -17,6 +18,7 @@ export async function fetchContributionsFromHtml(
   const response = await fetch(githubContributionsPageUrl(username, year), {
     headers: { Accept: "text/html", "User-Agent": GITHUB_USER_AGENT },
     next: { revalidate: GITHUB_CONTRIBUTIONS_REVALIDATE_SECONDS },
+    signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS),
   });
 
   if (!response.ok) {

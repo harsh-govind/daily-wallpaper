@@ -1,4 +1,4 @@
-import { SOURCE_USER_AGENT, SWPC_KP_FORECAST_URL } from "@/constants/templates/sources/api";
+import { SOURCE_TIMEOUT_MS, SOURCE_USER_AGENT, SWPC_KP_FORECAST_URL } from "@/constants/templates/sources/api";
 import type { KpReading } from "@/types/templates/sources";
 
 type KpEntry = {
@@ -15,6 +15,7 @@ export async function fetchKpForecast(): Promise<KpReading[] | null> {
   const response = await fetch(SWPC_KP_FORECAST_URL, {
     headers: { "User-Agent": SOURCE_USER_AGENT },
     next: { revalidate: 1_800 },
+    signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS),
   }).catch(() => null);
 
   if (!response?.ok) {

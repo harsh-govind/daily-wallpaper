@@ -1,3 +1,4 @@
+import { SOURCE_TIMEOUT_MS } from "@/constants/templates/sources/api";
 import {
   GITHUB_CONTRIBUTIONS_REVALIDATE_SECONDS,
   GITHUB_GRAPHQL_URL,
@@ -35,6 +36,7 @@ export async function fetchContributionsFromGraphQl(
       },
     }),
     next: { revalidate: GITHUB_CONTRIBUTIONS_REVALIDATE_SECONDS },
+    signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS),
   });
 
   if (!response.ok) {

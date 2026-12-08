@@ -1,4 +1,4 @@
-import { OPEN_METEO_FORECAST_URL, SOURCE_USER_AGENT } from "@/constants/templates/sources/api";
+import { OPEN_METEO_FORECAST_URL, SOURCE_TIMEOUT_MS, SOURCE_USER_AGENT } from "@/constants/templates/sources/api";
 import type { DailyForecast, GeoLocation } from "@/types/templates/sources";
 
 type ForecastPayload = {
@@ -31,6 +31,7 @@ export async function fetchDailyForecast(
   const response = await fetch(`${OPEN_METEO_FORECAST_URL}?${params}`, {
     headers: { "User-Agent": SOURCE_USER_AGENT },
     next: { revalidate: 3_600 },
+    signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS),
   }).catch(() => null);
 
   if (!response?.ok) {

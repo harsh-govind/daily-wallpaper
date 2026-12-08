@@ -1,4 +1,4 @@
-import { NAGER_HOLIDAYS_URL, SOURCE_USER_AGENT } from "@/constants/templates/sources/api";
+import { NAGER_HOLIDAYS_URL, SOURCE_TIMEOUT_MS, SOURCE_USER_AGENT } from "@/constants/templates/sources/api";
 import type { Holiday } from "@/types/templates/sources";
 
 type NagerHoliday = {
@@ -14,6 +14,7 @@ export async function fetchPublicHolidays(countryCode: string, years: number[]):
       const response = await fetch(`${NAGER_HOLIDAYS_URL}/${year}/${countryCode}`, {
         headers: { "User-Agent": SOURCE_USER_AGENT },
         next: { revalidate: 86_400 },
+        signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS),
       }).catch(() => null);
 
       if (!response?.ok || response.status === 204) {

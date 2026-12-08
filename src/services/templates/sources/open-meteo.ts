@@ -1,6 +1,7 @@
 import {
   OPEN_METEO_ARCHIVE_URL,
   OPEN_METEO_FORECAST_URL,
+  SOURCE_TIMEOUT_MS,
   SOURCE_USER_AGENT,
 } from "@/constants/templates/sources/api";
 import { addDays } from "@/lib/utils/date";
@@ -12,6 +13,7 @@ async function fetchDaily(url: string, params: Record<string, string>): Promise<
   const response = await fetch(`${url}?${new URLSearchParams(params)}`, {
     headers: { "User-Agent": SOURCE_USER_AGENT },
     next: { revalidate: 3_600 },
+    signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS),
   }).catch(() => null);
 
   if (!response?.ok) {

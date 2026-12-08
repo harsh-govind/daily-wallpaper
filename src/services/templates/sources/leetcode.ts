@@ -2,6 +2,7 @@ import {
   LEETCODE_CALENDAR_QUERY,
   LEETCODE_GRAPHQL_URL,
   SOURCE_REVALIDATE_SECONDS,
+  SOURCE_TIMEOUT_MS,
   SOURCE_USER_AGENT,
 } from "@/constants/templates/sources/api";
 import { formatDateKey } from "@/lib/utils/date";
@@ -17,6 +18,7 @@ async function fetchYear(username: string, year: number | null) {
     },
     body: JSON.stringify({ query: LEETCODE_CALENDAR_QUERY, variables: { username, year } }),
     next: { revalidate: SOURCE_REVALIDATE_SECONDS },
+    signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS),
   }).catch(() => null);
 
   if (!response?.ok) {
