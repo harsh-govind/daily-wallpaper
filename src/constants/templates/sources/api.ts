@@ -1,4 +1,6 @@
-export const SOURCE_USER_AGENT = "daily-wallpaper/1.0";
+import { SITE_URL } from "@/constants/app/site";
+
+export const SOURCE_USER_AGENT = `daily-wallpaper/1.0 (+${SITE_URL})`;
 
 export const SOURCE_REVALIDATE_SECONDS = 900;
 

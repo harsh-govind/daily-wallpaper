@@ -5,7 +5,11 @@ export const APP_TAGLINE = "Lock screen wallpapers that update themselves.";
 export const APP_DESCRIPTION =
   "Living iPhone lock screen wallpapers: life calendars, year progress, GitHub streaks, moon phases and more. Customize one, copy its link, and a Shortcut refreshes it every day.";
 
-export const SITE_URL_FALLBACK = "http://localhost:3000";
+export const SITE_DOMAIN = "dailywallpaper.xyz";
+
+export const SITE_URL = `https://${SITE_DOMAIN}`;
+
+export const SITE_URL_FALLBACK = SITE_URL;
 
 export const BRAND_COLORS = {
   background: "#0a0a0a",

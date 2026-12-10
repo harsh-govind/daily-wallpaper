@@ -1,5 +1,7 @@
 # Daily Wallpaper
 
+[dailywallpaper.xyz](https://dailywallpaper.xyz)
+
 Living iPhone lock screen wallpapers. Pick a template (life calendar, year progress, GitHub streak, moon phase and more), customize it, and copy its link. A daily Shortcuts automation fetches the link and sets a freshly rendered wallpaper every morning.
 
 ## Stack
@@ -24,10 +26,11 @@ pnpm dev
 | Variable | Purpose |
 | --- | --- |
 | `DATABASE_URL` | Postgres connection string |
-| `NEXTAUTH_URL` | Public base URL, also used for metadata, sitemap and robots |
+| `NEXTAUTH_URL` | Public base URL (`https://dailywallpaper.xyz` in production), also used for metadata, sitemap and robots |
 | `NEXTAUTH_SECRET` | Session signing secret (`openssl rand -base64 32`) |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth client. Redirect URI: `<NEXTAUTH_URL>/api/auth/callback/google` |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth client. Redirect URI: `<NEXTAUTH_URL>/api/auth/callback/google`, i.e. `https://dailywallpaper.xyz/api/auth/callback/google` in production |
 | `GITHUB_TOKEN` | Optional. Uses the GraphQL API for GitHub contributions instead of scraping the public page |
+| `SHORTCUT_ICLOUD_URL` | iCloud share link of the Daily Wallpaper shortcut, used by the first setup QR code. Without it the QR downloads `/api/shortcut` instead |
 
 Restart `pnpm dev` after changing the Prisma schema. The dev server keeps the old client cached.
 
