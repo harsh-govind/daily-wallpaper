@@ -23,3 +23,5 @@ export const SECURITY_ERRORS = {
   crossOrigin: "Cross-origin request blocked.",
   unauthorized: "Sign in to continue.",
 } as const;
+
+export const DEV_ALLOWED_ORIGINS = ["192.168.*.*", "10.*.*.*", "*.local"];

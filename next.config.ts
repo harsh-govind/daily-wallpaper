@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
-import { SECURITY_HEADERS } from "./src/constants/app/security";
+import { DEV_ALLOWED_ORIGINS, SECURITY_HEADERS } from "./src/constants/app/security";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: DEV_ALLOWED_ORIGINS,
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
