@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { COMMON_FIELD_KEYS } from "@/constants/templates/shared/common-fields";
-import { findTemplateDefinition, templateFields } from "@/lib/templates/registry";
+import { POPULAR_TEMPLATE_COUNT, TEMPLATE_DEFINITIONS } from "@/constants/templates/registry";
+import { findTemplateDefinition, splitByPopularity, templateFields } from "@/lib/templates/registry";
 
 function panelDefault(slug: string) {
   const definition = findTemplateDefinition(slug);
@@ -17,5 +18,16 @@ describe("frosted panel default", () => {
   it("is off for text templates", () => {
     expect(panelDefault("quotes")).toBe(false);
     expect(panelDefault("on-this-day")).toBe(false);
+  });
+});
+
+describe("splitByPopularity", () => {
+  it("puts the top templates first and the rest under more", () => {
+    const { popular, more } = splitByPopularity(TEMPLATE_DEFINITIONS);
+
+    expect(popular).toHaveLength(POPULAR_TEMPLATE_COUNT);
+    expect(popular[0]?.slug).toBe("life-calendar");
+    expect(more.map((template) => template.slug)).toContain("temperature");
+    expect(popular.length + more.length).toBe(TEMPLATE_DEFINITIONS.length);
   });
 });

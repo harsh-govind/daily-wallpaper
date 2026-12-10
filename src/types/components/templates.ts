@@ -92,3 +92,7 @@ export type PresetStripProps = {
   activeId: string | null;
   onApply: (preset: StylePreset) => void;
 };
+
+export type TemplateGridProps = {
+  templates: TemplateDefinition[];
+};

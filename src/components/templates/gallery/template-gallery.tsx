@@ -3,10 +3,11 @@
 import { useState } from "react";
 
 import { SiteHeader } from "@/components/layout/site-header";
-import { TemplateCard } from "@/components/templates/gallery/template-card";
+import { TemplateGrid } from "@/components/templates/gallery/template-grid";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { TEMPLATE_CATEGORIES } from "@/constants/templates/categories";
-import { TEMPLATE_DEFINITIONS } from "@/constants/templates/registry";
+import { GALLERY_SECTIONS, TEMPLATE_DEFINITIONS } from "@/constants/templates/registry";
+import { splitByPopularity } from "@/lib/templates/registry";
 import type { TemplateCategory } from "@/types/templates/definition";
 
 export function TemplateGallery() {
@@ -14,6 +15,7 @@ export function TemplateGallery() {
   const templates = TEMPLATE_DEFINITIONS.filter(
     (template) => category === "all" || template.category === category,
   );
+  const sections = category === "all" ? splitByPopularity(templates) : null;
 
   return (
     <main id="main-content" className="min-h-screen bg-background px-6 pt-5 pb-10">
@@ -46,11 +48,24 @@ export function TemplateGallery() {
           ))}
         </ToggleGroup>
 
-        <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
-          {templates.map((template) => (
-            <TemplateCard key={template.slug} template={template} />
-          ))}
-        </div>
+        {sections ? (
+          <>
+            <section className="flex flex-col gap-4" aria-labelledby="popular-templates">
+              <h2 id="popular-templates" className="text-lg font-medium">
+                {GALLERY_SECTIONS.popular}
+              </h2>
+              <TemplateGrid templates={sections.popular} />
+            </section>
+            <section className="flex flex-col gap-4 border-t pt-8" aria-labelledby="more-templates">
+              <h2 id="more-templates" className="text-lg font-medium">
+                {GALLERY_SECTIONS.more}
+              </h2>
+              <TemplateGrid templates={sections.more} />
+            </section>
+          </>
+        ) : (
+          <TemplateGrid templates={templates} />
+        )}
       </div>
     </main>
   );
