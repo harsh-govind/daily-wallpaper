@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { TemplateStudioLoader } from "@/components/templates/studio/template-studio-loader";
 import { findTemplateDefinition } from "@/lib/templates/registry";
 import { getSessionUserId } from "@/services/auth/session";
+import { shortcutSetupConfig } from "@/lib/shortcuts/config";
 import { getUserPreferences } from "@/services/profile/profile";
 import type { TemplatePageProps } from "@/types/components/templates";
 
@@ -23,5 +24,5 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
   const userId = await getSessionUserId();
   const preferences = userId ? await getUserPreferences(userId) : null;
 
-  return <TemplateStudioLoader slug={slug} preferences={preferences} />;
+  return <TemplateStudioLoader slug={slug} preferences={preferences} setup={await shortcutSetupConfig()} />;
 }

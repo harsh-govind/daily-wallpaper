@@ -1,3 +1,4 @@
+import type { ShortcutSetupConfig } from "@/types/shortcuts/setup";
 import type { WithChildren } from "@/types/components/common";
 import type { IphoneModel } from "@/types/devices/iphone";
 import type {
@@ -53,6 +54,7 @@ export type TemplateCardProps = {
 
 export type TemplateStudioProps = {
   slug: string;
+  setup: ShortcutSetupConfig;
   saved?: SavedWallpaperRecord;
   preferences?: UserPreferences | null;
 };
@@ -80,6 +82,8 @@ export type ExportPanelProps = {
   onDownload: () => void;
   canCopy: boolean;
   onCopyUrl: () => Promise<string>;
+  onSetUpPhone: () => void;
+  settingUpPhone: boolean;
   linkNote: string;
   requiresSignIn: boolean;
 };

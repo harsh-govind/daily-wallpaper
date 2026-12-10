@@ -1,3 +1,4 @@
+import type { ShortcutSetupConfig } from "@/types/shortcuts/setup";
 import type { SaveStatus, SavedWallpaperSummary } from "@/types/wallpapers/saved";
 
 export type SavePanelProps = {
@@ -13,10 +14,12 @@ export type SavePanelProps = {
 
 export type WallpaperLibraryProps = {
   wallpapers: SavedWallpaperSummary[];
+  setup: ShortcutSetupConfig;
 };
 
 export type WallpaperCardProps = {
   wallpaper: SavedWallpaperSummary;
+  setup: ShortcutSetupConfig;
   onDelete: (id: string) => void;
 };
 

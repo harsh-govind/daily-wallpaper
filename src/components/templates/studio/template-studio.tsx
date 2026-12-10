@@ -3,17 +3,20 @@
 import { ArrowLeft, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { toast } from "sonner";
 
 import { FieldControl } from "@/components/templates/fields/field-control";
 import { PhonePreview } from "@/components/templates/preview/phone-preview";
 import { ExportPanel } from "@/components/templates/studio/export-panel";
 import { FieldGroup } from "@/components/templates/studio/field-group";
 import { PresetStrip } from "@/components/templates/studio/preset-strip";
+import { SetupWizardDialog } from "@/components/shortcuts/setup/setup-wizard-dialog";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { SavePanel } from "@/components/wallpapers/save/save-panel";
 import { ROUTES } from "@/constants/app/routes";
+import { SETUP_WIZARD } from "@/constants/shortcuts/setup";
 import { STUDIO_COLUMN_MIN_WIDTH, STUDIO_MAX_COLUMNS } from "@/constants/templates/studio";
 import { LINK_NOTES, SAVE_MESSAGES } from "@/constants/wallpapers/saved";
 import { useAuth } from "@/hooks/auth/use-auth";
@@ -24,7 +27,7 @@ import { useSaveWallpaper } from "@/hooks/wallpapers/use-save-wallpaper";
 import { savedImagePath } from "@/lib/app/routes";
 import type { TemplateStudioProps } from "@/types/components/templates";
 
-export function TemplateStudio({ slug, saved, preferences }: TemplateStudioProps) {
+export function TemplateStudio({ slug, saved, preferences, setup }: TemplateStudioProps) {
   const studio = useTemplateStudio(slug, saved, preferences);
   const saver = useSaveWallpaper({
     slug,
@@ -35,6 +38,9 @@ export function TemplateStudio({ slug, saved, preferences }: TemplateStudioProps
   });
   const { isAuthenticated } = useAuth();
   const [showOverlay, setShowOverlay] = useState(true);
+  const [setupId, setSetupId] = useState<string | null>(null);
+  const [setupOpen, setSetupOpen] = useState(false);
+  const [settingUpPhone, setSettingUpPhone] = useState(false);
   const [columnsRef, columnCount] = useColumnCount(STUDIO_COLUMN_MIN_WIDTH, STUDIO_MAX_COLUMNS);
 
   if (!studio.definition) {
@@ -49,6 +55,20 @@ export function TemplateStudio({ slug, saved, preferences }: TemplateStudioProps
     }
 
     return `${window.location.origin}${savedImagePath(publicId)}`;
+  }
+
+  async function setUpPhone() {
+    setSettingUpPhone(true);
+    const publicId = await saver.ensureSaved();
+    setSettingUpPhone(false);
+
+    if (!publicId) {
+      toast.error(saver.error ?? SETUP_WIZARD.failed);
+      return;
+    }
+
+    setSetupId(publicId);
+    setSetupOpen(true);
   }
 
   const linkNote = !isAuthenticated
@@ -143,10 +163,19 @@ export function TemplateStudio({ slug, saved, preferences }: TemplateStudioProps
           onDownload={studio.download}
           canCopy={!studio.missing}
           onCopyUrl={copyUrl}
+          onSetUpPhone={setUpPhone}
+          settingUpPhone={settingUpPhone}
           linkNote={linkNote}
           requiresSignIn={!isAuthenticated}
         />
       </aside>
+      <SetupWizardDialog
+        name={saver.name}
+        publicId={setupId}
+        setup={setup}
+        open={setupOpen}
+        onOpenChange={setSetupOpen}
+      />
     </main>
   );
 }

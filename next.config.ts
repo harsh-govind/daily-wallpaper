@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/templates/[template]/v1": ["./src/assets/fonts/*.ttf"],
     "/api/w/[id]": ["./src/assets/fonts/*.ttf"],
+    "/api/shortcut": ["./src/assets/shortcuts/*.shortcut"],
   },
 };
 

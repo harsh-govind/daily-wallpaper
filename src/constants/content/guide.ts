@@ -1,3 +1,4 @@
+import { SHORTCUT_NAME } from "@/constants/shortcuts/setup";
 import type { ContentDocument } from "@/types/content/document";
 
 export const SHORTCUT_GUIDE: ContentDocument = {
@@ -6,7 +7,20 @@ export const SHORTCUT_GUIDE: ContentDocument = {
     "Use a Shortcuts automation so your iPhone fetches a fresh wallpaper every morning. It takes about two minutes, once.",
   sections: [
     {
-      title: "1. Get your link",
+      title: "Fastest: scan a QR code",
+      steps: [
+        "On your computer, press Set up on iPhone in the studio, or the QR button on a card in My wallpapers.",
+        "Scan the first code with your iPhone camera and tap Add Shortcut. Only needed once per iPhone.",
+        "Scan the second code. The shortcut remembers this wallpaper and sets it right away.",
+        `Scan the third code to create the daily automation: Time of Day, Daily, Run Immediately, Run Shortcut, ${SHORTCUT_NAME}.`,
+        "On your iPhone already? The same steps show as buttons instead of codes.",
+      ],
+      paragraphs: [
+        "To switch wallpapers later, scan another code and tap Set wallpaper now. The automation keeps working with whichever one you set last.",
+      ],
+    },
+    {
+      title: "Or by hand: 1. Get your link",
       steps: [
         "Open a template, make it yours and press Copy URL. This saves the wallpaper and copies its permanent link.",
         "Already saved? Open My wallpapers and press Copy link on the card.",

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, CopyPlus, History, Link2, MoreHorizontal, Pencil, TextCursorInput, Trash2 } from "lucide-react";
+import { Check, Copy, CopyPlus, History, Link2, MoreHorizontal, Pencil, QrCode, TextCursorInput, Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -25,6 +25,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { SetupWizardDialog } from "@/components/shortcuts/setup/setup-wizard-dialog";
 import { FetchLogDialog } from "@/components/wallpapers/library/fetch-log";
 import { RenameWallpaperDialog } from "@/components/wallpapers/library/rename-dialog";
 import { TEMPLATE_QUERY_KEYS } from "@/constants/templates/shared/api";
@@ -38,13 +39,14 @@ import { formatRelativeTime, isSuccessStatus } from "@/lib/wallpapers/format";
 import { savedOptionsToParams } from "@/lib/wallpapers/options";
 import type { WallpaperCardProps } from "@/types/components/wallpapers";
 
-export function WallpaperCard({ wallpaper, onDelete }: WallpaperCardProps) {
+export function WallpaperCard({ wallpaper, setup, onDelete }: WallpaperCardProps) {
   const router = useRouter();
   const [copied, setCopied] = useState(false);
   const [logOpen, setLogOpen] = useState(false);
   const [renameOpen, setRenameOpen] = useState(false);
   const [regenerateOpen, setRegenerateOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [qrOpen, setQrOpen] = useState(false);
   const template = findTemplateDefinition(wallpaper.templateSlug);
   const thumbnailParams = savedOptionsToParams(wallpaper.options, wallpaper.timeZone);
   thumbnailParams.set(TEMPLATE_QUERY_KEYS.size, "thumb");
@@ -104,6 +106,10 @@ export function WallpaperCard({ wallpaper, onDelete }: WallpaperCardProps) {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
+              <DropdownMenuItem onSelect={() => setQrOpen(true)}>
+                <QrCode />
+                Set up on iPhone
+              </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => setRenameOpen(true)}>
                 <TextCursorInput />
                 Rename
@@ -158,21 +164,31 @@ export function WallpaperCard({ wallpaper, onDelete }: WallpaperCardProps) {
         </button>
         {wallpaper.lastError ? <p className="truncate text-xs text-destructive">{wallpaper.lastError}</p> : null}
 
-        <div className="grid grid-cols-2 gap-2">
-          <Button size="sm" onClick={copyLink}>
+        <div className="flex gap-2">
+          <Button size="sm" className="flex-1" onClick={copyLink}>
             {copied ? <Check /> : <Copy />}
             {copied ? "Copied" : "Copy link"}
           </Button>
-          <Button size="sm" variant="outline" asChild>
+          <Button size="sm" variant="outline" className="flex-1" asChild>
             <Link href={wallpaperPath(wallpaper.id)}>
               <Pencil />
               Edit
             </Link>
           </Button>
+          <Button size="icon-sm" variant="outline" aria-label="Set up on iPhone with a QR code" onClick={() => setQrOpen(true)}>
+            <QrCode />
+          </Button>
         </div>
       </div>
 
       <FetchLogDialog wallpaper={wallpaper} open={logOpen} onOpenChange={setLogOpen} />
+      <SetupWizardDialog
+        name={wallpaper.name}
+        publicId={wallpaper.publicId}
+        setup={setup}
+        open={qrOpen}
+        onOpenChange={setQrOpen}
+      />
       <RenameWallpaperDialog
         wallpaper={wallpaper}
         open={renameOpen}

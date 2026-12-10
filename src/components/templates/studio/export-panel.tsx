@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, Download, HelpCircle, Loader2 } from "lucide-react";
+import { Check, Copy, Download, HelpCircle, Loader2, QrCode } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -12,7 +12,16 @@ import { COPY_FEEDBACK_MS, STUDIO_MESSAGES } from "@/constants/templates/studio"
 import { copyDeferredText } from "@/lib/browser/clipboard";
 import type { ExportPanelProps } from "@/types/components/templates";
 
-export function ExportPanel({ canDownload, onDownload, canCopy, onCopyUrl, linkNote, requiresSignIn }: ExportPanelProps) {
+export function ExportPanel({
+  canDownload,
+  onDownload,
+  canCopy,
+  onCopyUrl,
+  onSetUpPhone,
+  settingUpPhone,
+  linkNote,
+  requiresSignIn,
+}: ExportPanelProps) {
   const [copyState, setCopyState] = useState<"idle" | "copying" | "copied">("idle");
   const [copyError, setCopyError] = useState<string | null>(null);
 
@@ -46,6 +55,12 @@ export function ExportPanel({ canDownload, onDownload, canCopy, onCopyUrl, linkN
           </Button>
         )}
       </div>
+      {requiresSignIn ? null : (
+        <Button variant="outline" onClick={onSetUpPhone} disabled={!canCopy || settingUpPhone}>
+          {settingUpPhone ? <Loader2 className="animate-spin" /> : <QrCode />}
+          {settingUpPhone ? "Saving…" : "Set up on iPhone"}
+        </Button>
+      )}
       {copyError ? <p role="alert" className="text-xs text-destructive">{copyError}</p> : null}
       <p className="text-xs text-muted-foreground">{linkNote}</p>
       <Popover>

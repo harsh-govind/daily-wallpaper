@@ -5,6 +5,7 @@ import { WallpaperLibrary } from "@/components/wallpapers/library/wallpaper-libr
 import { AUTH_REDIRECTS } from "@/constants/app/routes";
 import { PAGE_TITLES } from "@/constants/app/site";
 import { getSessionUserId } from "@/services/auth/session";
+import { shortcutSetupConfig } from "@/lib/shortcuts/config";
 import { listSavedWallpapers } from "@/services/wallpapers/saved";
 
 export const dynamic = "force-dynamic";
@@ -18,5 +19,5 @@ export default async function WallpapersPage() {
     redirect(AUTH_REDIRECTS.unauthenticated);
   }
 
-  return <WallpaperLibrary wallpapers={await listSavedWallpapers(userId)} />;
+  return <WallpaperLibrary wallpapers={await listSavedWallpapers(userId)} setup={await shortcutSetupConfig()} />;
 }
