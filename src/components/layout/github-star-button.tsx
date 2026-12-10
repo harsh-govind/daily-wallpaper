@@ -17,7 +17,7 @@ export function GithubStarButton() {
         <GithubMark className="size-4" />
         <span className="max-sm:hidden">{PROJECT_COPY.star}</span>
         {stars !== null ? (
-          <span className="flex items-center gap-1 border-l pl-2 tabular-nums text-muted-foreground">
+          <span className="flex items-center gap-1 border-l pl-2 tabular-nums text-muted-foreground max-sm:hidden">
             <Star className="size-3.5" />
             {formatCompactCount(stars)}
           </span>

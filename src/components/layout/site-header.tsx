@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark } from "lucide-react";
+import { Bookmark, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 
 import { BrandMark } from "@/components/brand/brand-mark";
@@ -25,17 +25,20 @@ export function SiteHeader({ className }: SiteHeaderProps) {
         </span>
         {APP_NAME}
       </Link>
-      <nav className="flex items-center gap-1">
+      <nav className="flex items-center gap-2">
         <GithubStarButton />
-        <Button variant="ghost" size="sm" asChild>
-          <Link href={ROUTES.templates}>Templates</Link>
+        <Button variant="outline" size="sm" asChild>
+          <Link href={ROUTES.templates} aria-label="Templates">
+            <LayoutGrid />
+            <span className="max-sm:hidden">Templates</span>
+          </Link>
         </Button>
         {isLoading ? null : isAuthenticated ? (
           <>
             <Button variant="outline" size="sm" asChild>
-              <Link href={ROUTES.wallpapers}>
+              <Link href={ROUTES.wallpapers} aria-label="My wallpapers">
                 <Bookmark />
-                My wallpapers
+                <span className="max-sm:hidden">My wallpapers</span>
               </Link>
             </Button>
             <UserMenu />

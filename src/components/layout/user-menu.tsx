@@ -24,10 +24,10 @@ export function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon-sm" className="rounded-full" aria-label="Account menu">
-          <span className="relative grid size-7 place-items-center overflow-hidden rounded-full bg-muted text-xs font-medium">
+        <Button variant="outline" size="icon-sm" className="overflow-hidden p-0" aria-label="Account menu">
+          <span className="relative grid size-full place-items-center overflow-hidden bg-muted text-xs font-medium">
             {user?.image ? (
-              <Image src={user.image} alt="" fill unoptimized sizes="28px" referrerPolicy="no-referrer" />
+              <Image src={user.image} alt="" fill unoptimized sizes="32px" referrerPolicy="no-referrer" />
             ) : (
               initials(label)
             )}
