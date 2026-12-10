@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const OUTPUT_DIR = "src/assets/shortcuts";
-const OUTPUT_FILE = "wallpaper-garden.shortcut";
-const LINK_FILE = "wallpaper-garden-link.txt";
+const OUTPUT_FILE = "daily-wallpaper.shortcut";
+const LINK_FILE = "daily-wallpaper-link.txt";
 const ATTACHMENT_CHAR = "￼";
 const MIN_IMAGE_KB = "1";
 
@@ -125,7 +125,7 @@ const workflow = {
   WFWorkflowActions: actions,
 };
 
-const workDir = mkdtempSync(join(tmpdir(), "wallpaper-garden-shortcut-"));
+const workDir = mkdtempSync(join(tmpdir(), "daily-wallpaper-shortcut-"));
 const unsigned = join(workDir, "unsigned.shortcut");
 writeFileSync(unsigned, JSON.stringify(workflow));
 execFileSync("plutil", ["-convert", "binary1", unsigned]);

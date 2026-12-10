@@ -4,7 +4,7 @@ export const LEGAL_UPDATED = "December 8, 2026";
 
 export const PRIVACY_POLICY: ContentDocument = {
   title: "Privacy",
-  description: "What Wallpaper Garden stores, why, and how to remove it.",
+  description: "What Daily Wallpaper stores, why, and how to remove it.",
   updated: LEGAL_UPDATED,
   sections: [
     {
@@ -47,13 +47,13 @@ export const PRIVACY_POLICY: ContentDocument = {
 
 export const TERMS_OF_SERVICE: ContentDocument = {
   title: "Terms",
-  description: "The ground rules for using Wallpaper Garden.",
+  description: "The ground rules for using Daily Wallpaper.",
   updated: LEGAL_UPDATED,
   sections: [
     {
       title: "Using the service",
       paragraphs: [
-        "Wallpaper Garden lets you design lock screen wallpapers and fetch them from a link. You can use it for free for personal use. You're responsible for the content you put on your wallpapers.",
+        "Daily Wallpaper lets you design lock screen wallpapers and fetch them from a link. You can use it for free for personal use. You're responsible for the content you put on your wallpapers.",
       ],
     },
     {

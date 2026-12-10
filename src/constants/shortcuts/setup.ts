@@ -1,7 +1,7 @@
-export const SHORTCUT_NAME = "wallpaper-garden";
+export const SHORTCUT_NAME = "Daily Wallpaper";
 
 export const SHORTCUT_FILE = {
-  path: "src/assets/shortcuts/wallpaper-garden.shortcut",
+  path: "src/assets/shortcuts/daily-wallpaper.shortcut",
   downloadName: `${SHORTCUT_NAME}.shortcut`,
   contentType: "application/octet-stream",
   cacheControl: "public, max-age=3600",

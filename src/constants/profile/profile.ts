@@ -18,6 +18,6 @@ export const PROFILE_MESSAGES = {
     "This permanently deletes your profile and every saved wallpaper. Their links stop working and any Shortcut using them will fail to update. This can't be undone.",
 } as const;
 
-export const EXPORT_FILE_NAME = "wallpaper-garden-export.json";
+export const EXPORT_FILE_NAME = "daily-wallpaper-export.json";
 
 export const SETTINGS_SKELETON_SECTIONS = [176, 246, 118, 118, 138] as const;

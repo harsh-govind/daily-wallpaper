@@ -1,4 +1,4 @@
-export const SOURCE_USER_AGENT = "wallpaper-garden/1.0";
+export const SOURCE_USER_AGENT = "daily-wallpaper/1.0";
 
 export const SOURCE_REVALIDATE_SECONDS = 900;
 

@@ -1,4 +1,4 @@
-export const APP_NAME = "Wallpaper Garden";
+export const APP_NAME = "Daily Wallpaper";
 
 export const APP_TAGLINE = "Lock screen wallpapers that update themselves.";
 

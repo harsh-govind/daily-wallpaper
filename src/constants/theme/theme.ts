@@ -1,6 +1,6 @@
-export const THEME_STORAGE_KEY = "wallpaper-garden:theme";
+export const THEME_STORAGE_KEY = "daily-wallpaper:theme";
 
-export const THEME_CHANGE_EVENT = "wallpaper-garden:theme-change";
+export const THEME_CHANGE_EVENT = "daily-wallpaper:theme-change";
 
 export const DARK_MEDIA_QUERY = "(prefers-color-scheme: dark)";
 

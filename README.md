@@ -1,4 +1,4 @@
-# Wallpaper Garden
+# Daily Wallpaper
 
 Living iPhone lock screen wallpapers. Pick a template (life calendar, year progress, GitHub streak, moon phase and more), customize it, and copy its link. A daily Shortcuts automation fetches the link and sets a freshly rendered wallpaper every morning.
 

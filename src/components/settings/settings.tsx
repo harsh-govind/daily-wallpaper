@@ -69,7 +69,7 @@ export function Settings({ profile: initialProfile }: SettingsProps) {
           </Button>
         </SettingsSection>
 
-        <SettingsSection title="Session" description="Sign out of Wallpaper Garden on this browser.">
+        <SettingsSection title="Session" description="Sign out of Daily Wallpaper on this browser.">
           <div>
             <LogoutButton />
           </div>

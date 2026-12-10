@@ -1,4 +1,4 @@
-export const TEMPLATE_STORAGE_PREFIX = "wallpaper-garden:template:";
+export const TEMPLATE_STORAGE_PREFIX = "daily-wallpaper:template:";
 
 export const PREVIEW_DEBOUNCE_MS = 450;
 
