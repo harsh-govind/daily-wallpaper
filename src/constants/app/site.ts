@@ -32,3 +32,21 @@ export const PAGE_TITLES = {
   settings: "Settings",
   notFound: "Page not found",
 } as const;
+
+export const CANONICAL_REDIRECTS = [
+  {
+    source: "/:path*",
+    has: [{ type: "host" as const, value: `www.${SITE_DOMAIN}` }],
+    destination: `${SITE_URL}/:path*`,
+    permanent: true,
+  },
+  {
+    source: "/:path*",
+    has: [
+      { type: "host" as const, value: SITE_DOMAIN },
+      { type: "header" as const, key: "x-forwarded-proto", value: "http" },
+    ],
+    destination: `${SITE_URL}/:path*`,
+    permanent: true,
+  },
+];
