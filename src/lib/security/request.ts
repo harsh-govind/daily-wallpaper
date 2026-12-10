@@ -1,4 +1,5 @@
 import { MUTATING_METHODS, SESSION_COOKIE_NAMES } from "@/constants/app/security";
+import { siteUrl } from "@/lib/app/site-url";
 
 type CookieReader = { get: (name: string) => { value: string } | undefined };
 
@@ -10,6 +11,13 @@ export function isMutatingMethod(method: string) {
   return MUTATING_METHODS.some((allowed) => allowed === method);
 }
 
+function requestHosts(request: Request) {
+  const forwarded = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  return [forwarded, request.headers.get("host"), new URL(request.url).host, siteUrl().host].filter(
+    (host): host is string => Boolean(host),
+  );
+}
+
 export function isSameOrigin(request: Request) {
   const origin = request.headers.get("origin");
 
@@ -18,7 +26,7 @@ export function isSameOrigin(request: Request) {
   }
 
   try {
-    return new URL(origin).host === new URL(request.url).host;
+    return requestHosts(request).includes(new URL(origin).host);
   } catch {
     return false;
   }
