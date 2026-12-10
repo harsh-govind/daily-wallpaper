@@ -24,3 +24,10 @@ export const PROJECT_COPY = {
   by: "by",
   in: "in",
 } as const;
+
+export const INDIA_FLAG_COLORS = {
+  saffron: "#FF9933",
+  white: "#FFFFFF",
+  green: "#138808",
+  navy: "#000080",
+} as const;

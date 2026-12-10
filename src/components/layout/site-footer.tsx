@@ -2,6 +2,7 @@ import { Heart } from "lucide-react";
 import Link from "next/link";
 
 import { GithubMark } from "@/components/brand/github-mark";
+import { IndiaFlag } from "@/components/brand/india-flag";
 import { AUTHOR, GITHUB_REPO, PROJECT_COPY } from "@/constants/app/project";
 import { ROUTES } from "@/constants/app/routes";
 import { APP_NAME, SITE_DOMAIN, SITE_URL } from "@/constants/app/site";
@@ -43,7 +44,8 @@ export function SiteFooter() {
           <a href={AUTHOR.url} target="_blank" rel="noreferrer" className="font-medium text-foreground hover:underline underline-offset-4">
             {AUTHOR.name}
           </a>
-          {PROJECT_COPY.in} {AUTHOR.country}
+          {PROJECT_COPY.in}
+          <IndiaFlag className="h-3 w-[18px] rounded-[2px] ring-1 ring-border" label={AUTHOR.country} />
         </p>
       </div>
     </footer>

@@ -88,4 +88,4 @@ If you find Daily Wallpaper useful, a ⭐ on GitHub helps others find it.
 
 [MIT](LICENSE) © [Harsh Govind](https://github.com/harsh-govind)
 
-Made with ❤️ in India.
+Made with ❤️ in 🇮🇳
