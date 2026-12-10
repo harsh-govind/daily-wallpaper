@@ -16,6 +16,7 @@ export const API_ROUTES = {
   profileExport: "/api/profile/export",
   savedImage: "/api/w",
   shortcutFile: "/api/shortcut",
+  projectStars: "/api/project/stars",
 } as const;
 
 export const PUBLIC_ROUTES = [

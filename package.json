@@ -2,6 +2,9 @@
   "name": "daily-wallpaper",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
+  "repository": "github:harsh-govind/daily-wallpaper",
+  "homepage": "https://dailywallpaper.xyz",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

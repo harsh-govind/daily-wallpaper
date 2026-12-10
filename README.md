@@ -1,6 +1,10 @@
 # Daily Wallpaper
 
-[dailywallpaper.xyz](https://dailywallpaper.xyz)
+[![CI](https://github.com/harsh-govind/daily-wallpaper/actions/workflows/ci.yml/badge.svg)](https://github.com/harsh-govind/daily-wallpaper/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/harsh-govind/daily-wallpaper?style=social)](https://github.com/harsh-govind/daily-wallpaper)
+
+**[dailywallpaper.xyz](https://dailywallpaper.xyz)**
 
 Living iPhone lock screen wallpapers. Pick a template (life calendar, year progress, GitHub streak, moon phase and more), customize it, and copy its link. A daily Shortcuts automation fetches the link and sets a freshly rendered wallpaper every morning.
 
@@ -68,3 +72,20 @@ src/
 tests/          Vitest suites mirroring src/
 prisma/         schema and migrations
 ```
+
+## Contributing
+
+Issues and pull requests are welcome.
+
+1. Fork the repo and create a branch from `main`.
+2. Follow the setup in [Getting started](#getting-started).
+3. Keep the existing structure: types in `types/`, constants in `constants/`, one domain folder per feature.
+4. Run `pnpm typecheck`, `pnpm lint` and `pnpm test` before opening a pull request.
+
+If you find Daily Wallpaper useful, a ⭐ on GitHub helps others find it.
+
+## License
+
+[MIT](LICENSE) © [Harsh Govind](https://github.com/harsh-govind)
+
+Made with ❤️ in India.

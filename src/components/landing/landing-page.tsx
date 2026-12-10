@@ -29,7 +29,7 @@ export function LandingPage() {
       <main id="main-content" className="flex flex-1 flex-col">
         <section className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-6 pt-12 pb-20 text-center md:pt-20">
           <p className="rounded-full border px-3 py-1 text-xs text-muted-foreground">
-            {TEMPLATE_DEFINITIONS.length} templates · free
+            {TEMPLATE_DEFINITIONS.length} templates · free and open source
           </p>
           <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance md:text-6xl">{APP_TAGLINE}</h1>
           <p className="max-w-xl text-base text-pretty text-muted-foreground md:text-lg">
