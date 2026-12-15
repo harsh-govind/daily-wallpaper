@@ -1,7 +1,8 @@
 import { after } from "next/server";
 
-import { TEMPLATE_QUERY_KEYS } from "@/constants/templates/shared/api";
+import { SERVER_TIMING, TEMPLATE_QUERY_KEYS } from "@/constants/templates/shared/api";
 import { SAVED_ERRORS, SAVED_IMAGE_CACHE_CONTROL } from "@/constants/wallpapers/saved";
+import { formatServerTiming } from "@/lib/app/server-timing";
 import { savedOptionsToParams } from "@/lib/wallpapers/options";
 import { todayInTimeZone } from "@/lib/utils/date";
 import { describeClient } from "@/lib/wallpapers/format";
@@ -57,6 +58,7 @@ export async function createSavedWallpaperResponse(id: string, request: Request)
 
   const headers = new Headers(response.headers);
   headers.set("Cache-Control", SAVED_IMAGE_CACHE_CONTROL);
+  headers.set(SERVER_TIMING.header, formatServerTiming(durationMs));
 
   return new Response(response.body, { status: response.status, headers });
 }

@@ -22,6 +22,11 @@ export type SiteHeaderProps = {
   className?: string;
 };
 
+export type SiteFooterProps = {
+  className?: string;
+  children?: ReactNode;
+};
+
 export type StatusPageProps = {
   code: string;
   title: string;

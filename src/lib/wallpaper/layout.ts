@@ -142,6 +142,15 @@ export function fitDotGrid({
   };
 }
 
+export function gridCellRect(grid: GridLayout, index: number): Rect {
+  return {
+    x: grid.x + (index % grid.columns) * grid.pitch,
+    y: grid.y + Math.floor(index / grid.columns) * grid.pitch,
+    width: grid.dot,
+    height: grid.dot,
+  };
+}
+
 export function fitMonthsGrid({
   area,
   screenWidth,

@@ -1,3 +1,6 @@
+import { SAMPLE_DATE_WINDOW_DAYS } from "@/constants/templates/shared/api";
+import { daysBetween, isDateKey } from "@/lib/utils/date";
+
 export function seededRandom(seed: string) {
   let hash = 2166136261;
 
@@ -24,4 +27,12 @@ export function sampleActivityCounts(dates: string[], seed: string): Map<string,
       return [date, roll < 0.28 ? 0 : Math.round(roll * roll * 14)];
     }),
   );
+}
+
+export function resolveSampleToday(requested: string | null, todayKey: string, sample: boolean) {
+  if (!sample || !requested || !isDateKey(requested)) {
+    return todayKey;
+  }
+
+  return Math.abs(daysBetween(todayKey, requested)) <= SAMPLE_DATE_WINDOW_DAYS ? requested : todayKey;
 }

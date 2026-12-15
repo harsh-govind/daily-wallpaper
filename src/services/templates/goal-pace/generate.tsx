@@ -1,7 +1,8 @@
 import { GOAL_PACE_FIELD_KEYS } from "@/constants/templates/goal-pace/definition";
+import { autoColumns } from "@/lib/templates/day-cells";
 import type { OptionReader } from "@/lib/templates/options";
 import { daysBetween, formatHumanDate } from "@/lib/utils/date";
-import { autoColumns, renderCellGrid } from "@/services/templates/shared/views/grid-views";
+import { renderCellGrid } from "@/services/templates/shared/views/grid-views";
 import type {
   Cell,
   FooterLine,

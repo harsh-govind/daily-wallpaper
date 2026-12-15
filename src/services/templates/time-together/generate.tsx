@@ -1,8 +1,9 @@
 import { TIME_TOGETHER_FIELD_KEYS } from "@/constants/templates/time-together/definition";
 import { DAYS_PER_YEAR, MOMENT_WORDS, TIME_TOGETHER_MAX_DOTS } from "@/constants/templates/time-together/moments";
+import { autoColumns } from "@/lib/templates/day-cells";
 import type { OptionReader } from "@/lib/templates/options";
 import { addYears, daysBetween, isDateKey } from "@/lib/utils/date";
-import { autoColumns, renderCellGrid } from "@/services/templates/shared/views/grid-views";
+import { renderCellGrid } from "@/services/templates/shared/views/grid-views";
 import type {
   Cell,
   FooterLine,

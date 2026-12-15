@@ -4,6 +4,15 @@ export const TEMPLATE_QUERY_KEYS = {
   debug: "debug",
   download: "download",
   size: "size",
+  date: "date",
+} as const;
+
+export const SAMPLE_DATE_WINDOW_DAYS = 7;
+
+export const SERVER_TIMING = {
+  header: "Server-Timing",
+  exposeHeader: "Access-Control-Expose-Headers",
+  metric: "render",
 } as const;
 
 export const TEMPLATE_CACHE_CONTROL = "public, max-age=300, s-maxage=900";

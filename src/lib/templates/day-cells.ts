@@ -6,6 +6,13 @@ export function weekOffset(dateKey: string, weekStart: number) {
   return (weekdayOf(dateKey) - weekStart + 7) % 7;
 }
 
+export function autoColumns(count: number) {
+  if (count <= 7) return count;
+  if (count <= 31) return 7;
+  if (count <= 100) return 10;
+  return 15;
+}
+
 export function arrangeFlow(days: DayEntry[]): GridCell[] {
   return days.map((day) => day.cell);
 }

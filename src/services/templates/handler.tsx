@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 
 import {
+  SERVER_TIMING,
   TEMPLATE_CACHE_CONTROL,
   TEMPLATE_ERRORS,
   TEMPLATE_QUERY_KEYS,
@@ -8,6 +9,7 @@ import {
 } from "@/constants/templates/shared/api";
 import { COMMON_FIELD_KEYS } from "@/constants/templates/shared/common-fields";
 import { SANS_FAMILY, SERIF_FAMILY } from "@/constants/wallpaper/fonts";
+import { formatServerTiming } from "@/lib/app/server-timing";
 import { findIphoneModel } from "@/lib/devices/iphone";
 import {
   OptionReader,
@@ -16,6 +18,7 @@ import {
   sampleOptionValues,
 } from "@/lib/templates/options";
 import { findTemplateDefinition, templateFields } from "@/lib/templates/registry";
+import { resolveSampleToday } from "@/lib/templates/sample";
 import { isValidTimeZone, todayInTimeZone } from "@/lib/utils/date";
 import { contentPanelRect } from "@/lib/wallpaper/bounds";
 import { buildPalette, ensureVisibleCells } from "@/lib/wallpaper/colors";
@@ -35,6 +38,7 @@ import type { IphoneModel } from "@/types/devices/iphone";
 import type { TemplateRenderContext } from "@/types/templates/render";
 
 export async function createTemplateResponse(slug: string, params: URLSearchParams) {
+  const startedAt = performance.now();
   const definition = findTemplateDefinition(slug);
   const serverModule = TEMPLATE_SERVER_MODULES[slug];
 
@@ -44,8 +48,8 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
 
   const timeZoneParam = params.get(TEMPLATE_QUERY_KEYS.timeZone);
   const timeZone = isValidTimeZone(timeZoneParam) ? timeZoneParam : "UTC";
-  const todayKey = todayInTimeZone(timeZone);
   const sample = params.get(TEMPLATE_QUERY_KEYS.sample) === "1";
+  const todayKey = resolveSampleToday(params.get(TEMPLATE_QUERY_KEYS.date), todayInTimeZone(timeZone), sample);
   const thumbnail = params.get(TEMPLATE_QUERY_KEYS.size) === "thumb";
   const fields = templateFields(definition);
   const values = sample
@@ -118,7 +122,7 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
   const fileName = `${slug}${result.fileLabel ? `-${result.fileLabel}` : ""}-${device.id}-${todayKey}.png`;
   const disposition = params.get(TEMPLATE_QUERY_KEYS.download) === "1" ? "attachment" : "inline";
 
-  return new ImageResponse(
+  const image = new ImageResponse(
     renderFrame(
       { ...context, panel: showPanel ? contentPanelRect(content, context) : null },
       content,
@@ -134,6 +138,17 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
       },
     },
   );
+  const body = await image.arrayBuffer().catch(() => null);
+
+  if (!body) {
+    return jsonError(TEMPLATE_ERRORS.generationFailed, 500);
+  }
+
+  const headers = new Headers(image.headers);
+  headers.set(SERVER_TIMING.header, formatServerTiming(performance.now() - startedAt));
+  headers.set(SERVER_TIMING.exposeHeader, SERVER_TIMING.header);
+
+  return new Response(body, { status: image.status, headers });
 }
 
 function toThumbnail(device: IphoneModel): IphoneModel {

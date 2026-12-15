@@ -41,7 +41,8 @@ export function isDateKey(value: string) {
     return false;
   }
 
-  return formatDateKey(parseDateKey(value)) === value;
+  const date = parseDateKey(value);
+  return !Number.isNaN(date.getTime()) && formatDateKey(date) === value;
 }
 
 export function parseDateKey(dateKey: string) {

@@ -6,11 +6,13 @@ import { IndiaFlag } from "@/components/brand/india-flag";
 import { AUTHOR, GITHUB_REPO, PROJECT_COPY } from "@/constants/app/project";
 import { ROUTES } from "@/constants/app/routes";
 import { APP_NAME, SITE_DOMAIN, SITE_URL } from "@/constants/app/site";
+import { cn } from "@/lib/utils";
+import type { SiteFooterProps } from "@/types/components/common";
 
-export function SiteFooter() {
+export function SiteFooter({ className, children }: SiteFooterProps) {
   return (
     <footer className="border-t">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-8 text-sm text-muted-foreground">
+      <div className={cn("mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-8 text-sm text-muted-foreground", className)}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p>
             {APP_NAME} ·{" "}
@@ -47,6 +49,7 @@ export function SiteFooter() {
           {PROJECT_COPY.in}
           <IndiaFlag className="h-3 w-[18px] rounded-[2px] ring-1 ring-border" label={AUTHOR.country} />
         </p>
+        {children}
       </div>
     </footer>
   );

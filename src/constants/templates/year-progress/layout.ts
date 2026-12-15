@@ -1,0 +1,1 @@
+export const YEAR_PROGRESS_DEFAULT_FOOTER_LINES = 2;

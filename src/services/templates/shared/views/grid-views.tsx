@@ -1,5 +1,5 @@
 import { WEEKDAY_INITIALS } from "@/constants/templates/shared/ranges";
-import { arrangeFlow, arrangeWeeks, groupByMonth } from "@/lib/templates/day-cells";
+import { arrangeFlow, arrangeWeeks, autoColumns, groupByMonth } from "@/lib/templates/day-cells";
 import { fitDotGrid, fitMonthsGrid } from "@/lib/wallpaper/layout";
 import { renderCell } from "@/services/templates/shared/views/cell";
 import { footerLineCount, renderFooter } from "@/services/templates/shared/views/footer";
@@ -41,13 +41,6 @@ export function renderCellGrid(
     ),
     renderFooter(grid.footer, footer, context),
   ];
-}
-
-export function autoColumns(count: number) {
-  if (count <= 7) return count;
-  if (count <= 31) return 7;
-  if (count <= 100) return 10;
-  return 15;
 }
 
 export function renderDays(

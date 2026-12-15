@@ -1,9 +1,10 @@
 import { COUNTDOWN_FIELD_KEYS } from "@/constants/templates/countdown/definition";
 import { COUNTDOWN_MAX_DOTS } from "@/constants/templates/countdown/limits";
 import { parseEventLines } from "@/lib/templates/events";
+import { autoColumns } from "@/lib/templates/day-cells";
 import type { OptionReader } from "@/lib/templates/options";
 import { daysBetween, eachDateKeyBetween, formatHumanDate } from "@/lib/utils/date";
-import { autoColumns, renderCellGrid } from "@/services/templates/shared/views/grid-views";
+import { renderCellGrid } from "@/services/templates/shared/views/grid-views";
 import { renderHero } from "@/services/templates/shared/views/hero";
 import type {
   Cell,

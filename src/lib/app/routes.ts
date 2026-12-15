@@ -1,4 +1,6 @@
 import { API_ROUTES, ROUTES } from "@/constants/app/routes";
+import { SHARE_IMAGE_SEGMENT } from "@/constants/share/copy";
+import { TEMPLATE_QUERY_KEYS, THUMBNAIL_QUERY } from "@/constants/templates/shared/api";
 import type { WallpaperAction } from "@/types/wallpapers/saved";
 
 export function templatePath(slug: string) {
@@ -8,6 +10,32 @@ export function templatePath(slug: string) {
 export function templateImagePath(slug: string, params?: URLSearchParams) {
   const path = `${API_ROUTES.templatesBase}/${slug}/${API_ROUTES.templateVersion}`;
   return params && params.size ? `${path}?${params}` : path;
+}
+
+export function dailyThumbnailPath(slug: string, todayKey: string) {
+  return templateImagePath(
+    slug,
+    new URLSearchParams({ ...THUMBNAIL_QUERY, [TEMPLATE_QUERY_KEYS.date]: todayKey }),
+  );
+}
+
+export function sampleImagePath(slug: string, dateKey: string, extra: Record<string, string> = {}) {
+  return templateImagePath(
+    slug,
+    new URLSearchParams({
+      ...extra,
+      [TEMPLATE_QUERY_KEYS.sample]: "1",
+      [TEMPLATE_QUERY_KEYS.date]: dateKey,
+    }),
+  );
+}
+
+export function sharePath(token: string) {
+  return `${ROUTES.share}/${token}`;
+}
+
+export function shareImagePath(token: string) {
+  return `${sharePath(token)}/${SHARE_IMAGE_SEGMENT}`;
 }
 
 export function wallpaperPath(id: string) {

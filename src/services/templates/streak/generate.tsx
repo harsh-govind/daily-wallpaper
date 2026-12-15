@@ -1,9 +1,10 @@
 import { STREAK_FIELD_KEYS } from "@/constants/templates/streak/definition";
 import { STREAK_MAX_DOTS } from "@/constants/templates/streak/milestones";
 import { milestoneBounds } from "@/lib/templates/milestones";
+import { autoColumns } from "@/lib/templates/day-cells";
 import type { OptionReader } from "@/lib/templates/options";
 import { daysBetween, pluralDays } from "@/lib/utils/date";
-import { autoColumns, renderCellGrid } from "@/services/templates/shared/views/grid-views";
+import { renderCellGrid } from "@/services/templates/shared/views/grid-views";
 import { renderHero } from "@/services/templates/shared/views/hero";
 import type {
   Cell,

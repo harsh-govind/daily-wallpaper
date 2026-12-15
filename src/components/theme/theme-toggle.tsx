@@ -19,7 +19,7 @@ export function ThemeToggle() {
       aria-label={label}
       title={label}
       className={cn(
-        "fixed right-4 bottom-4 z-50 grid size-10 place-items-center overflow-hidden rounded-full bg-background/80 shadow-lg backdrop-blur-md hover:scale-105 active:scale-95 dark:bg-background/80",
+        "fixed right-4 bottom-4 z-50 grid size-10 [html:has([data-landing])_&]:hidden place-items-center overflow-hidden rounded-full bg-background/80 shadow-lg backdrop-blur-md hover:scale-105 active:scale-95 dark:bg-background/80",
         theme === null && "invisible",
       )}
     >

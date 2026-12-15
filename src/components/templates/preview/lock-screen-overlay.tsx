@@ -31,7 +31,7 @@ export function LockScreenOverlay({ device, widgets }: LockScreenOverlayProps) {
         />
       ) : null}
       <div
-        className="absolute flex items-center justify-center font-semibold"
+        className="absolute flex items-center justify-center font-semibold whitespace-nowrap"
         style={{ ...place(regions.date), fontSize: pt(PREVIEW_CHROME_PT.dateFontSize) }}
       >
         {clock.date}

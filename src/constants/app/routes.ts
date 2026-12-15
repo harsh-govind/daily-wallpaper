@@ -6,6 +6,7 @@ export const ROUTES = {
   guide: "/guide",
   privacy: "/privacy",
   terms: "/terms",
+  share: "/share",
 } as const;
 
 export const API_ROUTES = {

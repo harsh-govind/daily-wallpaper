@@ -47,3 +47,8 @@ export function distributeGroups<F>(groups: FieldGroupEntry<F>[], columns: numbe
 
   return result.filter((column) => column.length);
 }
+
+export function handoffValues(fields: TemplateField[], search: string): Record<string, string> {
+  const keys = new Set(fields.map((field) => field.key));
+  return Object.fromEntries([...new URLSearchParams(search)].filter(([key]) => keys.has(key)));
+}

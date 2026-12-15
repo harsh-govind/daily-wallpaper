@@ -19,7 +19,7 @@ import {
 import { isPresetActive, presetValuesFor } from "@/lib/templates/presets";
 import { findTemplateDefinition, templateFields } from "@/lib/templates/registry";
 import { readStoredValues, saveStoredValues } from "@/lib/templates/storage";
-import { buildTemplateQuery, groupFields } from "@/lib/templates/studio";
+import { buildTemplateQuery, groupFields, handoffValues } from "@/lib/templates/studio";
 import { currentTimeZone, todayInTimeZone } from "@/lib/utils/date";
 import { parseWidgetPlacement } from "@/lib/wallpaper/options";
 import type { OptionValue, OptionValues } from "@/types/templates/definition";
@@ -47,6 +47,7 @@ function initialValues(slug: string, saved?: SavedWallpaperRecord, preferences?:
   const seeded = {
     ...(preferred ? { [COMMON_FIELD_KEYS.model]: preferred.id } : {}),
     ...stored,
+    ...handoffValues(fields, window.location.search),
   };
 
   return parseOptionValues(fields, new URLSearchParams(serializeOptionValues(seeded)), todayKey);
