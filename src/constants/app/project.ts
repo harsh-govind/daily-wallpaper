@@ -8,7 +8,6 @@ export const GITHUB_REPO = {
 export const AUTHOR = {
   name: "Harsh Govind",
   url: "https://github.com/harsh-govind",
-  country: "India",
 } as const;
 
 export const STAR_COUNT_REVALIDATE_SECONDS = 3600;
@@ -22,12 +21,4 @@ export const PROJECT_COPY = {
   madeWith: "Made with",
   love: "love",
   by: "by",
-  in: "in",
-} as const;
-
-export const INDIA_FLAG_COLORS = {
-  saffron: "#FF9933",
-  white: "#FFFFFF",
-  green: "#138808",
-  navy: "#000080",
 } as const;

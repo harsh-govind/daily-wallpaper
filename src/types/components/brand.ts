@@ -5,8 +5,3 @@ export type BrandMarkProps = {
 export type GithubMarkProps = {
   className?: string;
 };
-
-export type IndiaFlagProps = {
-  className?: string;
-  label: string;
-};

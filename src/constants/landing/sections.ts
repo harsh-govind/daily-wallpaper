@@ -141,7 +141,7 @@ export const PLAIN_ANSWERS_COPY = {
 } as const;
 
 export const MAKER_NOTE_COPY = {
-  title: "I built this alone in India, in public.",
+  title: "I built this alone, in public.",
   body: "Every template, the renderer and the Shortcut live in one public repository under the MIT licence. If a wallpaper looks wrong on your phone, open an issue and I’ll fix it.",
   shippedThisWeek: "Shipped this week",
   shippedRecently: "Shipped recently",
