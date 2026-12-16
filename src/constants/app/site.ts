@@ -17,6 +17,9 @@ export const BRAND_COLORS = {
   muted: "#a1a1a1",
   dim: "#2a2a2a",
   accent: "#f97316",
+  paper: "#f2f1ec",
+  ink: "#0b0b0b",
+  signal: "#d90a00",
 } as const;
 
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;

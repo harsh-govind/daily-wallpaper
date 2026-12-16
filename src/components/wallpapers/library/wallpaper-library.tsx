@@ -1,18 +1,21 @@
 "use client";
 
-import { ImageIcon, Plus, RefreshCw } from "lucide-react";
+import { Plus, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 
-import { SiteHeader } from "@/components/layout/site-header";
+import { PageShell } from "@/components/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import { WallpaperCard } from "@/components/wallpapers/library/wallpaper-card";
 import { ROUTES } from "@/constants/app/routes";
+import { LABEL_CLASS, LIBRARY_COPY, NUMERAL_CLASS } from "@/constants/app/shell";
 import { SAVE_MESSAGES, WALLPAPER_TOASTS } from "@/constants/wallpapers/saved";
 import { deleteWallpaper } from "@/lib/wallpapers/api-client";
+import { cn } from "@/lib/utils";
 import type { WallpaperLibraryProps } from "@/types/components/wallpapers";
+import { SignalStop } from "@/components/brand/signal-stop";
 
 export function WallpaperLibrary({ wallpapers, setup }: WallpaperLibraryProps) {
   const router = useRouter();
@@ -31,57 +34,58 @@ export function WallpaperLibrary({ wallpapers, setup }: WallpaperLibraryProps) {
   }
 
   return (
-    <main id="main-content" className="min-h-screen bg-background px-6 pt-5 pb-10">
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
-        <SiteHeader />
-        <header className="flex items-start justify-between gap-4">
-          <div className="min-w-0 space-y-2">
-            <h1 className="text-3xl font-semibold tracking-normal">My wallpapers</h1>
-            <p className="text-sm text-muted-foreground">
-              Each saved wallpaper has a permanent link. Edit it anytime and your Shortcut picks up the change.{" "}
-              <Link href={ROUTES.guide} className="text-foreground underline-offset-4 hover:underline">
-                Setup guide
-              </Link>
-            </p>
+    <PageShell>
+      <header className="grid grid-cols-1 gap-8 pt-10 pb-16 md:grid-cols-12 md:gap-5 md:pt-14 md:pb-20">
+        <div className="min-w-0 md:col-span-6">
+          <div className={cn(LABEL_CLASS, "flex justify-between gap-4 border-t border-foreground pt-2 text-muted-foreground")}>
+            <span>{LIBRARY_COPY.label}</span>
+            <span>{LIBRARY_COPY.countLabel(visible.length)}</span>
           </div>
-          <div className="flex shrink-0 gap-2">
-            <Button variant="outline" onClick={() => startRefresh(() => router.refresh())} disabled={refreshing}>
-              <RefreshCw className={refreshing ? "animate-spin" : undefined} />
-              Refresh
-            </Button>
-            <Button asChild>
+          <p className={cn(NUMERAL_CLASS, "mt-7 -ml-[0.06em] text-[clamp(160px,24vw,340px)]")}>
+            {visible.length}
+            <SignalStop />
+          </p>
+        </div>
+        <div className="flex flex-col gap-5 md:col-span-5 md:col-start-8 md:self-end">
+          <h1 className="text-[clamp(34px,4vw,56px)] leading-[0.98] font-extrabold tracking-[-0.045em]">{LIBRARY_COPY.title}</h1>
+          <p className="text-[17px] leading-relaxed text-muted-foreground">
+            {LIBRARY_COPY.intro}{" "}
+            <Link href={ROUTES.guide} className="text-foreground underline decoration-1 underline-offset-[3px] hover:text-signal">
+              {LIBRARY_COPY.guide}
+            </Link>
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="signal" size="lg" asChild>
               <Link href={ROUTES.templates}>
                 <Plus />
-                New wallpaper
+                {LIBRARY_COPY.create}
               </Link>
             </Button>
-          </div>
-        </header>
-
-        {visible.length ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {visible.map((wallpaper) => (
-              <WallpaperCard key={wallpaper.id} wallpaper={wallpaper} setup={setup} onDelete={remove} />
-            ))}
-          </div>
-        ) : (
-          <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed px-6 py-16 text-center">
-            <span className="grid size-12 place-items-center rounded-full bg-muted">
-              <ImageIcon className="size-5 text-muted-foreground" />
-            </span>
-            <div className="space-y-1">
-              <h2 className="font-medium">No saved wallpapers yet</h2>
-              <p className="max-w-sm text-sm text-muted-foreground">
-                Pick a template, make it yours and hit Save. You get a permanent link your Shortcut can fetch every
-                day.
-              </p>
-            </div>
-            <Button asChild>
-              <Link href={ROUTES.templates}>Browse templates</Link>
+            <Button variant="outline" size="lg" onClick={() => startRefresh(() => router.refresh())} disabled={refreshing}>
+              <RefreshCw className={refreshing ? "animate-spin" : undefined} />
+              {LIBRARY_COPY.refresh}
             </Button>
           </div>
-        )}
-      </div>
-    </main>
+        </div>
+      </header>
+
+      {visible.length ? (
+        <div className="grid grid-cols-1 gap-x-5 gap-y-14 border-t-2 border-foreground pt-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {visible.map((wallpaper, index) => (
+            <WallpaperCard key={wallpaper.id} wallpaper={wallpaper} setup={setup} position={index + 1} onDelete={remove} />
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-6 border-t-2 border-foreground pt-6 md:grid-cols-12 md:gap-5">
+          <h2 className="text-2xl font-bold tracking-[-0.03em] md:col-span-4">{LIBRARY_COPY.emptyTitle}</h2>
+          <div className="flex flex-col items-start gap-5 md:col-span-6 md:col-start-6">
+            <p className="text-[17px] leading-relaxed text-muted-foreground">{LIBRARY_COPY.emptyBody}</p>
+            <Button variant="signal" size="lg" asChild>
+              <Link href={ROUTES.templates}>{LIBRARY_COPY.emptyCta}</Link>
+            </Button>
+          </div>
+        </div>
+      )}
+    </PageShell>
   );
 }

@@ -25,6 +25,8 @@ export const SETUP_WIZARD = {
   next: "Continue",
   done: "Done",
   failed: "Couldn't prepare the setup. Try again.",
+  stepLabel: (step: number, total: number) => `Step ${String(step).padStart(2, "0")} / ${String(total).padStart(2, "0")}`,
+  stepStatus: (step: number, total: number, title: string) => `Step ${step} of ${total}: ${title}`,
 } as const;
 
 export const SETUP_STEPS = [
@@ -60,7 +62,7 @@ export const SETUP_STEPS = [
     title: "Update it every day",
     body: "Scan to create the automation, then:",
     bullets: [
-      "Choose Time of Day, set it to 00:01 and Daily.",
+      "Choose Time of Day, set it to 06:00 and Daily.",
       "Pick Run Immediately.",
       `Add Run Shortcut and choose ${SHORTCUT_NAME}.`,
     ],

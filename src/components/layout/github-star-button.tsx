@@ -14,11 +14,11 @@ export function GithubStarButton() {
   return (
     <Button variant="outline" size="sm" asChild>
       <a href={GITHUB_REPO.url} target="_blank" rel="noreferrer" aria-label={PROJECT_COPY.starAria}>
-        <GithubMark className="size-4" />
+        <GithubMark className="size-3.5" />
         <span className="max-sm:hidden">{PROJECT_COPY.star}</span>
         {stars !== null ? (
-          <span className="flex items-center gap-1 border-l pl-2 tabular-nums text-muted-foreground max-sm:hidden">
-            <Star className="size-3.5" />
+          <span className="flex items-center gap-1 border-l border-current/30 pl-1.5 tabular-nums max-sm:hidden">
+            <Star className="size-3" />
             {formatCompactCount(stars)}
           </span>
         ) : null}

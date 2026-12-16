@@ -20,6 +20,7 @@ export type WallpaperLibraryProps = {
 export type WallpaperCardProps = {
   wallpaper: SavedWallpaperSummary;
   setup: ShortcutSetupConfig;
+  position: number;
   onDelete: (id: string) => void;
 };
 

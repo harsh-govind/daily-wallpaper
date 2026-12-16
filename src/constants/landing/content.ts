@@ -3,13 +3,12 @@ import type { LandingQuestion } from "@/types/landing/content";
 export const LANDING_FAQ: LandingQuestion[] = [
   {
     question: "Is it free?",
-    answer:
-      "Yes, and the code is MIT licensed. Sign in with Google to save wallpapers and get permanent links. Browsing and downloading need no account.",
+    answer: "Yes. It is free and the code is MIT licensed. Saving a wallpaper needs Google sign-in.",
   },
   {
     question: "Do I need an account?",
     answer:
-      "Not to look around or download. Every template previews and downloads without signing in. A saved link that refreshes every morning needs Google sign-in, because the server has to keep your settings behind that link.",
+      "Yes, to save. You sign in with Google so the server can keep your settings behind a link that stays the same. You can browse and preview every template first.",
   },
   {
     question: "How does the wallpaper update by itself?",

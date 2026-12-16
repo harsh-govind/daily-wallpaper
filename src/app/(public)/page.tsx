@@ -6,7 +6,7 @@ import { shortcutSetupConfig } from "@/lib/shortcuts/config";
 import { visitorToday } from "@/services/landing/visitor";
 
 export default async function LandingRoute() {
-  const [{ todayKey, timeZone }, { installUrl }, requestHeaders] = await Promise.all([
+  const [{ todayKey }, { installUrl }, requestHeaders] = await Promise.all([
     visitorToday(),
     shortcutSetupConfig(),
     headers(),
@@ -15,7 +15,6 @@ export default async function LandingRoute() {
   return (
     <LandingPage
       todayKey={todayKey}
-      timeZone={timeZone}
       installUrl={installUrl}
       environment={detectEnvironment(requestHeaders.get("user-agent"))}
     />

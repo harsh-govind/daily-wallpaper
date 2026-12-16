@@ -19,7 +19,7 @@ export const SHARE_STAT_COPY = {
   weekHeadline: (week: string) => `Week ${week}`,
   weekDetail: (total: string) => `of ${total}`,
   weekPost: (week: string, total: string) =>
-    `I’m in week ${week} of ${total}. My lock screen redraws it every morning.`,
+    `I’m in week ${week} of ${total}. My lock screen redraws it every day.`,
   graphHeadline: (username: string) => `@${username}`,
   graphDetail: (year: number) => `${year} in dots`,
   graphPost: (year: number) => `My ${year} on GitHub, one dot a day, on my lock screen.`,
@@ -34,14 +34,14 @@ export const SHARE_STAT_COPY = {
 export const SHARE_PAGE_COPY = {
   lead: {
     birthday: (template: string) =>
-      `A ${template}: one dot for every week of a life. It redraws itself on this lock screen every morning.`,
+      `A ${template}: one dot for every week of a life. It redraws itself on this lock screen every day.`,
     github: (template: string) =>
-      `${template}: a year of commits as dots. It redraws itself on this lock screen every morning.`,
+      `${template}: a year of commits as dots. It redraws itself on this lock screen every day.`,
     countdown: (template: string) =>
-      `A ${template}: the days left, drawn as dots. It redraws itself on this lock screen every morning.`,
+      `A ${template}: the days left, drawn as dots. It redraws itself on this lock screen every day.`,
   } satisfies Record<ShareKind, (template: string) => string>,
   cta: "Make your own",
-  ctaNote: "Type your birthday, a GitHub username or a date. Trying it needs no account.",
+  ctaNote: "Pick any of the 26 templates and make your own. Saving it takes a free Google sign-in.",
   rounded: "Shared links round the birthday to the Monday of its week.",
   phoneLabel: (template: string) => `${template} wallpaper on an iPhone, with a live lock screen clock`,
   notFound: "Shared wallpaper",

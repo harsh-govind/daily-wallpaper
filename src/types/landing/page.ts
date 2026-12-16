@@ -7,15 +7,10 @@ export type VisitorToday = {
   timeZone: string;
 };
 
-export type LandingPageProps = VisitorToday & {
+export type LandingPageProps = {
+  todayKey: string;
   installUrl: string;
   environment: LandingEnvironment;
-};
-
-export type LandingRootProps = {
-  todayKey: string;
-  environment?: LandingEnvironment;
-  children: ReactNode;
 };
 
 export type TimeZoneSyncProps = {

@@ -29,21 +29,29 @@ export function SetupWizardDialog({ name, publicId, setup, open, onOpenChange }:
   return (
     <Dialog open={open} onOpenChange={changeOpen}>
       <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>{SETUP_WIZARD.title}</DialogTitle>
+        <DialogHeader className="border-b-2 border-foreground pb-3">
+          <DialogTitle className="text-2xl font-extrabold tracking-[-0.04em]">{SETUP_WIZARD.title}</DialogTitle>
           <DialogDescription className="truncate">{name}</DialogDescription>
         </DialogHeader>
 
-        <div className="flex gap-1.5" aria-hidden>
-          {SETUP_STEPS.map((item, position) => (
-            <span
-              key={item.id}
-              className={cn("h-1 flex-1 rounded-full", position <= index ? "bg-foreground" : "bg-muted")}
-            />
-          ))}
+        <div className="flex flex-col gap-2">
+          <p className="text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase" aria-hidden>
+            {SETUP_WIZARD.stepLabel(index + 1, SETUP_STEPS.length)}
+          </p>
+          <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${SETUP_STEPS.length}, minmax(0, 1fr))` }} aria-hidden>
+            {SETUP_STEPS.map((item, position) => (
+              <span
+                key={item.id}
+                className={cn(
+                  "h-1",
+                  position < index ? "bg-foreground" : position === index ? "bg-signal" : "bg-border",
+                )}
+              />
+            ))}
+          </div>
         </div>
         <p className="sr-only" aria-live="polite">
-          Step {index + 1} of {SETUP_STEPS.length}: {step.title}
+          {SETUP_WIZARD.stepStatus(index + 1, SETUP_STEPS.length, step.title)}
         </p>
 
         <SetupStepView step={step} href={href} />
@@ -54,11 +62,11 @@ export function SetupWizardDialog({ name, publicId, setup, open, onOpenChange }:
           </Button>
         ) : null}
 
-        <div className="flex justify-between gap-2">
-          <Button variant="outline" onClick={() => setIndex(index - 1)} disabled={index === 0}>
+        <div className="flex justify-between gap-2 border-t border-border pt-4">
+          <Button variant="outline" size="lg" onClick={() => setIndex(index - 1)} disabled={index === 0}>
             {SETUP_WIZARD.back}
           </Button>
-          <Button onClick={() => (last ? changeOpen(false) : setIndex(index + 1))}>
+          <Button variant="signal" size="lg" onClick={() => (last ? changeOpen(false) : setIndex(index + 1))}>
             {last ? SETUP_WIZARD.done : SETUP_WIZARD.next}
           </Button>
         </div>

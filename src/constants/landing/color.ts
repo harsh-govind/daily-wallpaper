@@ -2,11 +2,6 @@ import type { HueBand, LandingTheme, OklchColor, ThemePalette } from "@/types/la
 
 export const HUE_FALLBACK = 145;
 
-export const LANDING_CSS_VARS = {
-  hue: "--hue",
-  pick: "--lp-pick",
-} as const;
-
 export const HUE_EXCLUDED_BANDS: readonly HueBand[] = [
   [250, 320],
   [75, 125],
@@ -55,8 +50,6 @@ export const LANDING_FRAME_COLORS = {
   edge: "#2A2A2A",
 } as const;
 
-export const MIN_SIGNAL_CONTRAST = 3;
-
 export const OKLAB_TO_LMS = [
   [1, 0.3963377774, 0.2158037573],
   [1, -0.1055613458, -0.0638541728],
@@ -79,8 +72,6 @@ export const SRGB_TRANSFER = {
   scale: 1.055,
   exponent: 2.4,
 } as const;
-
-export const CONTRAST_FLARE = 0.05;
 
 export const GAMUT_SEARCH_STEPS = 24;
 

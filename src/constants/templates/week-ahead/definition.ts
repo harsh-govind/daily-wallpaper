@@ -13,7 +13,7 @@ export const WEEK_AHEAD_TEMPLATE: TemplateDefinition = {
   name: "Week Ahead",
   tagline: "The coming week's weather at a glance",
   description:
-    "Every morning, the days ahead for your city: highs and lows as range bars on one shared scale, the chance of rain, and a one-word sky. Plan the week from your lock screen.",
+    "Every day, the days ahead for your city: highs and lows as range bars on one shared scale, the chance of rain, and a one-word sky. Plan the week from your lock screen.",
   category: "data",
   usesCells: false,
   fields: [

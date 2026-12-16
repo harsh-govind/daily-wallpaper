@@ -4,6 +4,7 @@ import { LogOut } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { SETTINGS_COPY } from "@/constants/app/shell";
 import { useAuth } from "@/hooks/auth/use-auth";
 
 export function LogoutButton() {
@@ -23,7 +24,7 @@ export function LogoutButton() {
       }}
     >
       <LogOut />
-      {isLoading ? "Logging out..." : "Log out"}
+      {isLoading ? SETTINGS_COPY.loggingOut : SETTINGS_COPY.logout}
     </Button>
   );
 }

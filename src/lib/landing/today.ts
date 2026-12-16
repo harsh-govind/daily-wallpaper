@@ -7,25 +7,8 @@ import {
   LAUNCH_HUE_BAND,
   LAUNCH_WEEK_LAST_DAY,
 } from "@/constants/landing/color";
-import {
-  DEFAULT_LIFESPAN_YEARS,
-  LIFE_WEEKS_PER_YEAR,
-  MEAN_DAYS_PER_YEAR,
-  MS_PER_DAY,
-  MS_PER_HOUR,
-  MS_PER_SECOND,
-  REFRESH_HOUR,
-} from "@/constants/landing/today";
-import {
-  addDays,
-  dateKeyInTimeZone,
-  dayOfYear as dayOfYearKey,
-  daysBetween,
-  isDateKey,
-  isValidTimeZone,
-  parseDateKey,
-  yearOfDateKey,
-} from "@/lib/utils/date";
+import { DEFAULT_LIFESPAN_YEARS, LIFE_WEEKS_PER_YEAR, MEAN_DAYS_PER_YEAR, MS_PER_DAY } from "@/constants/landing/today";
+import { dayOfYear as dayOfYearKey, daysBetween, isDateKey, parseDateKey, yearOfDateKey } from "@/lib/utils/date";
 import type { HueBand } from "@/types/landing/color";
 import type { LifeWeek } from "@/types/landing/today";
 
@@ -45,10 +28,6 @@ export function daysLeft(todayKey: string) {
   return daysInYear(yearOfDateKey(todayKey)) - dayOfYear(todayKey);
 }
 
-export function yearPercent(todayKey: string) {
-  return Math.floor((dayOfYear(todayKey) / daysInYear(yearOfDateKey(todayKey))) * 1000) / 10;
-}
-
 export function weekOfLife(
   birthIso: string,
   todayIso: string,
@@ -63,43 +42,6 @@ export function weekOfLife(
   const week = Math.min(totalWeeks, lived + 1);
 
   return { week, totalWeeks, left: totalWeeks - week };
-}
-
-function zoneOffsetMs(instant: number, timeZone: string) {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone,
-    hourCycle: "h23",
-    year: "numeric",
-    month: "numeric",
-    day: "numeric",
-    hour: "numeric",
-    minute: "numeric",
-    second: "numeric",
-  }).formatToParts(new Date(instant));
-  const read = (type: Intl.DateTimeFormatPartTypes) =>
-    Number(parts.find((part) => part.type === type)?.value ?? 0);
-  const wall = Date.UTC(read("year"), read("month") - 1, read("day"), read("hour"), read("minute"), read("second"));
-
-  return wall - Math.floor(instant / MS_PER_SECOND) * MS_PER_SECOND;
-}
-
-export function localTimeToInstant(dateKey: string, hour: number, timeZone: string) {
-  const wall = parseDateKey(dateKey).getTime() + hour * MS_PER_HOUR;
-  const guess = wall - zoneOffsetMs(wall, timeZone);
-
-  return wall - zoneOffsetMs(guess, timeZone);
-}
-
-export function nextLocalSix(now: Date, timeZone: string) {
-  const zone = isValidTimeZone(timeZone) ? timeZone : "UTC";
-  const todayKey = dateKeyInTimeZone(now, zone);
-  const today = localTimeToInstant(todayKey, REFRESH_HOUR, zone);
-
-  if (today > now.getTime()) {
-    return today - now.getTime();
-  }
-
-  return localTimeToInstant(addDays(todayKey, 1), REFRESH_HOUR, zone) - now.getTime();
 }
 
 function inBand(hue: number, [start, end]: HueBand) {

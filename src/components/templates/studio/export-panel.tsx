@@ -8,8 +8,9 @@ import { GoogleLoginButton } from "@/components/auth/google-login-button";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ROUTES } from "@/constants/app/routes";
-import { COPY_FEEDBACK_MS, STUDIO_MESSAGES } from "@/constants/templates/studio";
+import { COPY_FEEDBACK_MS, EXPORT_COPY, STUDIO_MESSAGES } from "@/constants/templates/studio";
 import { copyDeferredText } from "@/lib/browser/clipboard";
+import { cn } from "@/lib/utils";
 import type { ExportPanelProps } from "@/types/components/templates";
 
 export function ExportPanel({
@@ -40,49 +41,70 @@ export function ExportPanel({
   }
 
   return (
-    <div className="flex w-full max-w-[320px] flex-col gap-2">
-      <div className="grid grid-cols-2 gap-2">
-        <Button size="lg" variant="outline" onClick={onDownload} disabled={!canDownload}>
-          <Download />
-          Download
+    <div className="flex w-full flex-col gap-3">
+      {requiresSignIn ? (
+        <GoogleLoginButton
+          label={EXPORT_COPY.getUrl}
+          size="lg"
+          className="h-12 w-full border-signal bg-signal px-5 text-base font-bold text-signal-foreground hover:bg-signal/90"
+          returnHere
+        />
+      ) : (
+        <Button
+          size="lg"
+          variant="signal"
+          className="h-12 w-full text-base font-bold"
+          onClick={onSetUpPhone}
+          disabled={!canCopy || settingUpPhone}
+        >
+          {settingUpPhone ? <Loader2 className="animate-spin" /> : <QrCode />}
+          {settingUpPhone ? EXPORT_COPY.saving : EXPORT_COPY.setUpPhone}
         </Button>
-        {requiresSignIn ? (
-          <GoogleLoginButton label="Get URL" size="lg" className="h-10 px-4" returnHere />
-        ) : (
-          <Button size="lg" onClick={copy} disabled={!canCopy || copyState === "copying"}>
+      )}
+      <div className={cn("grid", requiresSignIn ? "grid-cols-1" : "grid-cols-2")}>
+        <Button size="lg" variant="outline" className="h-11" onClick={onDownload} disabled={!canDownload}>
+          <Download />
+          {EXPORT_COPY.download}
+        </Button>
+        {requiresSignIn ? null : (
+          <Button
+            size="lg"
+            variant="outline"
+            className="h-11 border-l-0"
+            onClick={copy}
+            disabled={!canCopy || copyState === "copying"}
+          >
             {copyState === "copying" ? <Loader2 className="animate-spin" /> : copyState === "copied" ? <Check /> : <Copy />}
-            {copyState === "copying" ? "Saving…" : copyState === "copied" ? "Copied" : "Copy URL"}
+            {copyState === "copying" ? EXPORT_COPY.saving : copyState === "copied" ? EXPORT_COPY.copied : EXPORT_COPY.copyUrl}
           </Button>
         )}
       </div>
-      {requiresSignIn ? null : (
-        <Button variant="outline" onClick={onSetUpPhone} disabled={!canCopy || settingUpPhone}>
-          {settingUpPhone ? <Loader2 className="animate-spin" /> : <QrCode />}
-          {settingUpPhone ? "Saving…" : "Set up on iPhone"}
-        </Button>
-      )}
       {copyError ? <p role="alert" className="text-xs text-destructive">{copyError}</p> : null}
-      <p className="text-xs text-muted-foreground">{linkNote}</p>
+      <p className="text-xs leading-relaxed text-muted-foreground">{linkNote}</p>
       <Popover>
         <PopoverTrigger asChild>
-          <Button variant="ghost" size="sm" className="self-start px-0 text-xs text-muted-foreground hover:bg-transparent">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="self-start px-0 text-xs font-semibold text-muted-foreground hover:bg-transparent hover:text-signal"
+          >
             <HelpCircle />
-            How to update it automatically every day
+            {EXPORT_COPY.helpTrigger}
           </Button>
         </PopoverTrigger>
         <PopoverContent side="top" align="start" className="w-80 text-xs text-muted-foreground">
-          <ol className="list-decimal space-y-1 pl-4">
-            <li>Copy the URL above.</li>
-            <li>In Shortcuts, create a Personal Automation: Time of Day, 00:01, Daily, Run Immediately.</li>
-            <li>Add “Get Contents of URL” and paste the URL.</li>
-            <li>Add “Set Wallpaper Photo”, choose Lock Screen, and turn off Show Preview and Crop to Subject.</li>
+          <ol className="list-decimal space-y-1 pl-4 marker:font-semibold marker:text-foreground">
+            {EXPORT_COPY.helpSteps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
           </ol>
-          <p className="mt-3">
-            Manual: save the image, then Settings → Wallpaper → Add New Wallpaper → Photos. Turn off Perspective
-            Zoom so nothing shifts.
-          </p>
-          <Link href={ROUTES.guide} target="_blank" className="mt-3 inline-block font-medium text-foreground underline-offset-4 hover:underline">
-            Full setup guide
+          <p className="mt-3">{EXPORT_COPY.manual}</p>
+          <Link
+            href={ROUTES.guide}
+            target="_blank"
+            className="mt-3 inline-block font-semibold text-foreground underline decoration-1 underline-offset-4 hover:text-signal"
+          >
+            {EXPORT_COPY.guideLink}
           </Link>
         </PopoverContent>
       </Popover>

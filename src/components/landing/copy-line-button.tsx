@@ -35,21 +35,21 @@ export function CopyLineButton({ text, label, className }: CopyLineButtonProps) 
       onClick={copy}
       aria-label={label}
       className={cn(
-        "relative grid size-9 shrink-0 place-items-center rounded-full text-lp-ink-2 transition-[color,scale] duration-120 ease-lp-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lp-focus pointer-fine:hover:text-lp-ink",
+        "relative grid size-9 shrink-0 place-items-center text-muted-foreground transition-[color,scale] duration-120 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground pointer-fine:hover:text-foreground",
         className,
       )}
     >
       <Copy
         aria-hidden
         className={cn(
-          "col-start-1 row-start-1 size-4 transition-opacity duration-150 ease-lp-out",
+          "col-start-1 row-start-1 size-4 transition-opacity duration-150 ease-out",
           copied ? "opacity-0" : "opacity-100",
         )}
       />
       <Check
         aria-hidden
         className={cn(
-          "col-start-1 row-start-1 size-4 transition-opacity duration-150 ease-lp-out",
+          "col-start-1 row-start-1 size-4 transition-opacity duration-150 ease-out",
           copied ? "opacity-100" : "opacity-0",
         )}
       />

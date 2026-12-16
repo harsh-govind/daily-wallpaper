@@ -4,7 +4,7 @@ import type { ContentDocument } from "@/types/content/document";
 export const SHORTCUT_GUIDE: ContentDocument = {
   title: "Set up daily updates",
   description:
-    "Use a Shortcuts automation so your iPhone fetches a fresh wallpaper every morning. It takes about two minutes, once.",
+    "Use a Shortcuts automation so your iPhone fetches a fresh wallpaper every day. It takes about two minutes, once.",
   sections: [
     {
       title: "Fastest: scan a QR code",
@@ -30,7 +30,7 @@ export const SHORTCUT_GUIDE: ContentDocument = {
       title: "2. Create the automation",
       steps: [
         "Open the Shortcuts app and go to the Automation tab.",
-        "Tap New Automation, choose Time of Day, set it to 00:01 (or any time after midnight), Daily, and pick Run Immediately.",
+        "Tap New Automation, choose Time of Day, set it to 06:00, Daily, and pick Run Immediately.",
         "Tap New Blank Automation.",
         "Add the Get Contents of URL action and paste your link.",
         "Add the Set Wallpaper Photo action. Choose Lock Screen, then expand it and turn off Show Preview and Crop to Subject.",

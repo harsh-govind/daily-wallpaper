@@ -10,7 +10,7 @@ export const ON_THIS_DAY_FIELD_KEYS = {
 export const ON_THIS_DAY_TEMPLATE: TemplateDefinition = {
   slug: "on-this-day",
   name: "On This Day",
-  tagline: "A moment from history, every morning",
+  tagline: "A moment from history, every day",
   description:
     "Something that happened on today's date, pulled fresh from Wikipedia every day. Pick events or births and how far back in time to look.",
   category: "words",

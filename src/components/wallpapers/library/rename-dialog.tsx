@@ -13,6 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { RENAME_COPY } from "@/constants/app/shell";
 import { SAVE_MESSAGES, SAVED_NAME_MAX_LENGTH, WALLPAPER_TOASTS } from "@/constants/wallpapers/saved";
 import { updateWallpaper } from "@/lib/wallpapers/api-client";
 import type { RenameWallpaperDialogProps } from "@/types/components/wallpapers";
@@ -57,22 +58,22 @@ export function RenameWallpaperDialog({ wallpaper, open, onOpenChange, onRenamed
       <DialogContent className="sm:max-w-sm">
         <form onSubmit={submit} className="grid gap-4">
           <DialogHeader>
-            <DialogTitle>Rename wallpaper</DialogTitle>
-            <DialogDescription>The link stays the same.</DialogDescription>
+            <DialogTitle>{RENAME_COPY.title}</DialogTitle>
+            <DialogDescription>{RENAME_COPY.description}</DialogDescription>
           </DialogHeader>
           <Input
             value={name}
             onChange={(event) => setName(event.target.value)}
             maxLength={SAVED_NAME_MAX_LENGTH}
-            aria-label="Name"
+            aria-label={RENAME_COPY.name}
             autoFocus
           />
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-              Cancel
+              {RENAME_COPY.cancel}
             </Button>
             <Button type="submit" disabled={!trimmed || pending}>
-              Save
+              {RENAME_COPY.save}
             </Button>
           </DialogFooter>
         </form>

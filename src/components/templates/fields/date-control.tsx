@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { CALENDAR_END_YEAR, CALENDAR_START_YEAR } from "@/constants/templates/fields";
+import { STUDIO_COPY } from "@/constants/templates/studio";
 import { dateKeyToLocalDate, formatHumanDate, isDateKey, localDateToDateKey } from "@/lib/utils/date";
 import type { DateControlProps } from "@/types/components/templates";
 
@@ -16,16 +17,16 @@ export function DateControl({ field, value, onChange }: DateControlProps) {
   const selected = isDateKey(value) ? dateKeyToLocalDate(value) : undefined;
 
   return (
-    <FormField label={field.required ? `${field.label} *` : field.label} htmlFor={field.key} hint={field.hint}>
+    <FormField label={field.required ? `${field.label}${STUDIO_COPY.requiredMark}` : field.label} htmlFor={field.key} hint={field.hint}>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button
             id={field.key}
             variant="outline"
-            className="h-10 w-full justify-between font-normal data-[empty=true]:text-muted-foreground"
+            className="h-10 w-full justify-between border-border font-normal hover:border-foreground hover:bg-transparent hover:text-foreground data-[empty=true]:text-muted-foreground"
             data-empty={!selected}
           >
-            {selected ? formatHumanDate(value) : "Pick a date"}
+            {selected ? formatHumanDate(value) : STUDIO_COPY.datePlaceholder}
             <CalendarIcon className="text-muted-foreground" />
           </Button>
         </PopoverTrigger>

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import type { IphoneModel } from "@/types/devices/iphone";
 import type { SharePayload } from "@/types/share/token";
@@ -72,4 +72,11 @@ export type ShareStatStyle = CSSProperties & {
 export type ShareCardSource = {
   payload: SharePayload;
   stat: ShareStat;
+};
+
+export type ShareDeviceProps = {
+  device: IphoneModel;
+  label: string;
+  className?: string;
+  children: ReactNode;
 };

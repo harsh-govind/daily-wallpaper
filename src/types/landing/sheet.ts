@@ -1,0 +1,74 @@
+import type { TemplateDefinition } from "@/types/templates/definition";
+
+export type SheetNavItem = {
+  label: string;
+  href: string;
+};
+
+export type SheetStat = {
+  value: string;
+  title: string;
+  body: string;
+  signal?: boolean;
+};
+
+export type SheetDay = {
+  key: string;
+  day: number;
+  weekday: string;
+  weekdayShort: string;
+  month: string;
+  year: number;
+  dayOfYear: number;
+  daysInYear: number;
+  percent: number;
+  stamp: string;
+  longDate: string;
+};
+
+export type SheetSheets = {
+  today: SheetDay;
+  yesterday: SheetDay;
+  tomorrow: SheetDay;
+};
+
+export type SheetCard = {
+  slug: string;
+  name: string;
+  href: string;
+  image: string;
+  needs: string;
+};
+
+export type SheetDayProps = {
+  sheets: SheetSheets;
+};
+
+export type SheetHeaderProps = {
+  today: SheetDay;
+};
+
+export type SheetPhoneProps = {
+  today: SheetDay;
+  yesterday: SheetDay;
+};
+
+export type SheetTemplatesProps = {
+  todayKey: string;
+};
+
+export type SheetSetupProps = {
+  installUrl: string;
+};
+
+export type SheetCardsInput = {
+  definitions: readonly TemplateDefinition[];
+  slugs: readonly string[];
+  todayKey: string;
+};
+
+export type PrimaryCtaProps = {
+  href: string;
+  className?: string;
+  onCopied?: () => void;
+};

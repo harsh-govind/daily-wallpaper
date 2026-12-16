@@ -28,6 +28,7 @@ import {
 import { SetupWizardDialog } from "@/components/shortcuts/setup/setup-wizard-dialog";
 import { FetchLogDialog } from "@/components/wallpapers/library/fetch-log";
 import { RenameWallpaperDialog } from "@/components/wallpapers/library/rename-dialog";
+import { LABEL_CLASS, LIBRARY_COPY } from "@/constants/app/shell";
 import { TEMPLATE_QUERY_KEYS } from "@/constants/templates/shared/api";
 import { COPY_FEEDBACK_MS } from "@/constants/templates/studio";
 import { SAVE_MESSAGES, WALLPAPER_TOASTS } from "@/constants/wallpapers/saved";
@@ -39,7 +40,7 @@ import { formatRelativeTime, isSuccessStatus } from "@/lib/wallpapers/format";
 import { savedOptionsToParams } from "@/lib/wallpapers/options";
 import type { WallpaperCardProps } from "@/types/components/wallpapers";
 
-export function WallpaperCard({ wallpaper, setup, onDelete }: WallpaperCardProps) {
+export function WallpaperCard({ wallpaper, setup, position, onDelete }: WallpaperCardProps) {
   const router = useRouter();
   const [copied, setCopied] = useState(false);
   const [logOpen, setLogOpen] = useState(false);
@@ -69,67 +70,65 @@ export function WallpaperCard({ wallpaper, setup, onDelete }: WallpaperCardProps
   }
 
   const templateName = template?.name ?? wallpaper.templateSlug;
-  const updated = `Updated ${formatRelativeTime(wallpaper.updatedAt)}`;
-  const subtitle = wallpaper.name === templateName ? updated : `${templateName} · ${updated}`;
+  const fetchState = !wallpaper.lastFetchedAt ? "never" : isSuccessStatus(wallpaper.lastStatus) ? "ok" : "failed";
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border bg-card transition-colors hover:border-foreground/20">
+    <article className="group flex min-w-0 flex-col">
       <Link
         href={wallpaperPath(wallpaper.id)}
-        className="flex justify-center bg-muted/40 px-6 pt-6 pb-0"
-        aria-label={`Edit ${wallpaper.name}`}
+        className="relative block aspect-[9/19.5] w-full overflow-hidden border border-border bg-paper-2 transition-colors group-hover:border-foreground"
+        aria-label={LIBRARY_COPY.editAria(wallpaper.name)}
       >
-        <div className="relative aspect-[9/19.5] w-1/2 max-w-[150px] translate-y-3 overflow-hidden rounded-t-[22px] border-4 border-b-0 border-neutral-800 bg-black shadow-xl transition-transform group-hover:translate-y-1">
-          <Image
-            src={templateImagePath(wallpaper.templateSlug, thumbnailParams)}
-            alt={`${wallpaper.name} preview`}
-            fill
-            unoptimized
-            sizes="150px"
-            className="object-cover object-top"
-          />
-        </div>
+        <Image
+          src={templateImagePath(wallpaper.templateSlug, thumbnailParams)}
+          alt={LIBRARY_COPY.preview(wallpaper.name)}
+          fill
+          unoptimized
+          sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover object-top"
+        />
       </Link>
 
-      <div className="relative z-10 flex flex-col gap-3 border-t bg-card p-4">
-        <div className="flex items-start gap-2">
+      <div className="mt-3.5 flex flex-col gap-3 border-t border-foreground pt-2">
+        <div className="flex items-start gap-3">
+          <span className="pt-1 text-xs font-bold text-muted-foreground tabular-nums">{LIBRARY_COPY.index(position)}</span>
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-sm font-medium">{wallpaper.name}</h2>
-            <p className="truncate text-xs text-muted-foreground" suppressHydrationWarning>
-              {subtitle}
+            <h2 className="truncate text-base font-bold tracking-[-0.01em]">{wallpaper.name}</h2>
+            <p className={cn(LABEL_CLASS, "mt-1 truncate text-muted-foreground")}>
+              {templateName} · {LIBRARY_COPY.refreshed}
             </p>
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button size="icon-sm" variant="ghost" aria-label="More actions" className="-mt-1 -mr-1 shrink-0">
+              <Button size="icon-sm" variant="ghost" aria-label={LIBRARY_COPY.more} className="-mr-1 shrink-0">
                 <MoreHorizontal />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onSelect={() => setQrOpen(true)}>
                 <QrCode />
-                Set up on iPhone
+                {LIBRARY_COPY.setup}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => setRenameOpen(true)}>
                 <TextCursorInput />
-                Rename
+                {LIBRARY_COPY.rename}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => run(() => duplicateWallpaper(wallpaper.id), WALLPAPER_TOASTS.duplicated)}>
                 <CopyPlus />
-                Duplicate
+                {LIBRARY_COPY.duplicate}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => setLogOpen(true)}>
                 <History />
-                Fetch log
+                {LIBRARY_COPY.fetchLog}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => setRegenerateOpen(true)}>
                 <Link2 />
-                Regenerate link
+                {LIBRARY_COPY.regenerate}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem variant="destructive" onSelect={() => setDeleteOpen(true)}>
                 <Trash2 />
-                Delete
+                {LIBRARY_COPY.delete}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -138,44 +137,41 @@ export function WallpaperCard({ wallpaper, setup, onDelete }: WallpaperCardProps
         <button
           type="button"
           onClick={() => setLogOpen(true)}
-          className="flex items-center gap-2 text-left text-xs text-muted-foreground hover:text-foreground"
+          className="flex items-center gap-2 border-t border-border pt-2 text-left text-[13px] text-muted-foreground hover:text-foreground"
         >
           <span
             className={cn(
-              "size-1.5 shrink-0 rounded-full",
-              !wallpaper.lastFetchedAt
-                ? "bg-muted-foreground/40"
-                : isSuccessStatus(wallpaper.lastStatus)
-                  ? "bg-emerald-500"
-                  : "bg-destructive",
+              "size-2 shrink-0",
+              fetchState === "never" ? "bg-paper-2" : fetchState === "ok" ? "bg-foreground" : "bg-signal",
             )}
           />
-          {wallpaper.lastFetchedAt ? (
-            <span className="sr-only">
-              {isSuccessStatus(wallpaper.lastStatus) ? "Last fetch succeeded." : "Last fetch failed."}
-            </span>
-          ) : null}
+          {fetchState === "never" ? null : (
+            <span className="sr-only">{fetchState === "ok" ? LIBRARY_COPY.fetchOk : LIBRARY_COPY.fetchFailed}</span>
+          )}
           <span className="truncate" suppressHydrationWarning>
-            {wallpaper.lastFetchedAt ? `Fetched ${formatRelativeTime(wallpaper.lastFetchedAt)}` : "Never fetched"}
+            {wallpaper.lastFetchedAt
+              ? LIBRARY_COPY.fetched(formatRelativeTime(wallpaper.lastFetchedAt))
+              : LIBRARY_COPY.neverFetched}
           </span>
-          <span className="ml-auto shrink-0 tabular-nums">
-            {wallpaper.fetchCount.toLocaleString("en-US")} {wallpaper.fetchCount === 1 ? "fetch" : "fetches"}
-          </span>
+          <span className="ml-auto shrink-0 tabular-nums">{LIBRARY_COPY.fetches(wallpaper.fetchCount)}</span>
         </button>
         {wallpaper.lastError ? <p className="truncate text-xs text-destructive">{wallpaper.lastError}</p> : null}
+        <p className="text-xs text-muted-foreground" suppressHydrationWarning>
+          {LIBRARY_COPY.updated(formatRelativeTime(wallpaper.updatedAt))}
+        </p>
 
         <div className="flex gap-2">
           <Button size="sm" className="flex-1" onClick={copyLink}>
             {copied ? <Check /> : <Copy />}
-            {copied ? "Copied" : "Copy link"}
+            {copied ? LIBRARY_COPY.copied : LIBRARY_COPY.copyLink}
           </Button>
           <Button size="sm" variant="outline" className="flex-1" asChild>
             <Link href={wallpaperPath(wallpaper.id)}>
               <Pencil />
-              Edit
+              {LIBRARY_COPY.edit}
             </Link>
           </Button>
-          <Button size="icon-sm" variant="outline" aria-label="Set up on iPhone with a QR code" onClick={() => setQrOpen(true)}>
+          <Button size="icon-sm" variant="outline" aria-label={LIBRARY_COPY.setupAria} onClick={() => setQrOpen(true)}>
             <QrCode />
           </Button>
         </div>
@@ -202,7 +198,7 @@ export function WallpaperCard({ wallpaper, setup, onDelete }: WallpaperCardProps
             <AlertDialogDescription>{SAVE_MESSAGES.regenerateDescription}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{LIBRARY_COPY.cancel}</AlertDialogCancel>
             <AlertDialogAction onClick={() => run(
                   () => regenerateWallpaperLink(wallpaper.id),
                   WALLPAPER_TOASTS.linkRegenerated,
@@ -220,9 +216,9 @@ export function WallpaperCard({ wallpaper, setup, onDelete }: WallpaperCardProps
             <AlertDialogDescription>{SAVE_MESSAGES.deleteDescription}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{LIBRARY_COPY.cancel}</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={() => onDelete(wallpaper.id)}>
-              Delete
+              {LIBRARY_COPY.delete}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

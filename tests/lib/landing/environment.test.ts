@@ -44,7 +44,7 @@ describe("detectEnvironment", () => {
   });
 
   it("maps environments to CTA copy", () => {
-    expect(ctaLabel("desktop")).toBe("Put this on my lock screen");
+    expect(ctaLabel("desktop")).toBe("Make your wallpaper");
     expect(ctaLabel("ios-safari")).toBe("Add to this iPhone");
     expect(ctaLabel("ios-in-app")).toBe("Open in Safari to set this up");
     expect(isIos("ios-browser")).toBe(true);

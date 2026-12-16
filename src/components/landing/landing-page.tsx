@@ -1,42 +1,36 @@
-import { HeroStudio } from "@/components/landing/hero-studio";
-import { LandingHeader } from "@/components/landing/landing-header";
-import { LandingRoot } from "@/components/landing/landing-root";
-import { MakerNote } from "@/components/landing/maker-note";
-import { MorningScene } from "@/components/landing/morning-scene";
 import { PlainAnswers } from "@/components/landing/plain-answers";
-import { SetupPanel } from "@/components/landing/setup-panel";
-import { ShortcutActions } from "@/components/landing/shortcut-actions";
-import { SignOff } from "@/components/landing/sign-off";
-import { TodayWall } from "@/components/landing/today-wall";
-import { TodaysColour } from "@/components/landing/todays-colour";
-import { YearRibbon } from "@/components/landing/year-ribbon";
+import { SheetClosing } from "@/components/landing/sheet-closing";
+import { SheetHeader } from "@/components/landing/sheet-header";
+import { SheetHero } from "@/components/landing/sheet-hero";
+import { SheetHow } from "@/components/landing/sheet-how";
+import { SheetTear } from "@/components/landing/sheet-tear";
+import { SheetTemplates } from "@/components/landing/sheet-templates";
+import { SheetWhy } from "@/components/landing/sheet-why";
+import { TimeZoneSync } from "@/components/landing/time-zone-sync";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { TEMPLATE_DEFINITIONS } from "@/constants/templates/registry";
-import { hueOfDay } from "@/lib/landing/today";
+import { LandingEnvironmentProvider } from "@/contexts/landing/landing-environment-context";
+import { sheetSheets } from "@/lib/landing/sheet";
 import type { LandingPageProps } from "@/types/landing/page";
 
-export function LandingPage({ todayKey, timeZone, installUrl, environment }: LandingPageProps) {
+export function LandingPage({ todayKey, installUrl, environment }: LandingPageProps) {
+  const sheets = sheetSheets(todayKey);
+
   return (
-    <LandingRoot todayKey={todayKey} environment={environment}>
-      <LandingHeader todayKey={todayKey} className="mx-auto max-w-[1440px]" />
-      <main id="main-content" className="flex flex-1 flex-col">
-        <HeroStudio
-          todayKey={todayKey}
-          timeZone={timeZone}
-          templateCount={TEMPLATE_DEFINITIONS.length}
-          ribbon={<YearRibbon todayKey={todayKey} className="pt-5 lg:pt-4" />}
-        />
-        <MorningScene todayKey={todayKey} timeZone={timeZone} />
-        <TodayWall todayKey={todayKey} />
-        <ShortcutActions todayKey={todayKey} timeZone={timeZone} />
-        <SetupPanel installUrl={installUrl} />
-        <PlainAnswers />
-        <MakerNote />
-        <SignOff todayKey={todayKey} timeZone={timeZone} />
-      </main>
-      <SiteFooter className="max-w-[1440px] px-4 sm:px-6 lg:px-12">
-        <TodaysColour hue={hueOfDay(todayKey)} />
-      </SiteFooter>
-    </LandingRoot>
+    <div data-landing className="flex min-h-screen flex-1 flex-col bg-background font-sans text-foreground">
+      <TimeZoneSync todayKey={todayKey} />
+      <LandingEnvironmentProvider initial={environment}>
+        <SheetHeader today={sheets.today} />
+        <main id="main-content" className="flex flex-1 flex-col">
+          <SheetHero sheets={sheets} />
+          <SheetTear sheets={sheets} />
+          <SheetHow installUrl={installUrl} />
+          <SheetTemplates todayKey={todayKey} />
+          <SheetWhy />
+          <PlainAnswers />
+          <SheetClosing sheets={sheets} />
+        </main>
+        <SiteFooter className="max-w-[1360px] px-[clamp(18px,3.5vw,40px)]" />
+      </LandingEnvironmentProvider>
+    </div>
   );
 }

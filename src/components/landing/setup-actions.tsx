@@ -20,7 +20,7 @@ function openInSafari() {
 function InstallQr({ installUrl, className }: SetupOptionProps) {
   return (
     <figure className={cn("flex flex-col items-start gap-3", className)}>
-      <div className="rounded-[14px] bg-white p-3 wallpaper-outline">
+      <div className="bg-white p-3 border border-border">
         <QRCodeSVG
           value={installUrl}
           size={SETUP_QR.size}
@@ -29,7 +29,7 @@ function InstallQr({ installUrl, className }: SetupOptionProps) {
           title={SETUP_PANEL_COPY.qrTitle}
         />
       </div>
-      <figcaption className="max-w-[32ch] text-[15px] leading-[1.55] text-lp-ink-2">{SETUP_PANEL_COPY.qrCaption}</figcaption>
+      <figcaption className="max-w-[32ch] text-[15px] leading-[1.55] text-muted-foreground">{SETUP_PANEL_COPY.qrCaption}</figcaption>
     </figure>
   );
 }
@@ -37,11 +37,11 @@ function InstallQr({ installUrl, className }: SetupOptionProps) {
 function IosButtons({ installUrl, className }: SetupOptionProps) {
   return (
     <div className={cn("flex flex-col items-start gap-3", className)}>
-      <p className="text-[15px] leading-[1.55] text-lp-ink-2">{SETUP_PANEL_COPY.iosLead}</p>
+      <p className="text-[15px] leading-[1.55] text-muted-foreground">{SETUP_PANEL_COPY.iosLead}</p>
       <div className="flex flex-wrap gap-3">
         <a
           href={installUrl}
-          className="inline-flex h-11 items-center gap-2 rounded-full bg-lp-ink px-5 text-[15px] font-medium text-lp-bg transition-[background-color,scale] duration-120 ease-lp-out [text-box:trim-both_cap_alphabetic] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lp-focus pointer-fine:hover:bg-lp-ink/85"
+          className="inline-flex h-11 items-center gap-2 bg-foreground px-5 text-[15px] font-bold text-background transition-[background-color,scale] duration-120 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground pointer-fine:hover:bg-foreground/85"
         >
           <ExternalLink aria-hidden className="size-4" />
           {SETUP_STEP_ACTIONS.install ?? SETUP_PANEL_COPY.qrTitle}
@@ -49,7 +49,7 @@ function IosButtons({ installUrl, className }: SetupOptionProps) {
         {SETUP_STEP_ACTIONS.automate ? (
           <a
             href={SHORTCUTS_URLS.createAutomation}
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-lp-line px-5 text-[15px] font-medium text-lp-ink transition-[background-color,scale] duration-120 ease-lp-out [text-box:trim-both_cap_alphabetic] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lp-focus pointer-fine:hover:bg-lp-surface"
+            className="inline-flex h-11 items-center gap-2 border border-foreground px-5 text-[15px] font-bold text-foreground transition-[background-color,scale] duration-120 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground pointer-fine:hover:bg-paper-2"
           >
             {SETUP_STEP_ACTIONS.automate}
           </a>
@@ -64,19 +64,19 @@ function InAppEscape() {
 
   return (
     <div className="flex flex-col items-start gap-3">
-      <p className="text-[17px] leading-[1.4] font-semibold text-lp-ink">{SETUP_PANEL_COPY.inAppTitle}</p>
-      <p className="max-w-[44ch] text-[15px] leading-[1.55] text-pretty text-lp-ink-2">{SETUP_PANEL_COPY.inAppBody}</p>
+      <p className="text-[17px] leading-[1.4] font-semibold text-foreground">{SETUP_PANEL_COPY.inAppTitle}</p>
+      <p className="max-w-[44ch] text-[15px] leading-[1.55] text-pretty text-muted-foreground">{SETUP_PANEL_COPY.inAppBody}</p>
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
           onClick={openInSafari}
-          className="inline-flex h-11 items-center gap-2 rounded-full bg-lp-ink px-5 text-[15px] font-medium text-lp-bg transition-[background-color,scale] duration-120 ease-lp-out [text-box:trim-both_cap_alphabetic] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lp-focus pointer-fine:hover:bg-lp-ink/85"
+          className="inline-flex h-11 items-center gap-2 bg-foreground px-5 text-[15px] font-bold text-background transition-[background-color,scale] duration-120 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground pointer-fine:hover:bg-foreground/85"
         >
           <ExternalLink aria-hidden className="size-4" />
           {SETUP_PANEL_COPY.openInSafari}
         </button>
         {pageUrl ? (
-          <CopyLineButton text={pageUrl} label={SETUP_PANEL_COPY.copyLink} className="size-11 border border-lp-line" />
+          <CopyLineButton text={pageUrl} label={SETUP_PANEL_COPY.copyLink} className="size-11 border border-foreground" />
         ) : null}
       </div>
     </div>
@@ -97,8 +97,8 @@ export function SetupActions({ installUrl }: SetupActionsProps) {
   if (environment === "android" || environment === "android-in-app") {
     return (
       <div className="flex flex-col items-start gap-2">
-        <p className="text-[17px] leading-[1.4] font-semibold text-lp-ink">{SETUP_PANEL_COPY.androidTitle}</p>
-        <p className="max-w-[44ch] text-[15px] leading-[1.55] text-pretty text-lp-ink-2">{SETUP_PANEL_COPY.androidBody}</p>
+        <p className="text-[17px] leading-[1.4] font-semibold text-foreground">{SETUP_PANEL_COPY.androidTitle}</p>
+        <p className="max-w-[44ch] text-[15px] leading-[1.55] text-pretty text-muted-foreground">{SETUP_PANEL_COPY.androidBody}</p>
       </div>
     );
   }

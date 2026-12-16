@@ -46,6 +46,7 @@ export type ColorControlProps = FieldControlProps<ColorField, string>;
 
 export type FieldGroupProps = WithChildren & {
   title: string;
+  number: string;
 };
 
 export type TemplateCardProps = {
@@ -94,5 +95,11 @@ export type PresetStripProps = {
 };
 
 export type TemplateGridProps = {
+  templates: TemplateDefinition[];
+};
+
+export type GallerySectionProps = {
+  id: string;
+  title: string;
   templates: TemplateDefinition[];
 };

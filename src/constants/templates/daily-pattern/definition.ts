@@ -13,7 +13,7 @@ export const DAILY_PATTERN_FIELD_KEYS = {
 export const DAILY_PATTERN_TEMPLATE: TemplateDefinition = {
   slug: "daily-pattern",
   name: "Daily Pattern",
-  tagline: "New generative art every morning",
+  tagline: "New generative art every day",
   description:
     "A pattern grown from today's date, so your lock screen is different every day but the same all day. Arcs, mazes, petals, weaves, rings, moons and more, in your colors.",
   category: "art",

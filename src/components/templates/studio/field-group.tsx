@@ -1,15 +1,10 @@
-import { FALLBACK_GROUP_ICON, GROUP_ICONS } from "@/constants/templates/group-icons";
 import type { FieldGroupProps } from "@/types/components/templates";
 
-export function FieldGroup({ title, children }: FieldGroupProps) {
-  const Icon = GROUP_ICONS[title as keyof typeof GROUP_ICONS] ?? FALLBACK_GROUP_ICON;
-
+export function FieldGroup({ title, number, children }: FieldGroupProps) {
   return (
-    <section className="flex shrink-0 flex-col gap-5 rounded-xl border bg-card p-5 shadow-xs">
-      <h2 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-        <span className="grid size-6 place-items-center rounded-md bg-muted text-foreground">
-          <Icon className="size-3.5" />
-        </span>
+    <section className="flex shrink-0 flex-col gap-5 border-t border-foreground pt-3 pb-8">
+      <h2 className="flex items-baseline gap-3 text-xs font-semibold tracking-[0.12em] uppercase">
+        <span className="tabular-nums text-muted-foreground">{number}</span>
         {title}
       </h2>
       {children}

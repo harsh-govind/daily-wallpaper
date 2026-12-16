@@ -2,33 +2,42 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { THUMBNAIL_QUERY } from "@/constants/templates/shared/api";
+import { GALLERY_COPY, GALLERY_THUMB_SIZES } from "@/constants/templates/gallery";
 import { templateImagePath, templatePath } from "@/lib/app/routes";
+import { needsCaption, templateNumber } from "@/lib/templates/gallery";
 import type { TemplateCardProps } from "@/types/components/templates";
 
 export function TemplateCard({ template }: TemplateCardProps) {
   return (
     <Link
       href={templatePath(template.slug)}
-      className="group flex flex-col gap-3 rounded-2xl p-2 transition-colors hover:bg-muted"
+      className="group flex flex-col outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
     >
-      <div className="relative aspect-[9/19.5] w-full overflow-hidden rounded-[18px] border-4 border-neutral-800 bg-black shadow-lg transition-transform group-hover:-translate-y-0.5">
+      <div className="relative aspect-[9/19.5] w-full overflow-hidden border border-border bg-foreground transition-transform duration-150 group-hover:-translate-y-0.5">
         <Image
           src={templateImagePath(template.slug, new URLSearchParams(THUMBNAIL_QUERY))}
-          alt={`${template.name} wallpaper preview`}
+          alt={GALLERY_COPY.previewAlt(template.name)}
           fill
           unoptimized
-          sizes="200px"
+          sizes={GALLERY_THUMB_SIZES}
           className="object-cover"
         />
       </div>
-      <div className="space-y-0.5 px-1">
-        <div className="flex items-center gap-2">
-          <h2 className="text-sm font-medium">{template.name}</h2>
-          {template.isNew ? (
-            <span className="rounded-full bg-foreground px-1.5 py-px text-[10px] font-medium text-background">New</span>
-          ) : null}
+      <div className="mt-3 flex items-baseline gap-3 border-t border-foreground pt-2">
+        <span className="w-6 shrink-0 text-xs font-bold tabular-nums text-muted-foreground">
+          {templateNumber(template)}
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="flex items-baseline gap-2 text-base leading-tight font-bold tracking-[-0.01em] group-hover:text-signal">
+            {template.name}
+            {template.isNew ? (
+              <span className="text-[10px] font-semibold tracking-[0.12em] text-signal uppercase">
+                {GALLERY_COPY.newBadge}
+              </span>
+            ) : null}
+          </h3>
+          <p className="mt-1 text-xs font-semibold tracking-[0.02em] text-muted-foreground">{needsCaption(template)}</p>
         </div>
-        <p className="text-xs text-muted-foreground">{template.tagline}</p>
       </div>
     </Link>
   );

@@ -17,7 +17,8 @@ export const LANDING_CTA_COPY: Record<LandingEnvironment, string> = {
   "ios-safari": "Add to this iPhone",
   "ios-browser": "Add to this iPhone",
   "ios-in-app": "Open in Safari to set this up",
-  android: "Put this on my lock screen",
+  android: "Make your wallpaper",
   "android-in-app": "Open in your browser to set this up",
-  desktop: "Put this on my lock screen",
+  desktop: "Make your wallpaper",
 };
+export const SAFARI_SCHEME_PREFIX = "x-safari-";

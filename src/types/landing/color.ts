@@ -1,8 +1,4 @@
-import type { CSSProperties } from "react";
-
 export type LandingTheme = "dark" | "light";
-
-export type LandingCssVars = CSSProperties & Record<`--${string}`, string>;
 
 export type Rgb = {
   r: number;

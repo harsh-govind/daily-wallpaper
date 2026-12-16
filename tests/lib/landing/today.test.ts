@@ -1,52 +1,10 @@
 import { describe, expect, it } from "vitest";
-
 import { HUE_EXCLUDED_BANDS, HUE_FALLBACK, LAUNCH_HUE_BAND } from "@/constants/landing/color";
-import {
-  allowedHues,
-  dayOfYear,
-  daysInYear,
-  daysLeft,
-  hueOfDay,
-  isLaunchWeek,
-  isLeapYear,
-  localTimeToInstant,
-  nextLocalSix,
-  weekOfLife,
-  yearPercent,
-} from "@/lib/landing/today";
+import { allowedHues, hueOfDay, isLaunchWeek, weekOfLife } from "@/lib/landing/today";
 import { addDays, eachDateKeyOfYear } from "@/lib/utils/date";
 
-const HOUR = 3_600_000;
-const MINUTE = 60_000;
 
 const inBand = (hue: number, [start, end]: readonly [number, number]) => hue >= start && hue <= end;
-
-describe("year counters", () => {
-  it("counts the sign for 10 December 2026", () => {
-    expect(dayOfYear("2026-12-10")).toBe(344);
-    expect(daysLeft("2026-12-10")).toBe(21);
-    expect(yearPercent("2026-12-10")).toBe(94.2);
-  });
-
-  it("handles the first and last day of the year", () => {
-    expect(dayOfYear("2026-01-01")).toBe(1);
-    expect(daysLeft("2026-01-01")).toBe(364);
-    expect(dayOfYear("2026-12-31")).toBe(365);
-    expect(daysLeft("2026-12-31")).toBe(0);
-    expect(yearPercent("2026-12-31")).toBe(100);
-    expect(yearPercent("2027-01-01")).toBe(0.2);
-  });
-
-  it("handles leap years", () => {
-    expect(isLeapYear(2024)).toBe(true);
-    expect(isLeapYear(2100)).toBe(false);
-    expect(isLeapYear(2000)).toBe(true);
-    expect(daysInYear(2028)).toBe(366);
-    expect(daysInYear(2026)).toBe(365);
-    expect(dayOfYear("2028-12-31")).toBe(366);
-    expect(daysLeft("2028-02-29")).toBe(306);
-  });
-});
 
 describe("weekOfLife", () => {
   it("matches the life calendar's week count", () => {
@@ -67,39 +25,6 @@ describe("weekOfLife", () => {
     expect(weekOfLife("1996-02-30", "2026-12-10")).toBeNull();
     expect(weekOfLife("not a date", "2026-12-10")).toBeNull();
     expect(weekOfLife("1996-05-14", "2026-12-10", 0)).toBeNull();
-  });
-});
-
-describe("nextLocalSix", () => {
-  it("counts to 06:00 later the same morning between 00:00 and 06:00", () => {
-    expect(nextLocalSix(new Date("2026-12-10T00:00:00Z"), "UTC")).toBe(6 * HOUR);
-    expect(nextLocalSix(new Date("2026-12-10T05:59:00Z"), "UTC")).toBe(MINUTE);
-  });
-
-  it("rolls over to tomorrow at and after 06:00", () => {
-    expect(nextLocalSix(new Date("2026-12-10T06:00:00Z"), "UTC")).toBe(24 * HOUR);
-    expect(nextLocalSix(new Date("2026-12-10T15:07:00Z"), "UTC")).toBe(14 * HOUR + 53 * MINUTE);
-  });
-
-  it("uses the visitor's time zone", () => {
-    expect(nextLocalSix(new Date("2026-12-10T00:00:00Z"), "Asia/Kolkata")).toBe(30 * MINUTE);
-    expect(nextLocalSix(new Date("2026-12-10T12:00:00Z"), "America/Los_Angeles")).toBe(2 * HOUR);
-    expect(nextLocalSix(new Date("2026-12-10T20:00:00Z"), "America/Los_Angeles")).toBe(18 * HOUR);
-  });
-
-  it("crosses the end of the year", () => {
-    expect(nextLocalSix(new Date("2026-12-31T23:30:00Z"), "UTC")).toBe(6 * HOUR + 30 * MINUTE);
-  });
-
-  it("handles daylight saving transitions", () => {
-    expect(nextLocalSix(new Date("2026-03-08T05:00:00Z"), "America/New_York")).toBe(5 * HOUR);
-    expect(nextLocalSix(new Date("2026-11-01T04:00:00Z"), "America/New_York")).toBe(7 * HOUR);
-    expect(nextLocalSix(new Date("2026-03-28T12:00:00Z"), "Europe/London")).toBe(17 * HOUR);
-    expect(localTimeToInstant("2026-03-29", 6, "Europe/London")).toBe(Date.UTC(2026, 2, 29, 5));
-  });
-
-  it("falls back to UTC for invalid time zones", () => {
-    expect(nextLocalSix(new Date("2026-12-10T05:00:00Z"), "Mars/Olympus")).toBe(HOUR);
   });
 });
 

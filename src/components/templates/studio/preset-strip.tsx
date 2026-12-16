@@ -1,17 +1,16 @@
 "use client";
 
-import { Check } from "lucide-react";
-
 import { STYLE_PRESETS } from "@/constants/templates/presets";
+import { STUDIO_COPY } from "@/constants/templates/studio";
 import { presetSwatch } from "@/lib/templates/presets";
 import { cn } from "@/lib/utils";
 import type { PresetStripProps } from "@/types/components/templates";
 
 export function PresetStrip({ activeId, onApply }: PresetStripProps) {
   return (
-    <section aria-label="Style presets" className="flex flex-col gap-2">
-      <h2 className="text-xs font-medium text-muted-foreground">Presets</h2>
-      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2">
+    <section aria-label={STUDIO_COPY.presetsAria} className="flex flex-col gap-3 border-t border-foreground pt-3">
+      <h2 className="text-xs font-semibold tracking-[0.12em] uppercase">{STUDIO_COPY.presetsLabel}</h2>
+      <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-2">
         {STYLE_PRESETS.map((preset) => {
           const swatch = presetSwatch(preset);
           const active = preset.id === activeId;
@@ -22,13 +21,13 @@ export function PresetStrip({ activeId, onApply }: PresetStripProps) {
               type="button"
               onClick={() => onApply(preset)}
               aria-pressed={active}
-              className={cn(
-                "group flex w-28 shrink-0 flex-col gap-1.5 rounded-xl border bg-card p-1.5 text-left text-xs transition-colors hover:border-foreground/30 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                active && "border-foreground",
-              )}
+              className="group flex w-28 shrink-0 flex-col gap-2 text-left text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <span
-                className="relative flex h-12 items-center justify-center gap-1 overflow-hidden rounded-lg"
+                className={cn(
+                  "relative flex h-12 items-center justify-center gap-1 overflow-hidden border border-border transition-colors group-hover:border-foreground",
+                  active && "border-foreground",
+                )}
                 style={{ background: swatch.background }}
               >
                 {swatch.dots.map((color, index) => (
@@ -42,13 +41,15 @@ export function PresetStrip({ activeId, onApply }: PresetStripProps) {
                     }
                   />
                 ))}
-                {active ? (
-                  <span className="absolute top-1 right-1 grid size-4 place-items-center rounded-full bg-foreground text-background">
-                    <Check className="size-3" />
-                  </span>
-                ) : null}
               </span>
-              <span className="truncate px-0.5">{preset.label}</span>
+              <span
+                className={cn(
+                  "truncate border-t-2 border-transparent pt-1 font-semibold text-muted-foreground group-hover:text-foreground",
+                  active && "border-signal text-foreground",
+                )}
+              >
+                {preset.label}
+              </span>
             </button>
           );
         })}

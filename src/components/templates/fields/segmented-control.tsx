@@ -15,7 +15,7 @@ export function SegmentedControl({ field, value, onChange }: SelectControlProps)
         className="w-full"
       >
         {field.options.map((option) => (
-          <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 shrink text-xs">
+          <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 shrink border-foreground text-xs font-semibold data-[state=on]:bg-foreground data-[state=on]:text-background">
             {option.label}
           </ToggleGroupItem>
         ))}

@@ -1,21 +1,22 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-import { HERO_BUTTON_CLASSES } from "@/constants/landing/hero";
-import { SAFARI_SCHEME_PREFIX } from "@/constants/landing/sections";
+import { SAFARI_SCHEME_PREFIX } from "@/constants/landing/environment";
+import { SHEET_BUTTON_CLASSES } from "@/constants/landing/sheet";
 import { useLandingEnvironment } from "@/hooks/landing/use-landing-environment";
 import { ctaLabel, isInAppBrowser } from "@/lib/landing/environment";
 import { cn } from "@/lib/utils";
-import type { PrimaryCtaProps } from "@/types/landing/hero";
+import type { PrimaryCtaProps } from "@/types/landing/sheet";
 
 export function PrimaryCta({ href, className, onCopied }: PrimaryCtaProps) {
   const environment = useLandingEnvironment();
-  const classes = cn(HERO_BUTTON_CLASSES.primary, className);
+  const classes = cn(SHEET_BUTTON_CLASSES.primary, className);
   const content = (
     <>
-      <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-lp-signal" />
-      <span className={HERO_BUTTON_CLASSES.label}>{ctaLabel(environment)}</span>
+      {ctaLabel(environment)}
+      <ArrowRight aria-hidden="true" className="size-4" strokeWidth={2.5} />
     </>
   );
 

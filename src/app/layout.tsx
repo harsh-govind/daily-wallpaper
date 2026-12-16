@@ -1,20 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono } from "next/font/google";
 
 import { AppProvider } from "@/components/providers/app-provider";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Toaster } from "@/components/ui/sonner";
+import { APP_FONT_CLASSES } from "@/constants/app/fonts";
 import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE, BRAND_COLORS } from "@/constants/app/site";
 import { THEME_INIT_SCRIPT } from "@/constants/theme/theme";
 import { siteUrl } from "@/lib/app/site-url";
 import type { RootLayoutProps } from "@/types/components/common";
 
 import "./globals.css";
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: siteUrl(),
@@ -27,8 +22,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: BRAND_COLORS.background },
+    { media: "(prefers-color-scheme: light)", color: BRAND_COLORS.paper },
+    { media: "(prefers-color-scheme: dark)", color: BRAND_COLORS.ink },
   ],
 };
 
@@ -36,7 +31,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
-      className={`${geistMono.variable} h-full antialiased`}
+      className={`${APP_FONT_CLASSES} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -45,12 +40,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body className="min-h-full flex flex-col">
         <a
           href="#main-content"
-          className="sr-only z-50 rounded-md bg-foreground px-3 py-2 text-sm text-background focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-50 bg-foreground px-3 py-2 text-sm text-background focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Skip to content
         </a>
         <AppProvider>{children}</AppProvider>
-        <ThemeToggle />
+        <ThemeToggle floating />
         <Toaster position="bottom-center" />
       </body>
     </html>

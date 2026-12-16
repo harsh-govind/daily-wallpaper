@@ -14,7 +14,7 @@ export type GoogleLoginButtonProps = {
   label?: string;
   returnHere?: boolean;
   size?: "sm" | "default" | "lg";
-  variant?: "default" | "outline" | "ghost";
+  variant?: "default" | "signal" | "outline" | "ghost";
   className?: string;
 };
 
@@ -27,11 +27,30 @@ export type SiteFooterProps = {
   children?: ReactNode;
 };
 
+export type PageShellProps = WithChildren & {
+  className?: string;
+};
+
+export type TodayStamp = {
+  date: string;
+  day: string;
+};
+
+export type ThemeToggleProps = {
+  floating?: boolean;
+};
+
 export type StatusPageProps = {
   code: string;
+  numeral?: string;
   title: string;
   description: string;
   action?: ReactNode;
+};
+
+export type StatTileProps = {
+  value: string;
+  label: string;
 };
 
 export type ErrorPageProps = {
