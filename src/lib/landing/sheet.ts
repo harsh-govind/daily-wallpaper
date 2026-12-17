@@ -1,4 +1,4 @@
-import { SHEET_LOCALE, SHEET_STACK_TIMELINE, SHEET_TEMPLATES_COPY } from "@/constants/landing/sheet";
+import { SHEET_LOCALE, SHEET_STACK_PIN_RATIO, SHEET_STACK_TIMELINE, SHEET_TEMPLATES_COPY } from "@/constants/landing/sheet";
 import { dailyThumbnailPath, templatePath } from "@/lib/app/routes";
 import { templateNeeds } from "@/lib/landing/sections";
 import { daysInYear } from "@/lib/landing/today";
@@ -77,5 +77,5 @@ export function stackScope(count: number) {
 }
 
 export function stickyTop(viewportHeight: number, height: number) {
-  return Math.min(0, Math.round(viewportHeight - height));
+  return Math.min(0, Math.round(viewportHeight * SHEET_STACK_PIN_RATIO - height));
 }

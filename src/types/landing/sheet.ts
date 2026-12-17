@@ -10,7 +10,6 @@ export type SheetNavItem = {
 export type SheetStat = {
   value: string;
   title: string;
-  body: string;
   signal?: boolean;
 };
 
@@ -57,10 +56,6 @@ export type SheetPhoneProps = {
 
 export type SheetTemplatesProps = {
   todayKey: string;
-};
-
-export type SheetSetupProps = {
-  installUrl: string;
 };
 
 export type SheetCardsInput = {

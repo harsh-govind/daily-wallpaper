@@ -101,10 +101,10 @@ describe("sheet cards", () => {
 });
 
 describe("sheet stack", () => {
-  it("pins short sheets at the top and tall sheets at their bottom edge", () => {
-    expect(stickyTop(900, 600)).toBe(0);
-    expect(stickyTop(900, 900)).toBe(0);
-    expect(stickyTop(900, 2100)).toBe(-1200);
+  it("pins each sheet with its bottom edge at 60% of the screen", () => {
+    expect(stickyTop(900, 400)).toBe(0);
+    expect(stickyTop(900, 540)).toBe(0);
+    expect(stickyTop(900, 2100)).toBe(-1560);
   });
 
   it("names one scroll timeline per sheet", () => {

@@ -9,7 +9,6 @@ export type VisitorToday = {
 
 export type LandingPageProps = {
   todayKey: string;
-  installUrl: string;
   environment: LandingEnvironment;
 };
 

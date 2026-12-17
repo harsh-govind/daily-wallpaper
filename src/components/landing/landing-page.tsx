@@ -15,7 +15,7 @@ import { stackScope, sheetSheets } from "@/lib/landing/sheet";
 import type { LandingPageProps } from "@/types/landing/page";
 import type { StackStyle } from "@/types/landing/sheet";
 
-export function LandingPage({ todayKey, installUrl, environment }: LandingPageProps) {
+export function LandingPage({ todayKey, environment }: LandingPageProps) {
   const sheets = sheetSheets(todayKey);
 
   return (
@@ -35,7 +35,7 @@ export function LandingPage({ todayKey, installUrl, environment }: LandingPagePr
             <SheetTear sheets={sheets} />
           </StackSheet>
           <StackSheet index={2}>
-            <SheetHow installUrl={installUrl} />
+            <SheetHow />
           </StackSheet>
           <StackSheet index={3}>
             <SheetTemplates todayKey={todayKey} />

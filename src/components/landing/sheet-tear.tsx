@@ -50,14 +50,6 @@ export function SheetTear({ sheets }: SheetDayProps) {
               {SHEET_TEAR_COPY.current}
             </span>
           </div>
-          <div className="flex max-w-full flex-col gap-1 lg:items-end">
-            <code className="bg-foreground px-3 py-2 font-mono text-[13px] [overflow-wrap:anywhere] text-background">
-              {SHEET_TEAR_COPY.curl}
-            </code>
-            <span className="text-sm text-muted-foreground italic">
-              {SHEET_TEAR_COPY.whole}
-            </span>
-          </div>
         </div>
       </div>
     </section>

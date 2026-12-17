@@ -303,7 +303,7 @@
 
 @keyframes stack-shade {
   to {
-    opacity: 0.4;
+    opacity: 0.42;
   }
 }
 
@@ -332,7 +332,7 @@
         animation-fill-mode: both;
         animation-duration: auto;
         animation-timeline: var(--stack-next);
-        animation-range: entry 0% entry 100%;
+        animation-range: cover 40vh cover 100vh;
       }
 
       .stack-sheet-body {

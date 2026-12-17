@@ -26,9 +26,7 @@ export function SheetWhy() {
           <h2 id={titleId} className={cn(SHEET_SECTION_TITLE_CLASS, "mt-3")}>
             {SHEET_WHY_COPY.title}
           </h2>
-          <p className="mt-4 max-w-[22em] text-[17px] leading-normal text-pretty text-muted-foreground">
-            {SHEET_WHY_COPY.body}
-          </p>
+
           <p className="mt-6 bg-foreground px-4 py-3.5 font-mono text-sm font-semibold [overflow-wrap:anywhere] text-background">
             {SHEET_WHY_COPY.urlBase}
             <span className="text-signal">{SHEET_WHY_COPY.urlId}</span>
@@ -42,8 +40,7 @@ export function SheetWhy() {
               className="sheet-rise flex flex-col border-t-2 border-foreground pt-3.5 pb-10"
             >
               <dt className="order-2 mt-4 text-[17px] leading-snug">
-                <strong>{stat.title}</strong>{" "}
-                <span className="text-muted-foreground">{stat.body}</span>
+                <strong>{stat.title}</strong>
               </dt>
               <dd
                 className={cn(

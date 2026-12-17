@@ -12,9 +12,8 @@ import {
   SHEET_TEMPLATES_COPY,
 } from "@/constants/landing/sheet";
 import { TEMPLATE_DEFINITIONS } from "@/constants/templates/registry";
-import { templatePath } from "@/lib/app/routes";
 import { findIphoneModel } from "@/lib/devices/iphone";
-import { indexNumber, sheetCards } from "@/lib/landing/sheet";
+import { sheetCards } from "@/lib/landing/sheet";
 import { cn } from "@/lib/utils";
 import type { SheetTemplatesProps } from "@/types/landing/sheet";
 
@@ -49,7 +48,7 @@ export function SheetTemplates({ todayKey }: SheetTemplatesProps) {
           </h2>
         </div>
         <p className="sheet-rise text-[17px] leading-normal text-pretty text-muted-foreground [--rise:1] lg:col-span-4 lg:col-start-9">
-          {SHEET_TEMPLATES_COPY.lead(cards.length)}
+          {SHEET_TEMPLATES_COPY.lead}
         </p>
       </div>
 
@@ -79,9 +78,7 @@ export function SheetTemplates({ todayKey }: SheetTemplatesProps) {
                   <strong className="text-base font-bold pointer-fine:group-hover:text-signal">
                     {card.name}
                   </strong>
-                  <span className="text-[13px] text-muted-foreground tabular-nums">
-                    {SHEET_TEMPLATES_COPY.spec(device.pxWidth, device.pxHeight)}
-                  </span>
+
                   <span className="text-[13px] text-muted-foreground">
                     {card.needs}
                   </span>
@@ -92,10 +89,7 @@ export function SheetTemplates({ todayKey }: SheetTemplatesProps) {
         ))}
       </ul>
 
-      <div className="mt-18 flex flex-wrap justify-between gap-3 border-t-2 border-foreground pt-3">
-        <span className={SHEET_LABEL_CLASS}>
-          {SHEET_TEMPLATES_COPY.indexLabel(count)}
-        </span>
+      <div className="mt-14 border-t-2 border-foreground pt-3 text-right">
         <Link
           href={SHEET_LINKS.templates}
           className={cn(
@@ -103,36 +97,9 @@ export function SheetTemplates({ todayKey }: SheetTemplatesProps) {
             focus,
           )}
         >
-          {SHEET_TEMPLATES_COPY.open}
+          {SHEET_TEMPLATES_COPY.open(count)}
         </Link>
       </div>
-      <ol
-        role="list"
-        className="mt-1 grid grid-cols-2 gap-x-3 sm:gap-x-5 lg:grid-cols-4"
-      >
-        {TEMPLATE_DEFINITIONS.map((template, index) => (
-          <li
-            key={template.slug}
-            className="sheet-rise border-b border-border"
-            style={{ "--rise": index % 4 } as CSSProperties}
-          >
-            <Link
-              href={templatePath(template.slug)}
-              className={cn(
-                "flex items-baseline gap-3.5 py-2.5 pointer-fine:hover:text-signal",
-                focus,
-              )}
-            >
-              <span className="w-5 text-xs font-bold text-muted-foreground tabular-nums">
-                {indexNumber(index)}
-              </span>
-              <span className="text-[17px] font-semibold tracking-[-0.01em]">
-                {template.name}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }
