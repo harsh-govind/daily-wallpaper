@@ -7,6 +7,10 @@ export function templatePath(slug: string) {
   return `${ROUTES.templates}/${slug}`;
 }
 
+export function guidePath(slug: string) {
+  return `${ROUTES.guide}/${slug}`;
+}
+
 export function templateImagePath(slug: string, params?: URLSearchParams) {
   const path = `${API_ROUTES.templatesBase}/${slug}/${API_ROUTES.templateVersion}`;
   return params && params.size ? `${path}?${params}` : path;

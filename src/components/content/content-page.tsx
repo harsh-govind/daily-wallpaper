@@ -3,7 +3,7 @@ import { CONTENT_COPY, LABEL_CLASS, NUMERAL_CLASS } from "@/constants/app/shell"
 import { cn } from "@/lib/utils";
 import type { ContentPageProps } from "@/types/components/content";
 
-export function ContentPage({ document }: ContentPageProps) {
+export function ContentPage({ document, children }: ContentPageProps) {
   return (
     <PageShell>
       <header className="grid grid-cols-1 gap-6 pt-14 pb-16 md:grid-cols-12 md:gap-5 md:pt-20 md:pb-24">
@@ -62,6 +62,7 @@ export function ContentPage({ document }: ContentPageProps) {
             </div>
           </section>
         ))}
+        {children}
       </div>
     </PageShell>
   );

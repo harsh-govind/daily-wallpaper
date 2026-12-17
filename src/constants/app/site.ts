@@ -3,7 +3,10 @@ export const APP_NAME = "Daily Wallpaper";
 export const APP_TAGLINE = "Lock screen wallpapers that update themselves.";
 
 export const APP_DESCRIPTION =
-  "Living iPhone lock screen wallpapers: life calendars, year progress, GitHub streaks, moon phases and more. Customize one, copy its link, and a Shortcut refreshes it every day.";
+  "Free iPhone lock screen wallpapers that update themselves: life calendar, year progress, countdowns, moon phases, GitHub streaks and more, refreshed daily by a Shortcut.";
+
+/** The homepage title, written for search: what it is, for which phone, and that it's free. */
+export const HOME_TITLE = `${APP_NAME}: Free iPhone Lock Screen Wallpapers That Update Daily`;
 
 export const SITE_DOMAIN = "dailywallpaper.xyz";
 
@@ -22,6 +25,9 @@ export const BRAND_COLORS = {
   signal: "#d90a00",
 } as const;
 
+export const TEMPLATES_DESCRIPTION =
+  "26 free iPhone lock screen wallpapers that redraw every day: life calendar, year in dots, countdown, moon phases, GitHub contributions, weather and more.";
+
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
 export const APPLE_ICON_SIZE = { width: 180, height: 180 } as const;
@@ -29,7 +35,7 @@ export const APPLE_ICON_SIZE = { width: 180, height: 180 } as const;
 export const BRAND_MARK_GRID = { columns: 4, rows: 4, filled: 10 } as const;
 
 export const PAGE_TITLES = {
-  templates: "Templates",
+  templates: "Lock Screen Wallpaper Templates for iPhone",
   wallpapers: "My wallpapers",
   editWallpaper: "Edit wallpaper",
   settings: "Settings",
