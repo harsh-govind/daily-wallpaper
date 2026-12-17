@@ -1,3 +1,5 @@
+import type { CSSProperties, ReactNode } from "react";
+
 import type { TemplateDefinition } from "@/types/templates/definition";
 
 export type SheetNavItem = {
@@ -72,3 +74,12 @@ export type PrimaryCtaProps = {
   className?: string;
   onCopied?: () => void;
 };
+
+export type StackSheetProps = {
+  index: number;
+  last?: boolean;
+  className?: string;
+  children: ReactNode;
+};
+
+export type StackStyle = CSSProperties & Record<`--${string}`, string | number>;

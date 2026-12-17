@@ -6,11 +6,14 @@ import { SheetHow } from "@/components/landing/sheet-how";
 import { SheetTear } from "@/components/landing/sheet-tear";
 import { SheetTemplates } from "@/components/landing/sheet-templates";
 import { SheetWhy } from "@/components/landing/sheet-why";
+import { StackSheet } from "@/components/landing/stack-sheet";
 import { TimeZoneSync } from "@/components/landing/time-zone-sync";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { SHEET_STACK_COUNT } from "@/constants/landing/sheet";
 import { LandingEnvironmentProvider } from "@/contexts/landing/landing-environment-context";
-import { sheetSheets } from "@/lib/landing/sheet";
+import { stackScope, sheetSheets } from "@/lib/landing/sheet";
 import type { LandingPageProps } from "@/types/landing/page";
+import type { StackStyle } from "@/types/landing/sheet";
 
 export function LandingPage({ todayKey, installUrl, environment }: LandingPageProps) {
   const sheets = sheetSheets(todayKey);
@@ -20,14 +23,32 @@ export function LandingPage({ todayKey, installUrl, environment }: LandingPagePr
       <TimeZoneSync todayKey={todayKey} />
       <LandingEnvironmentProvider initial={environment}>
         <SheetHeader today={sheets.today} />
-        <main id="main-content" className="flex flex-1 flex-col">
-          <SheetHero sheets={sheets} />
-          <SheetTear sheets={sheets} />
-          <SheetHow installUrl={installUrl} />
-          <SheetTemplates todayKey={todayKey} />
-          <SheetWhy />
-          <PlainAnswers />
-          <SheetClosing sheets={sheets} />
+        <main
+          id="main-content"
+          style={{ "--stack-scope": stackScope(SHEET_STACK_COUNT) } as StackStyle}
+          className="sheet-stack flex flex-1 flex-col"
+        >
+          <StackSheet index={0}>
+            <SheetHero sheets={sheets} />
+          </StackSheet>
+          <StackSheet index={1}>
+            <SheetTear sheets={sheets} />
+          </StackSheet>
+          <StackSheet index={2}>
+            <SheetHow installUrl={installUrl} />
+          </StackSheet>
+          <StackSheet index={3}>
+            <SheetTemplates todayKey={todayKey} />
+          </StackSheet>
+          <StackSheet index={4}>
+            <SheetWhy />
+          </StackSheet>
+          <StackSheet index={5}>
+            <PlainAnswers />
+          </StackSheet>
+          <StackSheet index={6} last>
+            <SheetClosing sheets={sheets} />
+          </StackSheet>
         </main>
         <SiteFooter className="max-w-[1360px] px-[clamp(18px,3.5vw,40px)]" />
       </LandingEnvironmentProvider>

@@ -3,7 +3,17 @@ import { describe, expect, it } from "vitest";
 import { SHEET_FEATURED_SLUGS } from "@/constants/landing/sheet";
 import { TEMPLATE_DEFINITIONS } from "@/constants/templates/registry";
 import { needsPhrase, templateNeeds } from "@/lib/landing/sections";
-import { formatPercent, indexNumber, sheetCards, sheetDay, sheetSheets, stepSentence } from "@/lib/landing/sheet";
+import {
+  formatPercent,
+  indexNumber,
+  sheetCards,
+  sheetDay,
+  sheetSheets,
+  stackScope,
+  stackTimeline,
+  stepSentence,
+  stickyTop,
+} from "@/lib/landing/sheet";
 import { findTemplateDefinition } from "@/lib/templates/registry";
 
 function needsFor(slug: string) {
@@ -87,5 +97,18 @@ describe("sheet cards", () => {
     expect(indexNumber(0)).toBe("01");
     expect(indexNumber(25)).toBe("26");
     expect(stepSentence([" One. ", "", "Two."])).toBe("One. Two.");
+  });
+});
+
+describe("sheet stack", () => {
+  it("pins short sheets at the top and tall sheets at their bottom edge", () => {
+    expect(stickyTop(900, 600)).toBe(0);
+    expect(stickyTop(900, 900)).toBe(0);
+    expect(stickyTop(900, 2100)).toBe(-1200);
+  });
+
+  it("names one scroll timeline per sheet", () => {
+    expect(stackTimeline(2)).toBe("--sheet-stack-2");
+    expect(stackScope(3)).toBe("--sheet-stack-0, --sheet-stack-1, --sheet-stack-2");
   });
 });

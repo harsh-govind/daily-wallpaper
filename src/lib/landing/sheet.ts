@@ -1,4 +1,4 @@
-import { SHEET_LOCALE, SHEET_TEMPLATES_COPY } from "@/constants/landing/sheet";
+import { SHEET_LOCALE, SHEET_STACK_TIMELINE, SHEET_TEMPLATES_COPY } from "@/constants/landing/sheet";
 import { dailyThumbnailPath, templatePath } from "@/lib/app/routes";
 import { templateNeeds } from "@/lib/landing/sections";
 import { daysInYear } from "@/lib/landing/today";
@@ -66,4 +66,16 @@ export function indexNumber(index: number) {
 
 export function stepSentence(sentences: readonly string[]) {
   return sentences.map((sentence) => sentence.trim()).filter(Boolean).join(" ");
+}
+
+export function stackTimeline(index: number) {
+  return `${SHEET_STACK_TIMELINE}-${index}`;
+}
+
+export function stackScope(count: number) {
+  return Array.from({ length: count }, (_, index) => stackTimeline(index)).join(", ");
+}
+
+export function stickyTop(viewportHeight: number, height: number) {
+  return Math.min(0, Math.round(viewportHeight - height));
 }

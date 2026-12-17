@@ -104,7 +104,7 @@ export function TemplateStudio({ slug, saved, preferences, setup }: TemplateStud
             <div className="flex min-w-0 items-baseline gap-4 lg:col-span-7">
               <span
                 aria-hidden
-                className="text-[clamp(56px,7vw,104px)] leading-[0.76] font-black tracking-[-0.075em]"
+                className="text-[clamp(56px,7vw,104px)] leading-[0.76] font-black tracking-[-0.045em]"
               >
                 {templateNumber(studio.definition)}
                 <SignalStop />

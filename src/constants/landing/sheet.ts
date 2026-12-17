@@ -61,8 +61,7 @@ export const SHEET_HERO_COPY = {
   yearEnd: "31 Dec",
   behind: (percent: string, year: number) => `${percent}% of ${year} is behind you`,
   phoneLabel: (date: string) => `iPhone lock screen showing the Month Calendar wallpaper for ${date}`,
-  ghostLabel: (day: number) => `Yesterday, sheet ${day}`,
-  caption: "Fig. Month Calendar, as it looked at 06:00 today",
+  caption: (day: number) => `Fig. Month Calendar at 06:00 today, over yesterday’s sheet ${day}`,
 } as const;
 
 export const SHEET_TEAR_COPY = {
@@ -152,7 +151,7 @@ export const SHEET_LINKS = {
 
 export const SHEET_LABEL_CLASS = "text-xs font-semibold tracking-[0.12em] uppercase text-muted-foreground";
 
-export const SHEET_NUMERAL_CLASS = "font-black tracking-[-0.075em] leading-[0.76]";
+export const SHEET_NUMERAL_CLASS = "font-black tracking-[-0.045em] leading-[0.76]";
 
 export const SHEET_SECTION_TITLE_CLASS =
   "text-[clamp(32px,3.4vw,44px)] leading-none font-extrabold tracking-[-0.04em] text-balance";
@@ -166,3 +165,7 @@ export const SHEET_BUTTON_CLASSES = {
     "inline-flex items-center gap-2.5 border-2 border-foreground px-6 py-4 text-[17px] font-bold text-foreground transition-transform duration-150 outline-offset-4 focus-visible:outline-2 focus-visible:outline-foreground pointer-fine:hover:-translate-y-0.5",
   link: "underline decoration-1 underline-offset-[3px] outline-offset-4 focus-visible:outline-2 focus-visible:outline-foreground pointer-fine:hover:text-signal",
 } as const;
+
+export const SHEET_STACK_TIMELINE = "--sheet-stack";
+
+export const SHEET_STACK_COUNT = 7;

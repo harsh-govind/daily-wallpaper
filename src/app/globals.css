@@ -176,3 +176,172 @@
     scroll-behavior: auto !important;
   }
 }
+
+@keyframes sheet-enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes sheet-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes sheet-rise {
+  from {
+    opacity: 0;
+    transform: translateY(64px);
+  }
+}
+
+@keyframes sheet-lift {
+  to {
+    opacity: 0.15;
+    transform: translateY(-18%) rotate(-4deg);
+  }
+}
+
+@keyframes sheet-drift {
+  to {
+    transform: translate(-12%, 4%) rotate(-6deg);
+  }
+}
+
+@keyframes sheet-float {
+  to {
+    transform: translateY(-10%);
+  }
+}
+
+@keyframes sheet-surface {
+  from {
+    transform: translateY(45%);
+  }
+}
+
+@keyframes sheet-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateY(20%);
+  }
+}
+
+@layer components {
+  .sheet-fill {
+    transform-origin: left;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet-enter {
+      animation: sheet-enter 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+      animation-delay: calc(var(--enter, 0) * 90ms);
+    }
+
+    .sheet-fill {
+      animation: sheet-fill 1.6s cubic-bezier(0.65, 0, 0.2, 1) 0.4s both;
+    }
+
+    @supports (animation-timeline: view()) {
+      .sheet-rise,
+      .sheet-grow,
+      .sheet-surface {
+        animation-timing-function: cubic-bezier(0.2, 0.7, 0.1, 1);
+        animation-fill-mode: both;
+        animation-duration: auto;
+        animation-timeline: view();
+      }
+
+      .sheet-rise {
+        animation-name: sheet-rise;
+        animation-range: entry calc(var(--rise, 0) * 6%) entry calc(80% + var(--rise, 0) * 6%);
+      }
+
+      .sheet-grow {
+        animation-name: sheet-grow;
+        animation-range: entry 10% cover 35%;
+      }
+
+      .sheet-surface {
+        animation-name: sheet-surface;
+        animation-range: entry 0% cover 50%;
+      }
+
+      .sheet-lift,
+      .sheet-drift,
+      .sheet-float {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-duration: auto;
+        animation-timeline: scroll(root);
+        animation-range: 0 90vh;
+      }
+
+      .sheet-lift {
+        animation-name: sheet-lift;
+        transform-origin: left bottom;
+      }
+
+      .sheet-drift {
+        animation-name: sheet-drift;
+      }
+
+      .sheet-float {
+        animation-name: sheet-float;
+      }
+    }
+  }
+}
+
+@keyframes stack-recede {
+  to {
+    transform: scale(0.94);
+  }
+}
+
+@keyframes stack-shade {
+  to {
+    opacity: 0.4;
+  }
+}
+
+@layer components {
+  .sheet-stack {
+    timeline-scope: var(--stack-scope);
+  }
+
+  .stack-sheet {
+    view-timeline-name: var(--stack-self);
+  }
+
+  .stack-sheet-body {
+    transform-origin: 50% 100%;
+  }
+
+  .stack-sheet-shade {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .stack-sheet-body,
+      .stack-sheet-shade {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-duration: auto;
+        animation-timeline: var(--stack-next);
+        animation-range: entry 0% entry 100%;
+      }
+
+      .stack-sheet-body {
+        animation-name: stack-recede;
+      }
+
+      .stack-sheet-shade {
+        animation-name: stack-shade;
+      }
+    }
+  }
+}

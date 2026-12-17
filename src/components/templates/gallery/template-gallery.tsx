@@ -35,7 +35,7 @@ export function TemplateGallery() {
             </div>
             <p
               aria-hidden
-              className="mt-6 -ml-[0.06em] text-[clamp(160px,26vw,380px)] leading-[0.76] font-black tracking-[-0.075em]"
+              className="mt-6 -ml-[0.06em] text-[clamp(160px,26vw,380px)] leading-[0.76] font-black tracking-[-0.045em]"
             >
               {TEMPLATE_DEFINITIONS.length}
               <SignalStop />

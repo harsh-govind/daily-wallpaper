@@ -4,7 +4,7 @@ export const PAGE_CONTAINER_CLASS = "mx-auto flex w-full max-w-[1360px] flex-col
 
 export const LABEL_CLASS = "text-xs font-semibold tracking-[0.12em] uppercase";
 
-export const NUMERAL_CLASS = "font-black tracking-[-0.075em] leading-[0.76]";
+export const NUMERAL_CLASS = "font-black tracking-[-0.045em] leading-[0.76]";
 
 export const HEADER_NAV = [
   { href: ROUTES.templates, label: "Templates", authOnly: false },
