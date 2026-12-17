@@ -61,13 +61,13 @@ export const LIBRARY_COPY = {
   countLabel: (count: number) => (count === 1 ? "wallpaper saved" : "wallpapers saved"),
   title: "Your sheets, refreshed every day.",
   intro:
-    "Each saved wallpaper has a permanent link. Edit it anytime and your Shortcut picks up the change the next time it runs.",
+    "Your iPhone shows one of these, the one marked On your iPhone. Switch with Use on my iPhone, or edit it anytime. The shortcut picks up the change the next time it runs.",
   guide: "Setup guide",
   refresh: "Refresh",
   create: "New wallpaper",
   emptyTitle: "No saved wallpapers yet",
   emptyBody:
-    "Pick a template, make it yours and sign in with Google to save it. You get a permanent link your Shortcut fetches every day.",
+    "Pick a template, make it yours and sign in with Google to save it. Your personal iPhone link then serves it every day.",
   emptyCta: "Browse templates",
   refreshed: "Refreshed daily",
   neverFetched: "Never fetched",
@@ -82,6 +82,8 @@ export const LIBRARY_COPY = {
   editAria: (name: string) => `Edit ${name}`,
   preview: (name: string) => `${name} preview`,
   more: "More actions",
+  onIphone: "On your iPhone",
+  useOnIphone: "Use on my iPhone",
   setup: "Set up on iPhone",
   setupAria: "Set up on iPhone with a QR code",
   rename: "Rename",
@@ -97,7 +99,7 @@ export const FETCH_LOG_COPY = {
   title: "Fetch log",
   total: (count: number) => `${count.toLocaleString("en-US")} total`,
   showing: (shown: number) => `, showing the last ${shown}`,
-  empty: "No fetches yet. Paste the link into your Shortcut to start.",
+  empty: "No fetches yet. Set up the shortcut on your iPhone to start.",
 } as const;
 
 export const RENAME_COPY = {

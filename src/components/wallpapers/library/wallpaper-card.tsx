@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, CopyPlus, History, Link2, MoreHorizontal, Pencil, QrCode, TextCursorInput, Trash2 } from "lucide-react";
+import { Check, Copy, CopyPlus, History, Link2, Loader2, MoreHorizontal, Pencil, QrCode, Smartphone, TextCursorInput, Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -35,12 +35,12 @@ import { SAVE_MESSAGES, WALLPAPER_TOASTS } from "@/constants/wallpapers/saved";
 import { savedImagePath, templateImagePath, wallpaperPath } from "@/lib/app/routes";
 import { findTemplateDefinition } from "@/lib/templates/registry";
 import { cn } from "@/lib/utils";
-import { duplicateWallpaper, regenerateWallpaperLink } from "@/lib/wallpapers/api-client";
+import { activateWallpaper, duplicateWallpaper, regenerateWallpaperLink } from "@/lib/wallpapers/api-client";
 import { formatRelativeTime, isSuccessStatus } from "@/lib/wallpapers/format";
 import { savedOptionsToParams } from "@/lib/wallpapers/options";
 import type { WallpaperCardProps } from "@/types/components/wallpapers";
 
-export function WallpaperCard({ wallpaper, setup, position, onDelete }: WallpaperCardProps) {
+export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: WallpaperCardProps) {
   const router = useRouter();
   const [copied, setCopied] = useState(false);
   const [logOpen, setLogOpen] = useState(false);
@@ -48,6 +48,7 @@ export function WallpaperCard({ wallpaper, setup, position, onDelete }: Wallpape
   const [regenerateOpen, setRegenerateOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
+  const [activating, setActivating] = useState(false);
   const template = findTemplateDefinition(wallpaper.templateSlug);
   const thumbnailParams = savedOptionsToParams(wallpaper.options, wallpaper.timeZone);
   thumbnailParams.set(TEMPLATE_QUERY_KEYS.size, "thumb");
@@ -67,6 +68,16 @@ export function WallpaperCard({ wallpaper, setup, position, onDelete }: Wallpape
     } catch (caught) {
       toast.error(caught instanceof Error ? caught.message : SAVE_MESSAGES.actionFailed);
     }
+  }
+
+  async function useOnIphone() {
+    setActivating(true);
+    await run(
+      () => activateWallpaper(wallpaper.id),
+      WALLPAPER_TOASTS.activated(wallpaper.name),
+      WALLPAPER_TOASTS.activatedDescription,
+    );
+    setActivating(false);
   }
 
   const templateName = template?.name ?? wallpaper.templateSlug;
@@ -160,6 +171,18 @@ export function WallpaperCard({ wallpaper, setup, position, onDelete }: Wallpape
           {LIBRARY_COPY.updated(formatRelativeTime(wallpaper.updatedAt))}
         </p>
 
+        {active ? (
+          <p className={cn(LABEL_CLASS, "flex h-7 items-center gap-2 border border-foreground px-2.5")}>
+            <span className="size-2 shrink-0 bg-signal" aria-hidden />
+            {LIBRARY_COPY.onIphone}
+          </p>
+        ) : (
+          <Button size="sm" variant="outline" onClick={useOnIphone} disabled={activating}>
+            {activating ? <Loader2 className="animate-spin" /> : <Smartphone />}
+            {LIBRARY_COPY.useOnIphone}
+          </Button>
+        )}
+
         <div className="flex gap-2">
           <Button size="sm" className="flex-1" onClick={copyLink}>
             {copied ? <Check /> : <Copy />}
@@ -180,7 +203,7 @@ export function WallpaperCard({ wallpaper, setup, position, onDelete }: Wallpape
       <FetchLogDialog wallpaper={wallpaper} open={logOpen} onOpenChange={setLogOpen} />
       <SetupWizardDialog
         name={wallpaper.name}
-        publicId={wallpaper.publicId}
+        wallpaperId={wallpaper.id}
         setup={setup}
         open={qrOpen}
         onOpenChange={setQrOpen}

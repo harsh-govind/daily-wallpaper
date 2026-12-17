@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: ROUTES.landing,
-      disallow: [ROUTES.wallpapers, ROUTES.settings, API_ROUTES.wallpapers, API_ROUTES.profile, API_ROUTES.savedImage],
+      disallow: [ROUTES.wallpapers, ROUTES.settings, API_ROUTES.wallpapers, API_ROUTES.profile, API_ROUTES.savedImage, API_ROUTES.deviceImage, ROUTES.iphoneLink],
     },
     sitemap: new URL("/sitemap.xml", siteUrl()).toString(),
   };

@@ -1,16 +1,18 @@
 import { after } from "next/server";
 
 import { SERVER_TIMING, TEMPLATE_QUERY_KEYS } from "@/constants/templates/shared/api";
-import { SAVED_ERRORS, SAVED_IMAGE_CACHE_CONTROL } from "@/constants/wallpapers/saved";
+import { DEVICE_ERRORS, SAVED_ERRORS, SAVED_IMAGE_CACHE_CONTROL } from "@/constants/wallpapers/saved";
 import { formatServerTiming } from "@/lib/app/server-timing";
 import { savedOptionsToParams } from "@/lib/wallpapers/options";
 import { todayInTimeZone } from "@/lib/utils/date";
 import { describeClient } from "@/lib/wallpapers/format";
+import { findDeviceWallpaper } from "@/services/shortcuts/device";
 import { createTemplateResponse } from "@/services/templates/handler";
 import { cacheRender, readCachedRender } from "@/services/wallpapers/render-cache";
 import { recordFetch } from "@/services/wallpapers/fetch-log";
 import { findWallpaperByPublicId } from "@/services/wallpapers/saved";
 import type { TemplateApiError } from "@/types/templates/studio";
+import type { SavedWallpaperRecord } from "@/types/wallpapers/saved";
 
 async function readError(response: Response) {
   if (response.ok) {
@@ -21,14 +23,7 @@ async function readError(response: Response) {
   return body?.error ?? response.statusText;
 }
 
-export async function createSavedWallpaperResponse(id: string, request: Request) {
-  const startedAt = Date.now();
-  const wallpaper = await findWallpaperByPublicId(id);
-
-  if (!wallpaper) {
-    return Response.json({ error: SAVED_ERRORS.notFound }, { status: 404 });
-  }
-
+async function renderSavedWallpaper(wallpaper: SavedWallpaperRecord, request: Request, startedAt: number) {
   const params = savedOptionsToParams(wallpaper.options, wallpaper.timeZone);
   const download = new URL(request.url).searchParams.get(TEMPLATE_QUERY_KEYS.download);
 
@@ -61,4 +56,26 @@ export async function createSavedWallpaperResponse(id: string, request: Request)
   headers.set(SERVER_TIMING.header, formatServerTiming(durationMs));
 
   return new Response(response.body, { status: response.status, headers });
+}
+
+export async function createSavedWallpaperResponse(publicId: string, request: Request) {
+  const startedAt = Date.now();
+  const wallpaper = await findWallpaperByPublicId(publicId);
+
+  if (!wallpaper) {
+    return Response.json({ error: SAVED_ERRORS.notFound }, { status: 404 });
+  }
+
+  return renderSavedWallpaper(wallpaper, request, startedAt);
+}
+
+export async function createDeviceWallpaperResponse(key: string, request: Request) {
+  const startedAt = Date.now();
+  const wallpaper = await findDeviceWallpaper(key);
+
+  if (!wallpaper) {
+    return Response.json({ error: DEVICE_ERRORS.notFound }, { status: 404 });
+  }
+
+  return renderSavedWallpaper(wallpaper, request, startedAt);
 }

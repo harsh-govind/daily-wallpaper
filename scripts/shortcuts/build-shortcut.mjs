@@ -6,13 +6,11 @@ import { join } from "node:path";
 
 const OUTPUT_DIR = "src/assets/shortcuts";
 const OUTPUT_FILE = "daily-wallpaper.shortcut";
-const LINK_FILE = "daily-wallpaper-link.txt";
 const ATTACHMENT_CHAR = "￼";
 const MIN_IMAGE_KB = "1";
+const LINK_QUESTION = "Paste your Daily Wallpaper link";
 
 const id = () => randomUUID().toUpperCase();
-
-const shortcutInput = { Value: { Type: "ExtensionInput" }, WFSerializationType: "WFTextTokenAttachment" };
 
 function output(uuid, name, aggrandizements) {
   const value = { Type: "ActionOutput", OutputUUID: uuid, OutputName: name };
@@ -37,10 +35,7 @@ function action(identifier, parameters) {
 }
 
 const ids = {
-  inputGroup: id(),
-  inputText: id(),
-  ifResult: id(),
-  linkText: id(),
+  link: id(),
   image: id(),
   poster: id(),
   sizeGroup: id(),
@@ -48,33 +43,9 @@ const ids = {
 };
 
 const actions = [
-  action("is.workflow.actions.conditional", {
-    GroupingIdentifier: ids.inputGroup,
-    WFControlFlowMode: 0,
-    WFCondition: 100,
-    WFInput: { Type: "Variable", Variable: shortcutInput },
-  }),
-  action("is.workflow.actions.detect.text", { WFInput: shortcutInput, CustomOutputName: "Link", UUID: ids.inputText }),
-  action("is.workflow.actions.documentpicker.save", {
-    WFInput: output(ids.inputText, "Link"),
-    WFAskWhereToSave: false,
-    WFSaveFileOverwrite: true,
-    WFFileDestinationPath: LINK_FILE,
-  }),
-  action("is.workflow.actions.conditional", { GroupingIdentifier: ids.inputGroup, WFControlFlowMode: 1 }),
-  action("is.workflow.actions.documentpicker.open", {
-    WFGetFilePath: LINK_FILE,
-    WFShowFilePicker: false,
-    WFFileErrorIfNotFound: true,
-  }),
-  action("is.workflow.actions.conditional", {
-    GroupingIdentifier: ids.inputGroup,
-    WFControlFlowMode: 2,
-    UUID: ids.ifResult,
-  }),
-  action("is.workflow.actions.detect.text", { WFInput: output(ids.ifResult, "If Result"), UUID: ids.linkText }),
+  action("is.workflow.actions.gettext", { WFTextActionText: "", CustomOutputName: "Link", UUID: ids.link }),
   action("is.workflow.actions.downloadurl", {
-    WFURL: textWithOutput(ids.linkText, "Text"),
+    WFURL: textWithOutput(ids.link, "Link"),
     WFHTTPMethod: "GET",
     CustomOutputName: "Wallpaper",
     UUID: ids.image,
@@ -115,12 +86,20 @@ const workflow = {
   WFWorkflowMinimumClientVersion: 1106,
   WFWorkflowMinimumClientVersionString: "1106",
   WFWorkflowIcon: { WFWorkflowIconStartColor: 4282601983, WFWorkflowIconGlyphNumber: 59511 },
-  WFWorkflowImportQuestions: [],
+  WFWorkflowImportQuestions: [
+    {
+      ActionIndex: 0,
+      Category: "Parameter",
+      ParameterKey: "WFTextActionText",
+      Text: LINK_QUESTION,
+      DefaultValue: "",
+    },
+  ],
   WFWorkflowTypes: [],
   WFQuickActionSurfaces: [],
-  WFWorkflowHasShortcutInputVariables: true,
+  WFWorkflowHasShortcutInputVariables: false,
   WFWorkflowHasOutputFallback: false,
-  WFWorkflowInputContentItemClasses: ["WFStringContentItem", "WFURLContentItem"],
+  WFWorkflowInputContentItemClasses: [],
   WFWorkflowOutputContentItemClasses: [],
   WFWorkflowActions: actions,
 };

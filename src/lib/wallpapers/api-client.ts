@@ -42,6 +42,10 @@ export function duplicateWallpaper(id: string) {
   return send(wallpaperActionPath(id, "duplicate"), "POST", {});
 }
 
+export function activateWallpaper(id: string) {
+  return send(wallpaperActionPath(id, "active"), "PUT", {});
+}
+
 export function regenerateWallpaperLink(id: string) {
   return send(wallpaperActionPath(id, "link"), "POST", {});
 }

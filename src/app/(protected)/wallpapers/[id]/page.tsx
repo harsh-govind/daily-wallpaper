@@ -7,6 +7,7 @@ import { PAGE_TITLES } from "@/constants/app/site";
 import { findTemplateDefinition } from "@/lib/templates/registry";
 import { shortcutSetupConfig } from "@/lib/shortcuts/config";
 import { getSessionUserId } from "@/services/auth/session";
+import { findDeviceLink } from "@/services/shortcuts/device";
 import { findOwnedWallpaper } from "@/services/wallpapers/saved";
 import type { WallpaperPageProps } from "@/types/components/wallpapers";
 
@@ -26,5 +27,5 @@ export default async function WallpaperPage({ params }: WallpaperPageProps) {
     notFound();
   }
 
-  return <TemplateStudioLoader key={wallpaper.id} slug={wallpaper.templateSlug} saved={wallpaper} setup={await shortcutSetupConfig()} />;
+  return <TemplateStudioLoader key={wallpaper.id} slug={wallpaper.templateSlug} saved={wallpaper} setup={await shortcutSetupConfig(await findDeviceLink(userId))} />;
 }

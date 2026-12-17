@@ -50,6 +50,14 @@ export function savedImagePath(id: string) {
   return `${API_ROUTES.savedImage}/${id}`;
 }
 
+export function deviceImagePath(key: string) {
+  return `${API_ROUTES.deviceImage}/${key}`;
+}
+
+export function iphoneLinkPath(key: string) {
+  return `${ROUTES.iphoneLink}/${key}`;
+}
+
 export function wallpaperActionPath(id: string, action: WallpaperAction) {
   return `${wallpaperApiPath(id)}/${action}`;
 }

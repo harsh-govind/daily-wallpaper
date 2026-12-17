@@ -1,6 +1,7 @@
 import { API_ROUTES } from "@/constants/app/routes";
 import { PROFILE_MESSAGES } from "@/constants/profile/profile";
 import type { ProfileResponse, ProfileUpdate, UserProfile } from "@/types/profile/profile";
+import type { DeviceLinkResponse } from "@/types/shortcuts/setup";
 
 export async function updateProfile(update: ProfileUpdate): Promise<UserProfile> {
   const response = await fetch(API_ROUTES.profile, {
@@ -23,4 +24,15 @@ export async function deleteAccount() {
   if (!response.ok) {
     throw new Error(PROFILE_MESSAGES.deleteFailed);
   }
+}
+
+export async function regenerateDeviceLink(): Promise<string> {
+  const response = await fetch(API_ROUTES.profileDeviceLink, { method: "POST" });
+  const payload: DeviceLinkResponse | null = await response.json().catch(() => null);
+
+  if (!response.ok || !payload?.deviceKey) {
+    throw new Error(payload?.error ?? PROFILE_MESSAGES.regenerateFailed);
+  }
+
+  return payload.deviceKey;
 }

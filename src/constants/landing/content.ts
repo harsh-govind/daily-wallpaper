@@ -13,7 +13,12 @@ export const LANDING_FAQ: LandingQuestion[] = [
   {
     question: "How does the wallpaper update by itself?",
     answer:
-      "iOS Shortcuts can run a daily automation that downloads an image from a URL and sets it as your lock screen. Your saved wallpaper’s link always returns today’s version.",
+      "iOS Shortcuts can run a daily automation that downloads an image from a URL and sets it as your lock screen. You paste your personal link once when you add the Shortcut, and it always returns today’s version of the wallpaper you picked.",
+  },
+  {
+    question: "How do I switch to another wallpaper?",
+    answer:
+      "Open My wallpapers and press Use on my iPhone on the one you want. Your personal link serves it from the next run. Nothing to reinstall on the phone.",
   },
   {
     question: "Why 06:00?",
@@ -37,11 +42,11 @@ export const LANDING_FAQ: LandingQuestion[] = [
   },
   {
     question: "What happens if I change a saved wallpaper?",
-    answer: "The link stays the same and starts serving the new version on the next fetch.",
+    answer: "Your link stays the same and starts serving the new version on the next fetch.",
   },
   {
     question: "Someone has my link. What do I do?",
     answer:
-      "Open the wallpaper’s menu in My wallpapers and choose Regenerate link. The old link stops working right away.",
+      "For your personal iPhone link, press Regenerate link in Settings, then add the Shortcut again with the new link. For a single wallpaper’s link, choose Regenerate link in its menu in My wallpapers. The old link stops working right away.",
   },
 ];

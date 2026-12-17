@@ -50,26 +50,26 @@ export function TemplateStudio({ slug, saved, preferences, setup }: TemplateStud
   }
 
   async function copyUrl() {
-    const publicId = await saver.ensureSaved();
+    const wallpaper = await saver.ensureSaved();
 
-    if (!publicId) {
+    if (!wallpaper) {
       throw new Error(saver.error ?? SAVE_MESSAGES.failed);
     }
 
-    return `${window.location.origin}${savedImagePath(publicId)}`;
+    return `${window.location.origin}${savedImagePath(wallpaper.publicId)}`;
   }
 
   async function setUpPhone() {
     setSettingUpPhone(true);
-    const publicId = await saver.ensureSaved();
+    const wallpaper = await saver.ensureSaved();
     setSettingUpPhone(false);
 
-    if (!publicId) {
+    if (!wallpaper) {
       toast.error(saver.error ?? SETUP_WIZARD.failed);
       return;
     }
 
-    setSetupId(publicId);
+    setSetupId(wallpaper.id);
     setSetupOpen(true);
   }
 
@@ -207,7 +207,7 @@ export function TemplateStudio({ slug, saved, preferences, setup }: TemplateStud
       </aside>
       <SetupWizardDialog
         name={saver.name}
-        publicId={setupId}
+        wallpaperId={setupId}
         setup={setup}
         open={setupOpen}
         onOpenChange={setSetupOpen}

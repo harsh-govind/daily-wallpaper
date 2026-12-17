@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { PageShell } from "@/components/layout/page-shell";
 import { DefaultsSection } from "@/components/settings/defaults-section";
+import { DeviceLinkSection } from "@/components/settings/device-link-section";
 import { LogoutButton } from "@/components/settings/logout-button";
 import { ProfileSection } from "@/components/settings/profile-section";
 import { SettingsSection } from "@/components/settings/settings-section";
@@ -30,7 +31,7 @@ import { formatMemberSince } from "@/lib/profile/format";
 import { cn } from "@/lib/utils";
 import type { SettingsProps } from "@/types/components/settings";
 
-export function Settings({ profile: initialProfile }: SettingsProps) {
+export function Settings({ profile: initialProfile, origin, deviceKey }: SettingsProps) {
   const { signOutUser } = useAuth();
   const [profile, setProfile] = useState(initialProfile);
   const [deleting, setDeleting] = useState(false);
@@ -72,6 +73,7 @@ export function Settings({ profile: initialProfile }: SettingsProps) {
         </dl>
       </header>
 
+      <DeviceLinkSection origin={origin} deviceKey={deviceKey} />
       <ProfileSection profile={profile} onSaved={setProfile} />
       <DefaultsSection profile={profile} onSaved={setProfile} />
 

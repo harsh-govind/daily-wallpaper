@@ -57,6 +57,10 @@ export type WallpaperRouteContext = {
   params: Promise<{ id: string }>;
 };
 
+export type DeviceRouteContext = {
+  params: Promise<{ key: string }>;
+};
+
 export type UseSaveWallpaperOptions = {
   slug: string;
   saved?: SavedWallpaperRecord;
@@ -72,4 +76,4 @@ export type CachedRender = {
   expiresAt: number;
 };
 
-export type WallpaperAction = "duplicate" | "link";
+export type WallpaperAction = "duplicate" | "link" | "active";

@@ -88,6 +88,11 @@ export async function createSavedWallpaper(userId: string, input: SavedWallpaper
   }
 
   const wallpaper = await prisma.savedWallpaper.create({ data: { ...input, userId } });
+  await prisma.user.updateMany({
+    where: { id: userId, activeWallpaperId: null },
+    data: { activeWallpaperId: wallpaper.id },
+  });
+
   return toSavedRecord(wallpaper);
 }
 

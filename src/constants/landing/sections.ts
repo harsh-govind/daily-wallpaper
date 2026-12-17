@@ -9,7 +9,7 @@ export const SETUP_PANEL_COPY = {
   title: "Set it up.",
   photoNote: "Your lock screen must be a Photo wallpaper.",
   qrTitle: "Get the Shortcut",
-  qrCaption: "Scan with your iPhone camera to get the Shortcut.",
+  qrCaption: "Scan with your iPhone camera to get the Shortcut. Have your personal link from Settings ready to paste.",
   iosLead: "On this iPhone, tap to start:",
   inAppTitle: "Open this page in Safari to set it up.",
   inAppBody:

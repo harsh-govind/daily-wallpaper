@@ -82,12 +82,12 @@ export const SHEET_HOW_COPY = {
     {
       mark: "1",
       title: "Pick a template",
-      body: "Give it what it needs, a birthday or a date or a GitHub name. Sign in with Google and save. You get a link.",
+      body: "Give it what it needs, a birthday or a date or a GitHub name. Sign in with Google and save. You get a personal link for your iPhone.",
     },
     {
       mark: "2",
       title: "Add the Shortcut",
-      body: "Scan the code on your iPhone. Apple Shortcuts opens the link and sets the image as your lock screen.",
+      body: "Scan the code on your iPhone, tap Add Shortcut and paste your link. Apple Shortcuts downloads the image and sets it as your lock screen.",
     },
     {
       mark: "06:00",
@@ -104,7 +104,8 @@ export const SHEET_SETUP_COPY = {
 } as const;
 
 export const SHEET_SETUP_NOTES: Partial<Record<SetupStep["id"], string>> = {
-  activate: "You get this code after you save a wallpaper.",
+  install: "Your personal link shows up in Settings after you sign in.",
+  use: "You get this step after you save a wallpaper.",
 };
 
 export const SHEET_TEMPLATES_COPY = {

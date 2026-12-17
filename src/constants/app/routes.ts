@@ -7,6 +7,7 @@ export const ROUTES = {
   privacy: "/privacy",
   terms: "/terms",
   share: "/share",
+  iphoneLink: "/iphone",
 } as const;
 
 export const API_ROUTES = {
@@ -15,7 +16,9 @@ export const API_ROUTES = {
   wallpapers: "/api/wallpapers",
   profile: "/api/profile",
   profileExport: "/api/profile/export",
+  profileDeviceLink: "/api/profile/device-link",
   savedImage: "/api/w",
+  deviceImage: "/api/d",
   shortcutFile: "/api/shortcut",
   projectStars: "/api/project/stars",
 } as const;

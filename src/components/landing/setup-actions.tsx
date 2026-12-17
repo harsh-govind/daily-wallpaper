@@ -44,7 +44,7 @@ function IosButtons({ installUrl, className }: SetupOptionProps) {
           className="inline-flex h-11 items-center gap-2 bg-foreground px-5 text-[15px] font-bold text-background transition-[background-color,scale] duration-120 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground pointer-fine:hover:bg-foreground/85"
         >
           <ExternalLink aria-hidden className="size-4" />
-          {SETUP_STEP_ACTIONS.install ?? SETUP_PANEL_COPY.qrTitle}
+          {SETUP_PANEL_COPY.qrTitle}
         </a>
         {SETUP_STEP_ACTIONS.automate ? (
           <a

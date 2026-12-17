@@ -25,15 +25,20 @@ export const SAVED_ERRORS = {
   optionsTooLarge: "These settings are too large to save.",
 } as const;
 
+export const DEVICE_ERRORS = {
+  notFound: "No saved wallpaper for this link.",
+} as const;
+
 export const SAVE_MESSAGES = {
   failed: "Couldn't save. Try again.",
   deleteFailed: "Couldn't delete. Try again.",
   regenerateTitle: "Regenerate link?",
   regenerateDescription:
-    "The current link stops working immediately. Paste the new link into your Shortcut to keep it updating.",
+    "This wallpaper's own link stops working immediately. Your personal iPhone link keeps working.",
   actionFailed: "Something went wrong. Try again.",
   deleteTitle: (name: string) => `Delete “${name}”?`,
-  deleteDescription: "Its link will stop working and any Shortcut using it will fail to update.",
+  deleteDescription:
+    "Its link stops working. If it's on your iPhone, your personal link switches to your most recently updated wallpaper.",
 } as const;
 
 export const WALLPAPER_TOASTS = {
@@ -42,14 +47,16 @@ export const WALLPAPER_TOASTS = {
   duplicated: "Duplicated",
   deleted: "Wallpaper deleted",
   linkRegenerated: "New link ready",
-  linkRegeneratedDescription: "Copy it again and paste it into your Shortcut.",
+  linkRegeneratedDescription: "Copy it again wherever you used the old one.",
+  activated: (name: string) => `${name} is on your iPhone`,
+  activatedDescription: "It shows up the next time the shortcut runs.",
 } as const;
 
 export const LINK_NOTES = {
   signedOut: "Sign in with Google to save this wallpaper and get a link that refreshes your lock screen every day.",
-  saved: "This link always serves your latest saved version. Every fetch shows up in My wallpapers.",
-  unsavedChanges: "Copy URL saves your changes first, so the link always matches the preview.",
-  unsaved: "Copy URL saves this wallpaper and copies its permanent link.",
+  saved: "Set up on iPhone puts this wallpaper on your personal link. Copy URL gives you this wallpaper's own link. Every fetch shows up in My wallpapers.",
+  unsavedChanges: "Both buttons save your changes first, so your iPhone always matches the preview.",
+  unsaved: "Set up on iPhone saves this wallpaper first. Copy URL saves it and copies its own link.",
 } as const;
 
 export const RENDER_CACHE = {

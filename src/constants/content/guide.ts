@@ -7,23 +7,24 @@ export const SHORTCUT_GUIDE: ContentDocument = {
     "Use a Shortcuts automation so your iPhone fetches a fresh wallpaper every day. It takes about two minutes, once.",
   sections: [
     {
-      title: "Fastest: scan a QR code",
+      title: "Fastest: the setup wizard",
       steps: [
-        "On your computer, press Set up on iPhone in the studio, or the QR button on a card in My wallpapers.",
-        "Scan the first code with your iPhone camera and tap Add Shortcut. Only needed once per iPhone.",
-        "Scan the second code. The shortcut remembers this wallpaper and sets it right away.",
-        `Scan the third code to create the daily automation: Time of Day, Daily, Run Immediately, Run Shortcut, ${SHORTCUT_NAME}.`,
+        "Save a wallpaper, then press Set up on iPhone in the studio, or the QR button on a card in My wallpapers.",
+        "Make sure your lock screen is a Photo wallpaper.",
+        `Scan the first code with your iPhone camera. The page it opens copies your personal link and opens Shortcuts. Tap Add Shortcut and paste the link when it asks. Only needed once per iPhone.`,
+        "Press Use this wallpaper, then scan the next code to run the shortcut once and see it right away.",
+        `Scan the last code to create the daily automation: Time of Day, 06:00, Daily, Run Immediately, Run Shortcut, ${SHORTCUT_NAME}.`,
         "On your iPhone already? The same steps show as buttons instead of codes.",
       ],
       paragraphs: [
-        "To switch wallpapers later, scan another code and tap Set wallpaper now. The automation keeps working with whichever one you set last.",
+        "Your personal link lives in Settings and stays the same. It always serves the wallpaper marked On your iPhone. To switch, press Use on my iPhone on any card in My wallpapers. Nothing to reinstall, and the shortcut never needs the Files app.",
       ],
     },
     {
       title: "Or by hand: 1. Get your link",
       steps: [
-        "Open a template, make it yours and press Copy URL. This saves the wallpaper and copies its permanent link.",
-        "Already saved? Open My wallpapers and press Copy link on the card.",
+        "To follow whatever you pick in My wallpapers, copy your personal link from Settings.",
+        "To pin one wallpaper, open it and press Copy URL, or press Copy link on its card in My wallpapers.",
       ],
     },
     {
@@ -51,7 +52,9 @@ export const SHORTCUT_GUIDE: ContentDocument = {
         "Nothing changed: open My wallpapers and check the fetch log. If there is no fetch, the automation didn't run. Make sure Run Immediately is on.",
         "Error in the fetch log: open the wallpaper and fix any missing field, like a GitHub username, then save.",
         "Wrong day near midnight: set your time zone in Settings and apply it to your saved wallpapers.",
-        "You regenerated the link: copy the new link and paste it into the Get Contents of URL action.",
+        `You regenerated your iPhone link in Settings: delete the ${SHORTCUT_NAME} shortcut, add it again and paste the new link.`,
+        "You regenerated a wallpaper's own link: copy the new link and paste it into the Get Contents of URL action.",
+        "Wrong wallpaper: open My wallpapers and press Use on my iPhone on the one you want.",
       ],
     },
     {

@@ -1,22 +1,29 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
 
+import { SetupStepActions } from "@/components/shortcuts/setup/setup-step-actions";
 import { SetupStepView } from "@/components/shortcuts/setup/setup-step-view";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { SETUP_STEPS, SETUP_WIZARD } from "@/constants/shortcuts/setup";
 import { shortcutSetupLinks } from "@/lib/shortcuts/links";
 import { cn } from "@/lib/utils";
+import { activateWallpaper } from "@/lib/wallpapers/api-client";
 import type { SetupWizardDialogProps } from "@/types/components/shortcuts";
 
-const ACTIVATE_STEP = SETUP_STEPS.findIndex((step) => step.id === "activate");
+const USE_STEP = SETUP_STEPS.findIndex((step) => step.id === "use");
 
-export function SetupWizardDialog({ name, publicId, setup, open, onOpenChange }: SetupWizardDialogProps) {
+export function SetupWizardDialog({ name, wallpaperId, setup, open, onOpenChange }: SetupWizardDialogProps) {
+  const router = useRouter();
   const [index, setIndex] = useState(0);
+  const [activatedId, setActivatedId] = useState<string | null>(null);
+  const [activating, setActivating] = useState(false);
   const step = SETUP_STEPS[index];
-  const links = publicId ? shortcutSetupLinks(setup, publicId) : null;
-  const href = links && "link" in step ? links[step.link] : null;
+  const links = setup.device ? shortcutSetupLinks(setup, setup.device.key) : null;
+  const active = Boolean(wallpaperId) && (activatedId === wallpaperId || setup.device?.activeWallpaperId === wallpaperId);
   const last = index === SETUP_STEPS.length - 1;
 
   function changeOpen(next: boolean) {
@@ -24,6 +31,24 @@ export function SetupWizardDialog({ name, publicId, setup, open, onOpenChange }:
       setIndex(0);
     }
     onOpenChange(next);
+  }
+
+  async function activate() {
+    if (!wallpaperId) {
+      return;
+    }
+
+    setActivating(true);
+
+    try {
+      await activateWallpaper(wallpaperId);
+      setActivatedId(wallpaperId);
+      router.refresh();
+    } catch (caught) {
+      toast.error(caught instanceof Error ? caught.message : SETUP_WIZARD.useFailed);
+    } finally {
+      setActivating(false);
+    }
   }
 
   return (
@@ -54,11 +79,21 @@ export function SetupWizardDialog({ name, publicId, setup, open, onOpenChange }:
           {SETUP_WIZARD.stepStatus(index + 1, SETUP_STEPS.length, step.title)}
         </p>
 
-        <SetupStepView step={step} href={href} />
+        <SetupStepView step={step}>
+          {links ? (
+            <SetupStepActions
+              step={step}
+              links={links}
+              active={active}
+              activating={activating}
+              onActivate={activate}
+            />
+          ) : null}
+        </SetupStepView>
 
-        {index < ACTIVATE_STEP ? (
-          <Button variant="link" size="sm" className="self-center text-muted-foreground" onClick={() => setIndex(ACTIVATE_STEP)}>
-            {SETUP_WIZARD.skipToActivate}
+        {index < USE_STEP ? (
+          <Button variant="link" size="sm" className="self-center text-muted-foreground" onClick={() => setIndex(USE_STEP)}>
+            {SETUP_WIZARD.skipToUse}
           </Button>
         ) : null}
 

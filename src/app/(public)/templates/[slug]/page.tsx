@@ -6,6 +6,7 @@ import { findTemplateDefinition } from "@/lib/templates/registry";
 import { getSessionUserId } from "@/services/auth/session";
 import { shortcutSetupConfig } from "@/lib/shortcuts/config";
 import { getUserPreferences } from "@/services/profile/profile";
+import { findDeviceLink } from "@/services/shortcuts/device";
 import type { TemplatePageProps } from "@/types/components/templates";
 
 export async function generateMetadata({ params }: TemplatePageProps): Promise<Metadata> {
@@ -22,7 +23,9 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
   }
 
   const userId = await getSessionUserId();
-  const preferences = userId ? await getUserPreferences(userId) : null;
+  const [preferences, device] = userId
+    ? await Promise.all([getUserPreferences(userId), findDeviceLink(userId)])
+    : [null, null];
 
-  return <TemplateStudioLoader slug={slug} preferences={preferences} setup={await shortcutSetupConfig()} />;
+  return <TemplateStudioLoader slug={slug} preferences={preferences} setup={await shortcutSetupConfig(device)} />;
 }
