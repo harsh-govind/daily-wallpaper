@@ -23,6 +23,7 @@ export const STUDIO_COPY = {
   templateLabel: "Template",
   previewLabel: "Preview",
   showOverlay: "Show lock screen overlay",
+  showDesktopOverlay: "Show menu bar and dock",
   rendering: "Rendering…",
   missing: (label: string) => `Fill in “${label}” to see your wallpaper`,
   presetsLabel: "Presets",

@@ -70,6 +70,7 @@ export const LIBRARY_COPY = {
     "Pick a template, make it yours and sign in with Google to save it. Your personal iPhone link then serves it every day.",
   emptyCta: "Browse templates",
   refreshed: "Refreshed daily",
+  desktop: "Desktop",
   neverFetched: "Never fetched",
   fetched: (relative: string) => `Fetched ${relative}`,
   updated: (relative: string) => `Updated ${relative}`,

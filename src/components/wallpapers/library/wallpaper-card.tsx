@@ -33,6 +33,7 @@ import { TEMPLATE_QUERY_KEYS } from "@/constants/templates/shared/api";
 import { COPY_FEEDBACK_MS } from "@/constants/templates/studio";
 import { SAVE_MESSAGES, WALLPAPER_TOASTS } from "@/constants/wallpapers/saved";
 import { savedImagePath, templateImagePath, wallpaperPath } from "@/lib/app/routes";
+import { deviceKindOf } from "@/lib/devices/screen";
 import { findTemplateDefinition } from "@/lib/templates/registry";
 import { cn } from "@/lib/utils";
 import { activateWallpaper, duplicateWallpaper, regenerateWallpaperLink } from "@/lib/wallpapers/api-client";
@@ -81,6 +82,7 @@ export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: 
   }
 
   const templateName = template?.name ?? wallpaper.templateSlug;
+  const onDesktop = deviceKindOf(wallpaper.options) === "desktop";
   const fetchState = !wallpaper.lastFetchedAt ? "never" : isSuccessStatus(wallpaper.lastStatus) ? "ok" : "failed";
 
   return (
@@ -96,7 +98,7 @@ export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: 
           fill
           unoptimized
           sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover object-top"
+          className={onDesktop ? "object-contain object-center" : "object-cover object-top"}
         />
       </Link>
 
@@ -106,7 +108,7 @@ export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: 
           <div className="min-w-0 flex-1">
             <h2 className="truncate text-base font-bold tracking-[-0.01em]">{wallpaper.name}</h2>
             <p className={cn(LABEL_CLASS, "mt-1 truncate text-muted-foreground")}>
-              {templateName} · {LIBRARY_COPY.refreshed}
+              {templateName} · {onDesktop ? `${LIBRARY_COPY.desktop} · ` : ""}{LIBRARY_COPY.refreshed}
             </p>
           </div>
           <DropdownMenu>

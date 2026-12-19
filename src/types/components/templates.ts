@@ -1,5 +1,7 @@
 import type { ShortcutSetupConfig } from "@/types/shortcuts/setup";
 import type { WithChildren } from "@/types/components/common";
+import type { DesktopModel } from "@/types/devices/desktop";
+import type { DeviceModel } from "@/types/devices/device";
 import type { IphoneModel } from "@/types/devices/iphone";
 import type {
   ColorField,
@@ -71,6 +73,18 @@ export type PhonePreviewProps = {
   loading: boolean;
   showOverlay: boolean;
   placeholder: string;
+};
+
+export type ScreenPreviewProps = Omit<PhonePreviewProps, "device"> & {
+  device: DeviceModel;
+};
+
+export type DesktopPreviewProps = Omit<PhonePreviewProps, "device" | "widgets"> & {
+  device: DesktopModel;
+};
+
+export type DesktopOverlayProps = {
+  device: DesktopModel;
 };
 
 export type LockScreenOverlayProps = {

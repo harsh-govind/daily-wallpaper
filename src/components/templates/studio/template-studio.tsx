@@ -6,7 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { FieldControl } from "@/components/templates/fields/field-control";
-import { PhonePreview } from "@/components/templates/preview/phone-preview";
+import { ScreenPreview } from "@/components/templates/preview/screen-preview";
 import { ExportPanel } from "@/components/templates/studio/export-panel";
 import { FieldGroup } from "@/components/templates/studio/field-group";
 import { PresetStrip } from "@/components/templates/studio/preset-strip";
@@ -159,7 +159,7 @@ export function TemplateStudio({ slug, saved, preferences, setup }: TemplateStud
           <span className="text-muted-foreground">{studio.definition.name}</span>
         </div>
         <div className="flex h-[70vh] w-full min-h-0 items-center justify-center md:h-auto md:min-h-[420px] md:flex-1">
-          <PhonePreview
+          <ScreenPreview
             device={studio.rendered?.device ?? studio.device}
             widgets={studio.rendered?.widgets ?? studio.widgets}
             imageUrl={studio.missing ? null : (studio.rendered?.url ?? null)}
@@ -176,7 +176,7 @@ export function TemplateStudio({ slug, saved, preferences, setup }: TemplateStud
             onCheckedChange={(checked) => setShowOverlay(checked === true)}
           />
           <Label htmlFor="show-overlay" className="text-xs font-semibold text-muted-foreground">
-            {STUDIO_COPY.showOverlay}
+            {studio.device.kind === "desktop" ? STUDIO_COPY.showDesktopOverlay : STUDIO_COPY.showOverlay}
           </Label>
         </div>
         <section className="flex flex-col gap-4 border-t-2 border-foreground pt-3" aria-label={EXPORT_COPY.heading}>

@@ -19,3 +19,16 @@ export const DESKTOP_POSITIONS: DesktopPositionOption[] = [
 ];
 
 export const DESKTOP_THUMBNAIL_WIDTH = 640;
+
+export const DESKTOP_PREVIEW_CHROME_PT = {
+  menuFontSize: 13,
+  menuInset: 16,
+  menuGap: 18,
+  dockHeight: 62,
+  dockBottom: 6,
+  dockPadding: 6,
+  dockIcon: 50,
+  dockIcons: 9,
+} as const;
+
+export const DESKTOP_MENU_ITEMS = ["Finder", "File", "Edit", "View", "Go", "Window"] as const;
