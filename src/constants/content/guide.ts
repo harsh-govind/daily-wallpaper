@@ -1,3 +1,4 @@
+import { DESKTOP_UPDATER } from "@/constants/shortcuts/desktop";
 import { SHORTCUT_NAME } from "@/constants/shortcuts/setup";
 import type { ContentDocument } from "@/types/content/document";
 
@@ -55,6 +56,19 @@ export const SHORTCUT_GUIDE: ContentDocument = {
         `You regenerated your iPhone link in Settings: delete the ${SHORTCUT_NAME} shortcut, add it again and paste the new link.`,
         "You regenerated a wallpaper's own link: copy the new link and paste it into the Get Contents of URL action.",
         "Wrong wallpaper: open My wallpapers and press Use on my iPhone on the one you want.",
+      ],
+    },
+    {
+      title: "On your Mac or PC",
+      steps: [
+        "In the studio, set Screen to Desktop, pick your display and choose where the content sits so it stays clear of your desktop icons.",
+        "Save it, then press Set up on desktop, or the monitor button on its card in My wallpapers.",
+        "Press Use on my desktop, pick macOS or Windows and copy the command.",
+        "On a Mac, paste it into Terminal. On Windows, paste it into PowerShell (no administrator needed). Run it once.",
+      ],
+      paragraphs: [
+        `The command installs a small updater that fetches your desktop link every ${DESKTOP_UPDATER.refreshEveryHours} hours and when you log in. Your iPhone and desktop each have their own pick, so Use on my desktop never changes your lock screen.`,
+        "On macOS each Space keeps its own wallpaper, and the updater sets the one you are on. To remove the updater, open Set up on desktop and copy the command under Remove the updater.",
       ],
     },
     {

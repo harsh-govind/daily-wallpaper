@@ -154,3 +154,7 @@ export function desktopCommands(platform: DesktopPlatform, origin: string, key: 
         uninstall: `Unregister-ScheduledTask -TaskName '${windowsTask}' -Confirm:$false; Remove-Item -Recurse -Force "$env:LOCALAPPDATA\\${windowsFolder}"`,
       };
 }
+
+export function detectDesktopPlatform(userAgent: string): DesktopPlatform {
+  return /Windows/i.test(userAgent) ? "windows" : "macos";
+}

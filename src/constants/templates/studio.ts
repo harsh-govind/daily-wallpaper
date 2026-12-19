@@ -41,6 +41,7 @@ export const EXPORT_COPY = {
   saving: "Saving…",
   copied: "Copied",
   setUpPhone: "Set up on iPhone",
+  setUpDesktop: "Set up on desktop",
   helpTrigger: "How to update it automatically every day",
   helpSteps: [
     "Copy the URL above.",

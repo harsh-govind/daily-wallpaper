@@ -89,6 +89,8 @@ export const LIBRARY_COPY = {
   useOnDesktop: "Use on my desktop",
   setup: "Set up on iPhone",
   setupAria: "Set up on iPhone with a QR code",
+  setupDesktop: "Set up on desktop",
+  setupDesktopAria: "Set up on your computer",
   rename: "Rename",
   duplicate: "Duplicate",
   fetchLog: "Fetch log",

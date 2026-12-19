@@ -99,6 +99,7 @@ export type ExportPanelProps = {
   onCopyUrl: () => Promise<string>;
   onSetUpPhone: () => void;
   settingUpPhone: boolean;
+  onDesktop: boolean;
   linkNote: string;
   requiresSignIn: boolean;
 };

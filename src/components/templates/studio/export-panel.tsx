@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, Download, HelpCircle, Loader2, QrCode } from "lucide-react";
+import { Check, Copy, Download, HelpCircle, Loader2, Monitor, QrCode } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -20,6 +20,7 @@ export function ExportPanel({
   onCopyUrl,
   onSetUpPhone,
   settingUpPhone,
+  onDesktop,
   linkNote,
   requiresSignIn,
 }: ExportPanelProps) {
@@ -57,8 +58,8 @@ export function ExportPanel({
           onClick={onSetUpPhone}
           disabled={!canCopy || settingUpPhone}
         >
-          {settingUpPhone ? <Loader2 className="animate-spin" /> : <QrCode />}
-          {settingUpPhone ? EXPORT_COPY.saving : EXPORT_COPY.setUpPhone}
+          {settingUpPhone ? <Loader2 className="animate-spin" /> : onDesktop ? <Monitor /> : <QrCode />}
+          {settingUpPhone ? EXPORT_COPY.saving : onDesktop ? EXPORT_COPY.setUpDesktop : EXPORT_COPY.setUpPhone}
         </Button>
       )}
       <div className={cn("grid", requiresSignIn ? "grid-cols-1" : "grid-cols-2")}>

@@ -4,6 +4,7 @@ import { DESKTOP_UPDATER } from "@/constants/shortcuts/desktop";
 import {
   desktopCommands,
   desktopInstallScript,
+  detectDesktopPlatform,
   isDesktopPlatform,
   macInstallScript,
   windowsInstallScript,
@@ -58,5 +59,13 @@ describe("desktop install scripts", () => {
     expect(mac.uninstall).toContain("Application\\ Support/Daily\\ Wallpaper");
     expect(windows.install).toBe(`irm https://example.com/api/d/${KEY}/desktop/install/windows | iex`);
     expect(windows.uninstall).toContain(`Unregister-ScheduledTask -TaskName '${DESKTOP_UPDATER.windowsTask}'`);
+  });
+});
+
+describe("detectDesktopPlatform", () => {
+  it("defaults to macOS and spots Windows", () => {
+    expect(detectDesktopPlatform("Mozilla/5.0 (Windows NT 10.0; Win64; x64)")).toBe("windows");
+    expect(detectDesktopPlatform("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0)")).toBe("macos");
+    expect(detectDesktopPlatform("Mozilla/5.0 (X11; Linux x86_64)")).toBe("macos");
   });
 });

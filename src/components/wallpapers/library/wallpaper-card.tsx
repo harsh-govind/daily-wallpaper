@@ -25,6 +25,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { DesktopSetupDialog } from "@/components/shortcuts/desktop/desktop-setup-dialog";
 import { SetupWizardDialog } from "@/components/shortcuts/setup/setup-wizard-dialog";
 import { FetchLogDialog } from "@/components/wallpapers/library/fetch-log";
 import { RenameWallpaperDialog } from "@/components/wallpapers/library/rename-dialog";
@@ -83,6 +84,8 @@ export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: 
   }
 
   const templateName = template?.name ?? wallpaper.templateSlug;
+  const SetupDialog = onDesktop ? DesktopSetupDialog : SetupWizardDialog;
+  const SetupIcon = onDesktop ? Monitor : QrCode;
   const fetchState = !wallpaper.lastFetchedAt ? "never" : isSuccessStatus(wallpaper.lastStatus) ? "ok" : "failed";
 
   return (
@@ -119,8 +122,8 @@ export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: 
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onSelect={() => setQrOpen(true)}>
-                <QrCode />
-                {LIBRARY_COPY.setup}
+                <SetupIcon />
+                {onDesktop ? LIBRARY_COPY.setupDesktop : LIBRARY_COPY.setup}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => setRenameOpen(true)}>
                 <TextCursorInput />
@@ -196,14 +199,14 @@ export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: 
               {LIBRARY_COPY.edit}
             </Link>
           </Button>
-          <Button size="icon-sm" variant="outline" aria-label={LIBRARY_COPY.setupAria} onClick={() => setQrOpen(true)}>
-            <QrCode />
+          <Button size="icon-sm" variant="outline" aria-label={onDesktop ? LIBRARY_COPY.setupDesktopAria : LIBRARY_COPY.setupAria} onClick={() => setQrOpen(true)}>
+            <SetupIcon />
           </Button>
         </div>
       </div>
 
       <FetchLogDialog wallpaper={wallpaper} open={logOpen} onOpenChange={setLogOpen} />
-      <SetupWizardDialog
+      <SetupDialog
         name={wallpaper.name}
         wallpaperId={wallpaper.id}
         setup={setup}
