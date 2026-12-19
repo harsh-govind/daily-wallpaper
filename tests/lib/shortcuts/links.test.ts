@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { deviceImagePath, iphoneLinkPath } from "@/lib/app/routes";
-import { displayedActiveId, personalLink, shortcutRunUrl, shortcutSetupLinks } from "@/lib/shortcuts/links";
+import { desktopLink, displayedActiveId, displayedActiveIds, personalLink, shortcutRunUrl, shortcutSetupLinks } from "@/lib/shortcuts/links";
 
 const KEY = "352b6305-37cf-4eb5-bcbc-d34c93662267";
 
@@ -51,5 +51,23 @@ describe("displayedActiveId", () => {
 
   it("returns null without wallpapers", () => {
     expect(displayedActiveId(null, [])).toBeNull();
+  });
+});
+
+describe("desktop links", () => {
+  it("builds the desktop link next to the iPhone link", () => {
+    expect(desktopLink("https://example.com", "abc")).toBe("https://example.com/api/d/abc/desktop");
+  });
+
+  it("marks one active wallpaper per screen", () => {
+    const wallpapers = [
+      { id: "p1", kind: "iphone" as const },
+      { id: "d1", kind: "desktop" as const },
+      { id: "d2", kind: "desktop" as const },
+    ];
+
+    expect(displayedActiveIds({ activeWallpaperId: null, activeDesktopWallpaperId: "d2" }, wallpapers)).toEqual(["p1", "d2"]);
+    expect(displayedActiveIds(null, wallpapers)).toEqual(["p1", "d1"]);
+    expect(displayedActiveIds(null, [{ id: "p1", kind: "iphone" }])).toEqual(["p1"]);
   });
 });

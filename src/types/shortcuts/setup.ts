@@ -3,6 +3,7 @@ import type { SETUP_STEPS } from "@/constants/shortcuts/setup";
 export type DeviceLink = {
   key: string;
   activeWallpaperId: string | null;
+  activeDesktopWallpaperId: string | null;
 };
 
 export type ShortcutSetupConfig = {

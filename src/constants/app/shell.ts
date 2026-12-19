@@ -85,6 +85,8 @@ export const LIBRARY_COPY = {
   more: "More actions",
   onIphone: "On your iPhone",
   useOnIphone: "Use on my iPhone",
+  onDesktop: "On your desktop",
+  useOnDesktop: "Use on my desktop",
   setup: "Set up on iPhone",
   setupAria: "Set up on iPhone with a QR code",
   rename: "Rename",

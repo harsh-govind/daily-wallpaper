@@ -1,8 +1,17 @@
+import type { DeviceKind } from "@/types/devices/device";
+
 export const SAVED_NAME_MAX_LENGTH = 60;
 
 export const MAX_SAVED_WALLPAPERS = 50;
 
 export const MAX_OPTIONS_BYTES = 8000;
+
+export const ACTIVE_WALLPAPER_FIELD = {
+  iphone: "activeWallpaperId",
+  desktop: "activeDesktopWallpaperId",
+} as const satisfies Record<DeviceKind, string>;
+
+export const DEVICE_FALLBACK_SCAN = 50;
 
 export const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -50,6 +59,8 @@ export const WALLPAPER_TOASTS = {
   linkRegeneratedDescription: "Copy it again wherever you used the old one.",
   activated: (name: string) => `${name} is on your iPhone`,
   activatedDescription: "It shows up the next time the shortcut runs.",
+  activatedDesktop: (name: string) => `${name} is on your desktop`,
+  activatedDesktopDescription: "It shows up the next time your computer updates its wallpaper.",
 } as const;
 
 export const LINK_NOTES = {

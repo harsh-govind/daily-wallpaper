@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, CopyPlus, History, Link2, Loader2, MoreHorizontal, Pencil, QrCode, Smartphone, TextCursorInput, Trash2 } from "lucide-react";
+import { Check, Copy, CopyPlus, History, Link2, Loader2, Monitor, MoreHorizontal, Pencil, QrCode, Smartphone, TextCursorInput, Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -51,6 +51,7 @@ export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: 
   const [qrOpen, setQrOpen] = useState(false);
   const [activating, setActivating] = useState(false);
   const template = findTemplateDefinition(wallpaper.templateSlug);
+  const onDesktop = deviceKindOf(wallpaper.options) === "desktop";
   const thumbnailParams = savedOptionsToParams(wallpaper.options, wallpaper.timeZone);
   thumbnailParams.set(TEMPLATE_QUERY_KEYS.size, "thumb");
 
@@ -71,18 +72,17 @@ export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: 
     }
   }
 
-  async function useOnIphone() {
+  async function useOnDevice() {
     setActivating(true);
     await run(
       () => activateWallpaper(wallpaper.id),
-      WALLPAPER_TOASTS.activated(wallpaper.name),
-      WALLPAPER_TOASTS.activatedDescription,
+      onDesktop ? WALLPAPER_TOASTS.activatedDesktop(wallpaper.name) : WALLPAPER_TOASTS.activated(wallpaper.name),
+      onDesktop ? WALLPAPER_TOASTS.activatedDesktopDescription : WALLPAPER_TOASTS.activatedDescription,
     );
     setActivating(false);
   }
 
   const templateName = template?.name ?? wallpaper.templateSlug;
-  const onDesktop = deviceKindOf(wallpaper.options) === "desktop";
   const fetchState = !wallpaper.lastFetchedAt ? "never" : isSuccessStatus(wallpaper.lastStatus) ? "ok" : "failed";
 
   return (
@@ -176,12 +176,12 @@ export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: 
         {active ? (
           <p className={cn(LABEL_CLASS, "flex h-7 items-center gap-2 border border-foreground px-2.5")}>
             <span className="size-2 shrink-0 bg-signal" aria-hidden />
-            {LIBRARY_COPY.onIphone}
+            {onDesktop ? LIBRARY_COPY.onDesktop : LIBRARY_COPY.onIphone}
           </p>
         ) : (
-          <Button size="sm" variant="outline" onClick={useOnIphone} disabled={activating}>
-            {activating ? <Loader2 className="animate-spin" /> : <Smartphone />}
-            {LIBRARY_COPY.useOnIphone}
+          <Button size="sm" variant="outline" onClick={useOnDevice} disabled={activating}>
+            {activating ? <Loader2 className="animate-spin" /> : onDesktop ? <Monitor /> : <Smartphone />}
+            {onDesktop ? LIBRARY_COPY.useOnDesktop : LIBRARY_COPY.useOnIphone}
           </Button>
         )}
 

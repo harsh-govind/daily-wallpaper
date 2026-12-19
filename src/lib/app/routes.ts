@@ -58,6 +58,10 @@ export function deviceImagePath(key: string) {
   return `${API_ROUTES.deviceImage}/${key}`;
 }
 
+export function desktopImagePath(key: string) {
+  return `${deviceImagePath(key)}/${API_ROUTES.desktopSegment}`;
+}
+
 export function iphoneLinkPath(key: string) {
   return `${ROUTES.iphoneLink}/${key}`;
 }

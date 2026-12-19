@@ -12,7 +12,8 @@ import { WallpaperCard } from "@/components/wallpapers/library/wallpaper-card";
 import { ROUTES } from "@/constants/app/routes";
 import { LABEL_CLASS, LIBRARY_COPY, NUMERAL_CLASS } from "@/constants/app/shell";
 import { SAVE_MESSAGES, WALLPAPER_TOASTS } from "@/constants/wallpapers/saved";
-import { displayedActiveId } from "@/lib/shortcuts/links";
+import { displayedActiveIds } from "@/lib/shortcuts/links";
+import { savedDeviceKind } from "@/lib/wallpapers/options";
 import { deleteWallpaper } from "@/lib/wallpapers/api-client";
 import { cn } from "@/lib/utils";
 import type { WallpaperLibraryProps } from "@/types/components/wallpapers";
@@ -23,9 +24,9 @@ export function WallpaperLibrary({ wallpapers, setup }: WallpaperLibraryProps) {
   const [refreshing, startRefresh] = useTransition();
   const [removed, setRemoved] = useState<string[]>([]);
   const visible = wallpapers.filter((wallpaper) => !removed.includes(wallpaper.id));
-  const activeId = displayedActiveId(
-    setup.device?.activeWallpaperId ?? null,
-    visible.map((wallpaper) => wallpaper.id),
+  const activeIds = displayedActiveIds(
+    setup.device,
+    visible.map((wallpaper) => ({ id: wallpaper.id, kind: savedDeviceKind(wallpaper.options) })),
   );
 
   async function remove(id: string) {
@@ -81,7 +82,7 @@ export function WallpaperLibrary({ wallpapers, setup }: WallpaperLibraryProps) {
               key={wallpaper.id}
               wallpaper={wallpaper}
               setup={setup}
-              active={wallpaper.id === activeId}
+              active={activeIds.includes(wallpaper.id)}
               position={index + 1}
               onDelete={remove}
             />
