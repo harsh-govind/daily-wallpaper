@@ -1,3 +1,5 @@
+import type { DeviceModel } from "@/types/devices/device";
+
 export type ScreenCutout = "dynamicIsland" | "notch" | "none";
 
 export type ScreenClass = {
@@ -10,8 +12,7 @@ export type ScreenClass = {
   cutout: ScreenCutout;
 };
 
-export type IphoneModel = ScreenClass & {
-  id: string;
-  label: string;
+export type IphoneModel = DeviceModel & {
+  kind: "iphone";
   year: number;
 };

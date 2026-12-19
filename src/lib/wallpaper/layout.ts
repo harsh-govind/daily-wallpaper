@@ -1,9 +1,12 @@
+import { DESKTOP_LAYOUT, DEFAULT_DESKTOP_POSITION } from "@/constants/wallpaper/desktop";
 import { FOOTER_PT, GRID } from "@/constants/wallpaper/grid";
 import { LOCK_SCREEN_PT } from "@/constants/wallpaper/lock-screen";
 import { DEFAULT_WIDGET_PLACEMENT } from "@/constants/wallpaper/widgets";
 import type { ScreenClass } from "@/types/devices/iphone";
 import type {
   BlockLayout,
+  DesktopPosition,
+  DesktopRegions,
   FooterLayout,
   GridFitInput,
   GridLayout,
@@ -56,6 +59,7 @@ export function getLockScreenRegions(
   };
 
   return {
+    kind: "iphone",
     scale,
     date: centered(
       LOCK_SCREEN_PT.dateWidth,
@@ -80,6 +84,45 @@ export function getLockScreenRegions(
       width: screen.pxWidth,
       height: px(safeBottomPt) - px(safeTopPt),
     },
+  };
+}
+
+export function getDesktopRegions(
+  screen: ScreenClass,
+  position: DesktopPosition = DEFAULT_DESKTOP_POSITION,
+  sizePercent: number = DESKTOP_LAYOUT.defaultSize,
+): DesktopRegions {
+  const pxPerPt = screen.pxWidth / screen.ptWidth;
+  const px = (pt: number) => Math.round(pt * pxPerPt);
+  const size = Math.min(DESKTOP_LAYOUT.maxSize, Math.max(DESKTOP_LAYOUT.minSize, sizePercent)) / 100;
+  const usableTop = screen.safeTop + DESKTOP_LAYOUT.verticalPaddingPt;
+  const usableHeight = screen.ptHeight - screen.safeBottom - DESKTOP_LAYOUT.verticalPaddingPt - usableTop;
+  const maxWidth = screen.ptWidth - DESKTOP_LAYOUT.edgeMarginPt * 2;
+  const height = usableHeight * size;
+  const width = Math.min(maxWidth, height * DESKTOP_LAYOUT.columnAspect);
+  const left = {
+    left: DESKTOP_LAYOUT.edgeMarginPt,
+    center: (screen.ptWidth - width) / 2,
+    right: screen.ptWidth - DESKTOP_LAYOUT.edgeMarginPt - width,
+  }[position];
+  const safeZone: Rect = {
+    x: px(left),
+    y: px(usableTop + (usableHeight - height) / 2),
+    width: px(width),
+    height: px(height),
+  };
+
+  return {
+    kind: "desktop",
+    scale: safeZone.width / DESKTOP_LAYOUT.virtualWidthPt,
+    menuBar: { x: 0, y: 0, width: screen.pxWidth, height: px(screen.safeTop) },
+    dock: {
+      x: 0,
+      y: screen.pxHeight - px(screen.safeBottom),
+      width: screen.pxWidth,
+      height: px(screen.safeBottom),
+    },
+    safeZone,
   };
 }
 

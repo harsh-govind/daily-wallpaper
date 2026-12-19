@@ -16,7 +16,7 @@ const SCREENS = {
 } as const satisfies Record<string, ScreenClass>;
 
 function model(id: string, label: string, year: number, screen: ScreenClass): IphoneModel {
-  return { id, label, year, ...screen };
+  return { id, label, kind: "iphone", year, ...screen };
 }
 
 export const IPHONE_MODELS: IphoneModel[] = [
