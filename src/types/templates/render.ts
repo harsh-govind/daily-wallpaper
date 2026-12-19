@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
-import type { IphoneModel } from "@/types/devices/iphone";
+import type { DeviceModel } from "@/types/devices/device";
 import type { Backdrop } from "@/types/wallpaper/backdrop";
 import type { OptionReader } from "@/lib/templates/options";
-import type { LockScreenRegions, Rect, WidgetPlacement } from "@/types/wallpaper/layout";
+import type { Rect, ScreenRegions, WidgetPlacement } from "@/types/wallpaper/layout";
 
 export type CellShape = "circle" | "rounded" | "square" | "diamond" | "ring";
 
@@ -42,9 +42,9 @@ export type FooterLine = {
 };
 
 export type TemplateRenderContext = {
-  device: IphoneModel;
+  device: DeviceModel;
   widgets: WidgetPlacement;
-  regions: LockScreenRegions;
+  regions: ScreenRegions;
   area: Rect;
   scale: number;
   palette: Palette;

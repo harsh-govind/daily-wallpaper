@@ -144,14 +144,21 @@ function renderBackdrop(context: TemplateRenderContext) {
 }
 
 function debugRects({ regions }: TemplateRenderContext) {
-  const rects: [string, Rect | null, string][] = [
-    ["safe", regions.safeZone, DEBUG_COLORS.safeZone],
-    ["date", regions.date, DEBUG_COLORS.clock],
-    ["clock", regions.clock, DEBUG_COLORS.clock],
-    ["widgets", regions.widgets, DEBUG_COLORS.widgets],
-    ["flashlight", regions.flashlight, DEBUG_COLORS.controls],
-    ["camera", regions.camera, DEBUG_COLORS.controls],
-  ];
+  const rects: [string, Rect | null, string][] =
+    regions.kind === "desktop"
+      ? [
+          ["safe", regions.safeZone, DEBUG_COLORS.safeZone],
+          ["menu-bar", regions.menuBar, DEBUG_COLORS.clock],
+          ["dock", regions.dock, DEBUG_COLORS.controls],
+        ]
+      : [
+          ["safe", regions.safeZone, DEBUG_COLORS.safeZone],
+          ["date", regions.date, DEBUG_COLORS.clock],
+          ["clock", regions.clock, DEBUG_COLORS.clock],
+          ["widgets", regions.widgets, DEBUG_COLORS.widgets],
+          ["flashlight", regions.flashlight, DEBUG_COLORS.controls],
+          ["camera", regions.camera, DEBUG_COLORS.controls],
+        ];
 
   return rects.flatMap(([key, rect, color]) =>
     rect

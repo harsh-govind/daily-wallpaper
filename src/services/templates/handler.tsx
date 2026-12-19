@@ -7,14 +7,15 @@ import {
   TEMPLATE_QUERY_KEYS,
   THUMBNAIL_CACHE_CONTROL,
 } from "@/constants/templates/shared/api";
-import { COMMON_FIELD_KEYS } from "@/constants/templates/shared/common-fields";
+import { COMMON_FIELD_KEYS, DEVICE_FIELDS } from "@/constants/templates/shared/common-fields";
 import { SANS_FAMILY, SERIF_FAMILY } from "@/constants/wallpaper/fonts";
 import { formatServerTiming } from "@/lib/app/server-timing";
-import { findIphoneModel } from "@/lib/devices/iphone";
+import { findDevice, screenRegions, thumbnailDevice } from "@/lib/devices/screen";
 import {
   OptionReader,
   missingRequiredField,
   parseOptionValues,
+  presentOptionValues,
   sampleOptionValues,
 } from "@/lib/templates/options";
 import { findTemplateDefinition, templateFields } from "@/lib/templates/registry";
@@ -23,7 +24,6 @@ import { isValidTimeZone, todayInTimeZone } from "@/lib/utils/date";
 import { contentPanelRect } from "@/lib/wallpaper/bounds";
 import { buildPalette, ensureVisibleCells } from "@/lib/wallpaper/colors";
 import { VISIBLE_CELL_MIX } from "@/constants/wallpaper/backdrop";
-import { getLockScreenRegions } from "@/lib/wallpaper/layout";
 import {
   parseBackdropStyle,
   parseCellShape,
@@ -34,7 +34,6 @@ import {
 import { TEMPLATE_SERVER_MODULES } from "@/services/templates/registry";
 import { loadWallpaperFonts } from "@/services/templates/shared/fonts";
 import { renderFrame } from "@/services/templates/shared/views/frame";
-import type { IphoneModel } from "@/types/devices/iphone";
 import type { TemplateRenderContext } from "@/types/templates/render";
 
 export async function createTemplateResponse(slug: string, params: URLSearchParams) {
@@ -53,7 +52,10 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
   const thumbnail = params.get(TEMPLATE_QUERY_KEYS.size) === "thumb";
   const fields = templateFields(definition);
   const values = sample
-    ? sampleOptionValues(fields, definition.sampleValues ?? {}, todayKey)
+    ? {
+        ...sampleOptionValues(fields, definition.sampleValues ?? {}, todayKey),
+        ...presentOptionValues(DEVICE_FIELDS, params, todayKey),
+      }
     : parseOptionValues(fields, params, todayKey);
   const missing = sample ? undefined : missingRequiredField(fields, values);
 
@@ -62,7 +64,7 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
   }
 
   const options = new OptionReader(values);
-  const baseDevice = findIphoneModel(options.string(COMMON_FIELD_KEYS.model));
+  const baseDevice = findDevice(options.all());
 
   if (!baseDevice) {
     return jsonError(TEMPLATE_ERRORS.unsupportedModel, 400);
@@ -77,11 +79,11 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
     return jsonError(result.error, result.status);
   }
 
-  const device = thumbnail ? toThumbnail(baseDevice) : baseDevice;
+  const device = thumbnail ? thumbnailDevice(baseDevice) : baseDevice;
   const widgets = parseWidgetPlacement(options.string(COMMON_FIELD_KEYS.widgets));
-  const regions = getLockScreenRegions(device, widgets);
+  const regions = screenRegions(device, options.all());
   const customColors = options.boolean(COMMON_FIELD_KEYS.customColors);
-  const scale = device.pxWidth / device.ptWidth;
+  const scale = regions.scale;
   const backdropStyle = parseBackdropStyle(options.string(COMMON_FIELD_KEYS.backdrop));
   const basePalette = buildPalette(
     options.string(COMMON_FIELD_KEYS.palette),
@@ -149,10 +151,6 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
   headers.set(SERVER_TIMING.exposeHeader, SERVER_TIMING.header);
 
   return new Response(body, { status: image.status, headers });
-}
-
-function toThumbnail(device: IphoneModel): IphoneModel {
-  return { ...device, pxWidth: device.ptWidth, pxHeight: device.ptHeight };
 }
 
 function jsonError(message: string, status: number) {

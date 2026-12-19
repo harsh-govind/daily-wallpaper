@@ -27,7 +27,7 @@ export function renderDaylight(
   const pitch = plotWidth / spans.length;
   const barWidth = Math.max(1, pitch * (1 - DAYLIGHT_CHART_PT.barGapRatio * (1 - context.dotRatio) * 4));
   const height = block.height;
-  const plotX = block.x + Math.floor((block.width - plotWidth - labelWidth) / 2) + labelWidth;
+  const plotX = block.x - context.area.x + Math.floor((block.width - plotWidth - labelWidth) / 2) + labelWidth;
   const y = (minutes: number) => (Math.min(1440, Math.max(0, minutes)) / 1440) * height;
   const toneFor = (date: string) =>
     date === todayKey ? context.palette.text : date < todayKey ? context.palette.accent : context.palette.levels[2];
@@ -37,7 +37,7 @@ export function renderDaylight(
   return [
     <div
       key="daylight"
-      style={{ position: "absolute", left: 0, top: block.y, width: context.area.width, height, display: "flex" }}
+      style={{ position: "absolute", left: context.area.x, top: block.y, width: context.area.width, height, display: "flex" }}
     >
       <svg width={context.area.width} height={height} viewBox={`0 0 ${context.area.width} ${height}`}>
         {DAYLIGHT_AXIS_HOURS.map((hour) => (

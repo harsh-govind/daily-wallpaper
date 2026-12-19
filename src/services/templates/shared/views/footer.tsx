@@ -21,9 +21,9 @@ export function renderFooter(
       key="footer"
       style={{
         position: "absolute",
-        left: 0,
+        left: context.area.x,
         top: layout.y,
-        width: context.device.pxWidth,
+        width: context.area.width,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
