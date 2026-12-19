@@ -20,6 +20,7 @@ export const API_ROUTES = {
   savedImage: "/api/w",
   deviceImage: "/api/d",
   desktopSegment: "desktop",
+  desktopInstallSegment: "install",
   shortcutFile: "/api/shortcut",
   projectStars: "/api/project/stars",
 } as const;
