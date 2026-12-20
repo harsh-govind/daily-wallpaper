@@ -1,3 +1,4 @@
+import { DESKTOP_UPDATER } from "@/constants/shortcuts/desktop";
 import { SHORTCUT_NAME } from "@/constants/shortcuts/setup";
 import type { GuideArticle } from "@/types/seo/content";
 
@@ -70,6 +71,62 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
     templates: ["life-calendar", "year-progress", "daily-pattern", "quotes"],
+  },
+  {
+    slug: "auto-change-desktop-wallpaper-daily",
+    label: "Desktop wallpaper that updates",
+    title: "How to change your Mac or Windows wallpaper automatically every day",
+    description:
+      "Set a fresh desktop wallpaper every few hours on macOS or Windows with one command. Free, no app, no admin rights.",
+    updated: GUIDES_UPDATED,
+    sections: [
+      {
+        title: "How it works",
+        paragraphs: [
+          "Every Daily Wallpaper template renders for a desktop display as well as an iPhone. Your account has a personal desktop link that always serves today's image of the wallpaper you picked for your computer.",
+          `A small updater on your computer downloads that link every ${DESKTOP_UPDATER.refreshEveryHours} hours and when you log in, then sets it as your wallpaper. It's a few lines of script, not an app, and nothing runs in between.`,
+        ],
+      },
+      {
+        title: "Set it up",
+        steps: [
+          "Pick a template, set Screen to Desktop and choose your display: MacBook, iMac, Studio Display, 1080p, 1440p, 4K or ultrawide.",
+          "Choose where the content sits, left, center or right, so it stays clear of your desktop icons. Save it.",
+          "Press Set up on desktop, then Use on my desktop.",
+          "Pick macOS or Windows and copy the command. Paste it into Terminal on a Mac, or PowerShell on Windows, and run it once.",
+        ],
+      },
+      {
+        title: "What the command installs",
+        bullets: [
+          `On macOS: a LaunchAgent in your user account that runs at login and every ${DESKTOP_UPDATER.refreshEveryHours} hours. It sets the wallpaper on every display without any permission prompts.`,
+          `On Windows: a scheduled task for your user, run at sign-in and every ${DESKTOP_UPDATER.refreshEveryHours} hours, hidden so no window flashes. No administrator rights needed.`,
+          "Both keep only the latest image in a folder in your user account, and both can be removed with the uninstall command shown in Set up on desktop.",
+        ],
+      },
+      {
+        title: "Switching wallpapers",
+        paragraphs: [
+          "Press Use on my desktop on any saved desktop wallpaper in My wallpapers. The updater picks it up on its next run, so you never run the command again. Your iPhone keeps its own pick.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Does it work with several Spaces on a Mac?",
+        answer:
+          "macOS gives each Space its own wallpaper, and the updater sets the Space you're on. If you use several, turn on Show on all Spaces for your wallpaper in System Settings.",
+      },
+      {
+        question: "Does it work on Linux?",
+        answer: "Not automatically yet. You can download the image from the studio and set it by hand.",
+      },
+      {
+        question: "Will it slow my computer down?",
+        answer: "No. It runs for a second or two every few hours: one small download and one wallpaper change.",
+      },
+    ],
+    templates: ["year-progress", "month-calendar", "github", "day-progress"],
   },
   {
     slug: "photos-cannot-be-set-on-the-selected-wallpaper",
@@ -264,6 +321,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
           "Free, with no watermark, trial or subscription. The source is on GitHub under the MIT license.",
           "Twenty-six templates, from life calendar and year progress to moon phases, GitHub contributions, weather, aurora forecasts and birthdays.",
           "One personal iPhone link. Switch between saved wallpapers from the website, and the Shortcut never needs editing.",
+          "Works on your Mac or Windows desktop too, with a one-line installer and its own personal link.",
           "Pixel-matched to your iPhone model, with room left for the clock and widgets.",
           "Links are random and can be regenerated at any time.",
         ],
@@ -271,7 +329,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       {
         title: "When something else fits better",
         paragraphs: [
-          "If you need your iPhone Calendar events, Reminders or Apple Health data on the wallpaper, you need a native app. A website can't read data that lives only on your phone. For Android, look for tools that support MacroDroid. Daily Wallpaper's images download anywhere, but automatic updates are built for iPhone.",
+          "If you need your iPhone Calendar events, Reminders or Apple Health data on the wallpaper, you need a native app. A website can't read data that lives only on your phone. For Android, look for tools that support MacroDroid. Daily Wallpaper's images download anywhere, but automatic updates are built for iPhone, macOS and Windows.",
         ],
       },
     ],

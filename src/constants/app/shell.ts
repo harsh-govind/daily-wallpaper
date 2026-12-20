@@ -61,13 +61,13 @@ export const LIBRARY_COPY = {
   countLabel: (count: number) => (count === 1 ? "wallpaper saved" : "wallpapers saved"),
   title: "Your sheets, refreshed every day.",
   intro:
-    "Your iPhone shows one of these, the one marked On your iPhone. Switch with Use on my iPhone, or edit it anytime. The shortcut picks up the change the next time it runs.",
+    "Your iPhone shows the one marked On your iPhone, and your computer the one marked On your desktop. Switch with Use on my iPhone or Use on my desktop, or edit one anytime. The change is picked up the next time your device updates.",
   guide: "Setup guide",
   refresh: "Refresh",
   create: "New wallpaper",
   emptyTitle: "No saved wallpapers yet",
   emptyBody:
-    "Pick a template, make it yours and sign in with Google to save it. Your personal iPhone link then serves it every day.",
+    "Pick a template, make it yours and sign in with Google to save it. Your personal iPhone or desktop link then serves it every day.",
   emptyCta: "Browse templates",
   refreshed: "Refreshed daily",
   desktop: "Desktop",
@@ -104,7 +104,7 @@ export const FETCH_LOG_COPY = {
   title: "Fetch log",
   total: (count: number) => `${count.toLocaleString("en-US")} total`,
   showing: (shown: number) => `, showing the last ${shown}`,
-  empty: "No fetches yet. Set up the shortcut on your iPhone to start.",
+  empty: "No fetches yet. Set it up on your iPhone or desktop to start.",
 } as const;
 
 export const RENAME_COPY = {

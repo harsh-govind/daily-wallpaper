@@ -1,4 +1,5 @@
 import { GITHUB_REPO } from "@/constants/app/project";
+import { DESKTOP_UPDATER } from "@/constants/shortcuts/desktop";
 import { API_ROUTES, ROUTES } from "@/constants/app/routes";
 import { SITE_DOMAIN } from "@/constants/app/site";
 import type { SheetNavItem, SheetStat } from "@/types/landing/sheet";
@@ -6,6 +7,7 @@ import type { SheetNavItem, SheetStat } from "@/types/landing/sheet";
 export const SHEET_IDS = {
   how: "how",
   sheets: "sheets",
+  desktop: "desktop",
   why: "why",
   answers: "answers",
 } as const;
@@ -34,6 +36,7 @@ export const SHEET_FEATURED_SLUGS = [
 export const SHEET_NAV: readonly SheetNavItem[] = [
   { label: "How it works", href: `#${SHEET_IDS.how}` },
   { label: "Templates", href: `#${SHEET_IDS.sheets}` },
+  { label: "Desktop", href: `#${SHEET_IDS.desktop}` },
   { label: "Answers", href: `#${SHEET_IDS.answers}` },
 ];
 
@@ -52,9 +55,9 @@ export const SHEET_HERO_COPY = {
   dayOf: (day: number, total: number) => `Day ${day} of ${total}`,
   title: "A lock screen that turns its own page every day.",
   lead: (count: number) =>
-    `${count} templates. One Apple Shortcut. A fresh lock screen at 06:00, every day.`,
+    `${count} templates. One Apple Shortcut. A fresh lock screen at 06:00, every day, and on your Mac or PC too.`,
   source: "Source on GitHub",
-  facts: "Free · Open source · For iPhone",
+  facts: "Free · Open source · iPhone, Mac & Windows",
   yearStart: "1 Jan",
   yearEnd: "31 Dec",
   behind: (percent: string, year: number) => `${percent}% of ${year} is behind you`,
@@ -83,7 +86,7 @@ export const SHEET_HOW_COPY = {
     {
       mark: "2",
       title: "Add the Shortcut",
-      body: "Add it on your iPhone and paste your link.",
+      body: "Add it on your iPhone and paste your link. On a computer, run one command.",
     },
     {
       mark: "06:00",
@@ -102,6 +105,38 @@ export const SHEET_TEMPLATES_COPY = {
   open: (count: number) => `See all ${count} →`,
 } as const;
 
+export const SHEET_DESKTOP_SAMPLE = {
+  slug: "year-progress",
+  display: "macbookair13",
+  position: "center",
+} as const;
+
+export const SHEET_DESKTOP_COPY = {
+  label: "Desktop",
+  title: "Your desk gets a sheet too.",
+  lead: "Every template also renders for a Mac or PC display, with the content kept clear of the menu bar, dock and desktop icons.",
+  imageLabel: (name: string) => `${name} wallpaper on a MacBook Air desktop, rendered for today`,
+  points: [
+    {
+      title: "Pick your display",
+      body: "MacBook, iMac, Studio Display, 1080p, 1440p, 4K or ultrawide. Put the content left, center or right.",
+    },
+    {
+      title: "Run one command",
+      body: "Paste it into Terminal or PowerShell once. No app, no admin rights, no permission prompts.",
+    },
+    {
+      title: `Every ${DESKTOP_UPDATER.refreshEveryHours} hours`,
+      body: "Your desktop refreshes at login and through the day. Your iPhone and desktop each keep their own pick.",
+    },
+  ],
+  commands: [
+    { platform: "macOS", command: `curl -fsSL ${SITE_DOMAIN}${API_ROUTES.deviceImage}/…/install/macos | bash` },
+    { platform: "Windows", command: `irm ${SITE_DOMAIN}${API_ROUTES.deviceImage}/…/install/windows | iex` },
+  ],
+  guide: "Desktop setup guide →",
+} as const;
+
 export const SHEET_WHY_COPY = {
   label: "Why this one",
   title: "No app. Just an address.",
@@ -112,7 +147,7 @@ export const SHEET_WHY_COPY = {
 export const SHEET_STATS: readonly SheetStat[] = [
   { value: "0", title: "Cost" },
   { value: "0", title: "Apps to install" },
-  { value: "1", title: "Link per iPhone", signal: true },
+  { value: "1", title: "Link per device", signal: true },
   { value: "MIT", title: "Open source" },
 ];
 
@@ -130,6 +165,7 @@ export const SHEET_LINKS = {
   repo: GITHUB_REPO.url,
   templates: ROUTES.templates,
   guide: ROUTES.guide,
+  desktopGuide: `${ROUTES.guide}/auto-change-desktop-wallpaper-daily`,
 } as const;
 
 export const SHEET_LABEL_CLASS = "text-xs font-semibold tracking-[0.12em] uppercase text-muted-foreground";
@@ -153,4 +189,4 @@ export const SHEET_STACK_TIMELINE = "--sheet-stack";
 
 export const SHEET_STACK_PIN_RATIO = 0.6;
 
-export const SHEET_STACK_COUNT = 7;
+export const SHEET_STACK_COUNT = 8;

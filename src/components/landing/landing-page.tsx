@@ -1,5 +1,6 @@
 import { PlainAnswers } from "@/components/landing/plain-answers";
 import { SheetClosing } from "@/components/landing/sheet-closing";
+import { SheetDesktop } from "@/components/landing/sheet-desktop";
 import { SheetHeader } from "@/components/landing/sheet-header";
 import { SheetHero } from "@/components/landing/sheet-hero";
 import { SheetHow } from "@/components/landing/sheet-how";
@@ -41,12 +42,15 @@ export function LandingPage({ todayKey, environment }: LandingPageProps) {
             <SheetTemplates todayKey={todayKey} />
           </StackSheet>
           <StackSheet index={4}>
-            <SheetWhy />
+            <SheetDesktop todayKey={todayKey} />
           </StackSheet>
           <StackSheet index={5}>
+            <SheetWhy />
+          </StackSheet>
+          <StackSheet index={6}>
             <PlainAnswers />
           </StackSheet>
-          <StackSheet index={6} last>
+          <StackSheet index={7} last>
             <SheetClosing sheets={sheets} />
           </StackSheet>
         </main>

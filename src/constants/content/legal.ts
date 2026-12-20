@@ -12,7 +12,7 @@ export const PRIVACY_POLICY: ContentDocument = {
       bullets: [
         "Your Google account name, email address and profile picture, used to sign you in and show your account.",
         "The wallpapers you save: their names, template settings and time zone.",
-        "Your defaults, such as iPhone model and time zone.",
+        "Your defaults, such as iPhone model and time zone, and which wallpaper your iPhone and desktop links serve.",
         "A short fetch log for each saved wallpaper: when it was fetched, whether it worked, how long it took, and a coarse client label such as iOS Shortcuts. We keep the latest 50 entries per wallpaper.",
       ],
     },

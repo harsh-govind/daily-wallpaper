@@ -3,8 +3,8 @@ export const GALLERY_COPY = {
   index: "Index",
   heading: "Twenty-six ways to count a day.",
   intro:
-    "Each template is redrawn every day with that day's numbers. Pick one, give it what it needs, and save it as a link your iPhone fetches every day.",
-  facts: ["Free", "MIT licensed", "iPhone"],
+    "Each template is redrawn every day with that day's numbers. Pick one, give it what it needs, and save it as a link your iPhone or computer fetches every day.",
+  facts: ["Free", "MIT licensed", "iPhone, Mac & Windows"],
   factSeparator: " · ",
   filterLabel: "Category",
   newBadge: "New",
