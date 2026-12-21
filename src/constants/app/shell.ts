@@ -26,6 +26,7 @@ export const FOOTER_COPY = {
   terms: "Terms",
   guide: "Guide",
   templates: "Templates",
+  buyMeACoffee: "Buy me a coffee",
   license: "MIT licensed",
 } as const;
 

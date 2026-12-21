@@ -1,8 +1,8 @@
-import { Heart } from "lucide-react";
+import { Coffee, Heart } from "lucide-react";
 import Link from "next/link";
 
 import { GithubMark } from "@/components/brand/github-mark";
-import { AUTHOR, GITHUB_REPO, PROJECT_COPY } from "@/constants/app/project";
+import { AUTHOR, BUY_ME_A_COFFEE_URL, GITHUB_REPO, PROJECT_COPY } from "@/constants/app/project";
 import { ROUTES } from "@/constants/app/routes";
 import { FOOTER_COPY, LABEL_CLASS } from "@/constants/app/shell";
 import { APP_NAME, SITE_DOMAIN, SITE_URL } from "@/constants/app/site";
@@ -48,6 +48,10 @@ export function SiteFooter({ className, children }: SiteFooterProps) {
           <Link href={ROUTES.terms} className="hover:text-signal">
             {FOOTER_COPY.terms}
           </Link>
+          <a href={BUY_ME_A_COFFEE_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-signal">
+            <Coffee className="size-3.5" />
+            {FOOTER_COPY.buyMeACoffee}
+          </a>
           <a href={GITHUB_REPO.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-signal">
             <GithubMark className="size-3.5" />
             {PROJECT_COPY.sourceCode}
