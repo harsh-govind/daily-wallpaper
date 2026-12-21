@@ -10,6 +10,8 @@ export const AUTHOR = {
   url: "https://github.com/harsh-govind",
 } as const;
 
+export const BUY_ME_A_COFFEE_URL = "https://buymeacoffee.com/harshgovind";
+
 export const STAR_COUNT_REVALIDATE_SECONDS = 3600;
 
 export const STAR_COUNT_CACHE_CONTROL = `public, s-maxage=${STAR_COUNT_REVALIDATE_SECONDS}, stale-while-revalidate=86400`;
