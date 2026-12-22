@@ -3,7 +3,7 @@ import { PrimaryCta } from "@/components/landing/primary-cta";
 import { Button } from "@/components/ui/button";
 import { PAGE_CONTAINER_CLASS } from "@/constants/app/shell";
 import { HERO_COPY, HOME_LINKS } from "@/constants/landing/home";
-import { heroDays } from "@/lib/landing/home";
+import { heroCountdown, heroDays } from "@/lib/landing/home";
 import { cn } from "@/lib/utils";
 import type { HeroSectionProps } from "@/types/landing/home";
 
@@ -30,7 +30,7 @@ export function HeroSection({ todayKey }: HeroSectionProps) {
         </div>
         <p className="mt-5 text-sm text-muted-foreground">{HERO_COPY.facts}</p>
       </div>
-      <HeroDemo days={heroDays(todayKey)} />
+      <HeroDemo days={heroDays(todayKey)} countdown={heroCountdown(todayKey)} />
     </section>
   );
 }

@@ -10,9 +10,9 @@ import { HERO_COPY, HERO_SLUGS } from "@/constants/landing/home";
 import { THUMB_CLOCK } from "@/constants/wallpaper/lock-screen";
 import { useLandingDevice } from "@/hooks/landing/use-landing-device";
 import { templateThumbnailPath } from "@/lib/app/routes";
-import type { HeroDay, HeroDayId, HeroDemoProps } from "@/types/landing/home";
+import type { HeroDayId, HeroDemoProps, HeroSceneProps } from "@/types/landing/home";
 
-function PhoneScene({ day }: { day: HeroDay }) {
+function PhoneScene({ day, countdown }: HeroSceneProps) {
   return (
     <div className="flex items-center justify-center">
       <div className="-mr-10 w-36 shrink-0 sm:w-40">
@@ -33,13 +33,13 @@ function PhoneScene({ day }: { day: HeroDay }) {
         </div>
       </div>
       <div className="-ml-10 w-36 shrink-0 sm:w-40">
-        <WallpaperThumb src={templateThumbnailPath(HERO_SLUGS.right, "iphone", day.key)} alt="" sizes="160px" />
+        <WallpaperThumb src={templateThumbnailPath(HERO_SLUGS.right, "iphone", day.key, countdown)} alt="" sizes="160px" />
       </div>
     </div>
   );
 }
 
-function ComputerScene({ day }: { day: HeroDay }) {
+function ComputerScene({ day, countdown }: HeroSceneProps) {
   return (
     <div className="grid w-full max-w-120 grid-cols-2 gap-3">
       <div className="col-span-2 rounded-2xl bg-neutral-950 p-1.5 shadow-2xl ring-1 shadow-black/30 ring-white/15">
@@ -53,13 +53,13 @@ function ComputerScene({ day }: { day: HeroDay }) {
         />
       </div>
       <WallpaperThumb src={templateThumbnailPath(HERO_SLUGS.left, "desktop", day.key)} alt="" kind="desktop" sizes="240px" />
-      <WallpaperThumb src={templateThumbnailPath(HERO_SLUGS.right, "desktop", day.key)} alt="" kind="desktop" sizes="240px" />
+      <WallpaperThumb src={templateThumbnailPath(HERO_SLUGS.right, "desktop", day.key, countdown)} alt="" kind="desktop" sizes="240px" />
     </div>
   );
 }
 
 /** Lets people see the whole idea in one tap: change the day or the device and the wallpaper changes with it. */
-export function HeroDemo({ days }: HeroDemoProps) {
+export function HeroDemo({ days, countdown }: HeroDemoProps) {
   const { kind, setKind } = useLandingDevice();
   const [dayId, setDayId] = useState<HeroDayId>("today");
   const day = days.find((entry) => entry.id === dayId) ?? days[1];
@@ -68,7 +68,7 @@ export function HeroDemo({ days }: HeroDemoProps) {
     <div className="flex min-w-0 flex-col items-center gap-5 overflow-hidden rounded-3xl bg-muted px-4 py-6">
       <DeviceToggle value={kind} onValueChange={setKind} className="bg-border/70 dark:bg-secondary" />
       <div className="flex w-full items-center justify-center sm:min-h-[30rem]">
-        {kind === "desktop" ? <ComputerScene day={day} /> : <PhoneScene day={day} />}
+        {kind === "desktop" ? <ComputerScene day={day} countdown={countdown} /> : <PhoneScene day={day} countdown={countdown} />}
       </div>
       <Segmented
         value={dayId}

@@ -12,7 +12,10 @@ export const HOME_LINKS = {
 
 export const HOME_LOCALE = "en-US";
 
-export const HERO_SLUGS = { left: "sun-dial", main: "month-calendar", right: "year-progress" } as const;
+export const HERO_SLUGS = { left: "github", main: "year-progress", right: "countdown" } as const;
+
+/** The sample countdown is pinned to today, so it ticks when people change the day. */
+export const HERO_COUNTDOWN_DAYS = { before: 30, after: 60 } as const;
 
 export const HERO_COPY = {
   title: "A wallpaper that updates itself every day",
@@ -21,8 +24,8 @@ export const HERO_COPY = {
   facts: "Free and open source. No app to install.",
   linkCopied: "Link copied. Paste it into your browser.",
   demoLabel: "Preview another day",
-  phoneAlt: (date: string) => `iPhone lock screen with the Month Calendar wallpaper for ${date}`,
-  computerAlt: (date: string) => `Computer desktop with the Month Calendar wallpaper for ${date}`,
+  phoneAlt: (date: string) => `iPhone lock screen with the Year Progress wallpaper for ${date}`,
+  computerAlt: (date: string) => `Computer desktop with the Year Progress wallpaper for ${date}`,
   days: [
     { id: "yesterday", label: "Yesterday", offset: -1 },
     { id: "today", label: "Today", offset: 0 },
@@ -42,22 +45,9 @@ export const HOW_COPY = {
   ],
 } as const;
 
-export const HOW_PICK_SLUGS = ["countdown", "life-calendar", "moon", "goal-pace"] as const;
+export const HOW_PICK_SLUGS = ["year-progress", "github", "countdown", "quotes"] as const;
 
 export const HOW_PRESET_IDS = ["midnight", "sunset", "northern", "blush", "dune", "paper"] as const;
-
-export const FEATURED_SLUGS = [
-  "year-progress",
-  "countdown",
-  "month-calendar",
-  "life-calendar",
-  "github",
-  "quotes",
-  "moon",
-  "streak",
-  "sun-dial",
-  "week-ahead",
-] as const;
 
 /** Full rows on each device: five phones or three computer screens across. */
 export const FEATURED_COUNT = { iphone: 10, desktop: 9 } as const;

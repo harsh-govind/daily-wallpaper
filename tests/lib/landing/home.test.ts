@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { FEATURED_SLUGS, HERO_SLUGS, HOW_PICK_SLUGS, HOW_PRESET_IDS } from "@/constants/landing/home";
+import { HERO_SLUGS, HOW_PICK_SLUGS, HOW_PRESET_IDS } from "@/constants/landing/home";
 import { STYLE_PRESETS } from "@/constants/templates/presets";
-import { heroDays } from "@/lib/landing/home";
+import { heroCountdown, heroDays } from "@/lib/landing/home";
 import { findTemplateDefinition } from "@/lib/templates/registry";
 
 describe("hero days", () => {
@@ -15,9 +15,15 @@ describe("hero days", () => {
   });
 });
 
+describe("hero countdown", () => {
+  it("stays on fixed dates so the days left change with the day", () => {
+    expect(heroCountdown("2026-12-22")).toEqual({ start: "2026-11-22", target: "2027-02-20" });
+  });
+});
+
 describe("landing picks", () => {
   it("only features templates and presets that exist", () => {
-    for (const slug of [...FEATURED_SLUGS, ...HOW_PICK_SLUGS, ...Object.values(HERO_SLUGS)]) {
+    for (const slug of [...HOW_PICK_SLUGS, ...Object.values(HERO_SLUGS)]) {
       expect(findTemplateDefinition(slug), slug).not.toBeNull();
     }
 

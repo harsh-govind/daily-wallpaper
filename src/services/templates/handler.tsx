@@ -51,10 +51,12 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
   const todayKey = resolveSampleToday(params.get(TEMPLATE_QUERY_KEYS.date), todayInTimeZone(timeZone), sample);
   const thumbnail = params.get(TEMPLATE_QUERY_KEYS.size) === "thumb";
   const fields = templateFields(definition);
+  // Samples keep their own content, but previews can pick the screen and pin the dates.
+  const sampleOverrides = [...DEVICE_FIELDS, ...definition.fields.filter((field) => field.type === "date")];
   const values = sample
     ? {
         ...sampleOptionValues(fields, definition.sampleValues ?? {}, todayKey),
-        ...presentOptionValues(DEVICE_FIELDS, params, todayKey),
+        ...presentOptionValues(sampleOverrides, params, todayKey),
       }
     : parseOptionValues(fields, params, todayKey);
   const missing = sample ? undefined : missingRequiredField(fields, values);

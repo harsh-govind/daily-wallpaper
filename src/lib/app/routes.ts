@@ -27,11 +27,12 @@ export function templateDevicePath(slug: string, { kind, defaultKind }: GalleryD
     : `${templatePath(slug)}?${COMMON_FIELD_KEYS.screen}=${kind}`;
 }
 
-export function templateThumbnailPath(slug: string, kind: DeviceKind = "iphone", dateKey?: string) {
+export function templateThumbnailPath(slug: string, kind: DeviceKind = "iphone", dateKey?: string, extra: Record<string, string> = {}) {
   return templateImagePath(
     slug,
     new URLSearchParams({
       ...THUMBNAIL_QUERY,
+      ...extra,
       ...(kind === "desktop" ? DESKTOP_THUMBNAIL_QUERY : {}),
       ...(dateKey ? { [TEMPLATE_QUERY_KEYS.date]: dateKey } : {}),
     }),

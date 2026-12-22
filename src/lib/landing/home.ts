@@ -1,4 +1,5 @@
-import { HERO_COPY, HOME_LOCALE } from "@/constants/landing/home";
+import { HERO_COPY, HERO_COUNTDOWN_DAYS, HOME_LOCALE } from "@/constants/landing/home";
+import { COUNTDOWN_FIELD_KEYS } from "@/constants/templates/countdown/definition";
 import { addDays, parseDateKey } from "@/lib/utils/date";
 import type { HeroDay } from "@/types/landing/home";
 
@@ -18,4 +19,11 @@ export function heroDays(todayKey: string): HeroDay[] {
       }),
     };
   });
+}
+
+export function heroCountdown(todayKey: string): Record<string, string> {
+  return {
+    [COUNTDOWN_FIELD_KEYS.start]: addDays(todayKey, -HERO_COUNTDOWN_DAYS.before),
+    [COUNTDOWN_FIELD_KEYS.target]: addDays(todayKey, HERO_COUNTDOWN_DAYS.after),
+  };
 }

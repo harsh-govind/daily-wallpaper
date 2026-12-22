@@ -25,6 +25,11 @@ export type HeroDay = {
 
 export type HeroDemoProps = {
   days: HeroDay[];
+  countdown: Record<string, string>;
+};
+
+export type HeroSceneProps = Pick<HeroDemoProps, "countdown"> & {
+  day: HeroDay;
 };
 
 export type HeroSectionProps = {
