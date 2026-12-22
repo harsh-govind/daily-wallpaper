@@ -2,7 +2,7 @@ export type TextFont = "sans" | "serif" | "serif-italic";
 
 export type TextSize = "auto" | "small" | "medium" | "large";
 
-export type TextAlign = "left" | "center";
+export type TextAlign = "left" | "center" | "right";
 
 export type TextBlockContent = {
   eyebrow?: string;

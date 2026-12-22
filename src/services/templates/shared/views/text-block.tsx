@@ -2,7 +2,9 @@ import { TEXT_AREA_PT, TEXT_BLOCK } from "@/constants/wallpaper/grid";
 import { fitBlock } from "@/lib/wallpaper/layout";
 import { footerLineCount, renderFooter } from "@/services/templates/shared/views/footer";
 import type { FooterLine, TemplateRenderContext } from "@/types/templates/render";
-import type { TextBlockContent } from "@/types/templates/text";
+import type { TextAlign, TextBlockContent } from "@/types/templates/text";
+
+const ITEM_ALIGNMENT = { left: "flex-start", center: "center", right: "flex-end" } as const satisfies Record<TextAlign, string>;
 
 function countLines(text: string, width: number, size: number, charWidth: number) {
   const charsPerLine = Math.max(1, Math.floor(width / (size * charWidth)));
@@ -67,7 +69,6 @@ export function renderTextBlock(
     Math.round(countLines(content.body, block.width, fontSize, charWidth) * fontSize * TEXT_BLOCK.lineHeight + extras),
   );
   const textTop = block.y + Math.round((block.height - textHeight) / 2);
-  const alignItems = content.align === "center" ? "center" : "flex-start";
 
   return [
     <div
@@ -81,7 +82,7 @@ export function renderTextBlock(
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
-        alignItems,
+        alignItems: ITEM_ALIGNMENT[content.align],
         textAlign: content.align,
         gap: px(TEXT_BLOCK.stackGapPt),
       }}

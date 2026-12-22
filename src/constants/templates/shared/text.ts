@@ -12,7 +12,7 @@ export const TEXT_FONTS = ["sans", "serif", "serif-italic"] as const satisfies r
 
 export const TEXT_SIZES = ["auto", "small", "medium", "large"] as const satisfies readonly TextSize[];
 
-export const TEXT_ALIGNS = ["left", "center"] as const satisfies readonly TextAlign[];
+export const TEXT_ALIGNS = ["left", "center", "right"] as const satisfies readonly TextAlign[];
 
 export const TEXT_STYLE_FIELDS: TemplateField[] = [
   {
@@ -51,6 +51,7 @@ export const TEXT_STYLE_FIELDS: TemplateField[] = [
     options: [
       { value: "left", label: "Left" },
       { value: "center", label: "Center" },
+      { value: "right", label: "Right" },
     ],
     defaultValue: "left",
   },
