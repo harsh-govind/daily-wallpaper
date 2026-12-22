@@ -64,13 +64,25 @@ function parseFieldValue(field: TemplateField, raw: string | null, todayKey: str
   }
 }
 
+/** Falls back to a renamed field's old key, but only for a value the field still knows. */
+function rawFieldValue(field: TemplateField, params: URLSearchParams) {
+  const raw = params.get(field.key);
+
+  if (raw !== null || !field.legacyKey) {
+    return raw;
+  }
+
+  const legacy = params.get(field.legacyKey);
+  return field.type === "select" && !field.options.some((option) => option.value === legacy) ? null : legacy;
+}
+
 export function parseOptionValues(
   fields: TemplateField[],
   params: URLSearchParams,
   todayKey: string,
 ): OptionValues {
   return Object.fromEntries(
-    fields.map((field) => [field.key, parseFieldValue(field, params.get(field.key), todayKey)]),
+    fields.map((field) => [field.key, parseFieldValue(field, rawFieldValue(field, params), todayKey)]),
   );
 }
 

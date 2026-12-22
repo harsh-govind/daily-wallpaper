@@ -71,3 +71,24 @@ describe("template option keys", () => {
     }
   });
 });
+
+describe("renamed option keys", () => {
+  it("keeps a count style saved under its old name", () => {
+    for (const slug of ["countdown", "streak"]) {
+      const values = parseOptionValues(fieldsOf(slug), new URLSearchParams("display=number"), "2026-12-22");
+
+      expect(values.countStyle, slug).toBe("number");
+      expect(values.display, slug).not.toBe("number");
+    }
+  });
+
+  it("prefers the new name and ignores a monitor under the old one", () => {
+    const fields = fieldsOf("countdown");
+
+    expect(parseOptionValues(fields, new URLSearchParams("display=number&countStyle=bar"), "2026-12-22").countStyle).toBe("bar");
+    expect(parseOptionValues(fields, new URLSearchParams("display=uhd4k"), "2026-12-22")).toMatchObject({
+      countStyle: "dots",
+      display: "uhd4k",
+    });
+  });
+});
