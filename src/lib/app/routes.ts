@@ -1,7 +1,10 @@
 import { API_ROUTES, ROUTES } from "@/constants/app/routes";
 import { SHARE_IMAGE_SEGMENT } from "@/constants/share/copy";
-import { TEMPLATE_QUERY_KEYS, THUMBNAIL_QUERY } from "@/constants/templates/shared/api";
+import { COMMON_FIELD_KEYS } from "@/constants/templates/shared/common-fields";
+import { DESKTOP_THUMBNAIL_QUERY, TEMPLATE_QUERY_KEYS, THUMBNAIL_QUERY } from "@/constants/templates/shared/api";
 import { savedOptionsToParams } from "@/lib/wallpapers/options";
+import type { DeviceKind } from "@/types/devices/device";
+import type { GalleryDevice } from "@/types/templates/gallery";
 import type { SavedWallpaperRecord, WallpaperAction } from "@/types/wallpapers/saved";
 
 export function templatePath(slug: string) {
@@ -17,10 +20,21 @@ export function templateImagePath(slug: string, params?: URLSearchParams) {
   return params && params.size ? `${path}?${params}` : path;
 }
 
-export function dailyThumbnailPath(slug: string, todayKey: string) {
+/** Opens the editor on the chosen device, unless it's the one this visitor gets anyway on a phone. */
+export function templateDevicePath(slug: string, { kind, defaultKind }: GalleryDevice) {
+  return kind === "iphone" && defaultKind === "iphone"
+    ? templatePath(slug)
+    : `${templatePath(slug)}?${COMMON_FIELD_KEYS.screen}=${kind}`;
+}
+
+export function templateThumbnailPath(slug: string, kind: DeviceKind = "iphone", dateKey?: string) {
   return templateImagePath(
     slug,
-    new URLSearchParams({ ...THUMBNAIL_QUERY, [TEMPLATE_QUERY_KEYS.date]: todayKey }),
+    new URLSearchParams({
+      ...THUMBNAIL_QUERY,
+      ...(kind === "desktop" ? DESKTOP_THUMBNAIL_QUERY : {}),
+      ...(dateKey ? { [TEMPLATE_QUERY_KEYS.date]: dateKey } : {}),
+    }),
   );
 }
 

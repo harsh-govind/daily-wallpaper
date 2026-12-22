@@ -1,4 +1,18 @@
+import type { ReactNode } from "react";
+
 import type { DesktopModel } from "@/types/devices/desktop";
+import type { DeviceKind } from "@/types/devices/device";
+
+export type LandingDeviceValue = {
+  kind: DeviceKind;
+  setKind: (kind: DeviceKind) => void;
+  defaultKind: DeviceKind;
+};
+
+export type LandingDeviceProviderProps = {
+  initial: DeviceKind;
+  children: ReactNode;
+};
 
 export type HeroDayId = "yesterday" | "today" | "tomorrow";
 
@@ -25,8 +39,4 @@ export type DesktopSampleProps = {
   device: DesktopModel;
   imageUrl: string;
   label: string;
-};
-
-export type PrimaryCtaProps = {
-  href: string;
 };

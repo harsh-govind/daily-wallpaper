@@ -23,7 +23,7 @@ export function HeroSection({ todayKey }: HeroSectionProps) {
           {HERO_COPY.lead}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <PrimaryCta href={HOME_LINKS.templates} />
+          <PrimaryCta />
           <Button size="lg" variant="outline" asChild>
             <a href={HOME_LINKS.how}>{HERO_COPY.how}</a>
           </Button>

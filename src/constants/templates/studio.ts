@@ -31,7 +31,6 @@ export const STUDIO_COPY = {
   undo: "Undo",
   tabsLabel: "Settings",
   previewLabel: "Preview",
-  screenLabel: "Screen",
   showOverlay: "Show clock and buttons",
   showDesktopOverlay: "Show menu bar and dock",
   rendering: "Drawing your wallpaper…",

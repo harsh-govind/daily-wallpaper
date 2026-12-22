@@ -2,20 +2,20 @@ import Link from "next/link";
 
 import { WallpaperThumb } from "@/components/templates/preview/wallpaper-thumb";
 import { GALLERY_COPY, GALLERY_THUMB_SIZES } from "@/constants/templates/gallery";
-import { THUMBNAIL_QUERY } from "@/constants/templates/shared/api";
-import { templateImagePath, templatePath } from "@/lib/app/routes";
+import { templateDevicePath, templateThumbnailPath } from "@/lib/app/routes";
 import { needsCaption } from "@/lib/templates/gallery";
 import type { TemplateCardProps } from "@/types/components/templates";
 
-export function TemplateCard({ template, priority }: TemplateCardProps) {
+export function TemplateCard({ template, kind, defaultKind, priority }: TemplateCardProps) {
   return (
     <Link
-      href={templatePath(template.slug)}
+      href={templateDevicePath(template.slug, { kind, defaultKind })}
       className="group flex flex-col rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
     >
       <WallpaperThumb
-        src={templateImagePath(template.slug, new URLSearchParams(THUMBNAIL_QUERY))}
+        src={templateThumbnailPath(template.slug, kind)}
         alt={GALLERY_COPY.previewAlt(template.name)}
+        kind={kind}
         sizes={GALLERY_THUMB_SIZES}
         priority={priority}
         className="transition-transform duration-200 pointer-fine:group-hover:-translate-y-1"

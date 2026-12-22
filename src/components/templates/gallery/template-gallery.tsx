@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { PageShell } from "@/components/layout/page-shell";
 import { GallerySection } from "@/components/templates/gallery/gallery-section";
+import { DeviceToggle } from "@/components/templates/preview/device-toggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -17,10 +18,12 @@ import { filterTemplates, galleryHref, parseGalleryCategory } from "@/lib/templa
 import { splitByPopularity } from "@/lib/templates/registry";
 import { cn } from "@/lib/utils";
 import type { TemplateGalleryProps } from "@/types/components/templates";
+import type { DeviceKind } from "@/types/devices/device";
 import type { GalleryFilter } from "@/types/templates/gallery";
 
-export function TemplateGallery({ initialQuery, initialCategory }: TemplateGalleryProps) {
+export function TemplateGallery({ initialQuery, initialCategory, initialKind, defaultKind }: TemplateGalleryProps) {
   const [filter, setFilter] = useState<GalleryFilter>({ query: initialQuery, category: initialCategory });
+  const [kind, setKind] = useState<DeviceKind>(initialKind);
   const templates = filterTemplates(TEMPLATE_DEFINITIONS, filter);
   const filtered = filter.query.trim() !== "" || filter.category !== "all";
   const sections = splitByPopularity(templates);
@@ -29,17 +32,25 @@ export function TemplateGallery({ initialQuery, initialCategory }: TemplateGalle
     ? GALLERY_COPY.results(templates.length)
     : `${activeLabel}: ${GALLERY_COPY.results(templates.length)}`;
 
-  function change(next: Partial<GalleryFilter>) {
+  const grid = { kind, defaultKind };
+
+  function change(next: Partial<GalleryFilter>, nextKind = kind) {
     const merged = { ...filter, ...next };
     setFilter(merged);
-    window.history.replaceState(null, "", galleryHref(ROUTES.templates, merged));
+    setKind(nextKind);
+    window.history.replaceState(null, "", galleryHref(ROUTES.templates, merged, { kind: nextKind, defaultKind }));
   }
 
   return (
     <PageShell wide className="pt-8 pb-20 sm:pt-12 sm:pb-24">
       <div className={PAGE_CONTAINER_CLASS}>
-        <h1 className={PAGE_TITLE_CLASS}>{GALLERY_COPY.heading}</h1>
-        <p className="mt-2 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">{GALLERY_COPY.intro}</p>
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h1 className={PAGE_TITLE_CLASS}>{GALLERY_COPY.heading}</h1>
+            <p className="mt-2 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">{GALLERY_COPY.intro}</p>
+          </div>
+          <DeviceToggle value={kind} onValueChange={(next) => change({}, next)} className="shrink-0" />
+        </div>
       </div>
 
       <search className="mt-5 block bg-background md:sticky md:top-16 md:z-30">
@@ -103,11 +114,11 @@ export function TemplateGallery({ initialQuery, initialCategory }: TemplateGalle
             </Button>
           </div>
         ) : filtered ? (
-          <GallerySection id="matching-templates" title={resultsTitle} templates={templates} priority />
+          <GallerySection id="matching-templates" title={resultsTitle} templates={templates} {...grid} priority />
         ) : (
           <>
-            <GallerySection id="popular-templates" title={GALLERY_SECTIONS.popular} templates={sections.popular} priority />
-            <GallerySection id="more-templates" title={GALLERY_SECTIONS.more} templates={sections.more} />
+            <GallerySection id="popular-templates" title={GALLERY_SECTIONS.popular} templates={sections.popular} {...grid} priority />
+            <GallerySection id="more-templates" title={GALLERY_SECTIONS.more} templates={sections.more} {...grid} />
           </>
         )}
       </div>

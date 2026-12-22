@@ -18,6 +18,8 @@ export const DESKTOP_POSITIONS: DesktopPositionOption[] = [
   { id: "right", label: "Right" },
 ];
 
+export const DEVICE_TOGGLE_LABEL = "Preview on";
+
 export const DESKTOP_THUMBNAIL_WIDTH = 640;
 
 export const DESKTOP_PREVIEW_CHROME_PT = {

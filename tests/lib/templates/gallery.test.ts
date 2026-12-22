@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 
 import { TEMPLATE_DEFINITIONS } from "@/constants/templates/registry";
+import { templateDevicePath } from "@/lib/app/routes";
 import {
   filterTemplates,
   galleryHref,
   needsCaption,
   needsPhrase,
+  parseDeviceKind,
   parseGalleryCategory,
   templateNeeds,
 } from "@/lib/templates/gallery";
@@ -71,5 +73,26 @@ describe("gallery filter", () => {
   it("keeps the filter in the address", () => {
     expect(galleryHref("/templates", { query: "", category: "all" })).toBe("/templates");
     expect(galleryHref("/templates", { query: " moon ", category: "sky" })).toBe("/templates?q=moon&category=sky");
+  });
+});
+
+describe("gallery device", () => {
+  it("only puts the device in the address when it isn't the visitor's default", () => {
+    const everything = { query: "", category: "all" } as const;
+
+    expect(galleryHref("/templates", everything, { kind: "desktop", defaultKind: "desktop" })).toBe("/templates");
+    expect(galleryHref("/templates", everything, { kind: "desktop", defaultKind: "iphone" })).toBe("/templates?screen=desktop");
+    expect(galleryHref("/templates", everything, { kind: "iphone", defaultKind: "desktop" })).toBe("/templates?screen=iphone");
+  });
+
+  it("opens the editor on the device being browsed", () => {
+    expect(templateDevicePath("moon", { kind: "iphone", defaultKind: "iphone" })).toBe("/templates/moon");
+    expect(templateDevicePath("moon", { kind: "desktop", defaultKind: "desktop" })).toBe("/templates/moon?screen=desktop");
+    expect(templateDevicePath("moon", { kind: "iphone", defaultKind: "desktop" })).toBe("/templates/moon?screen=iphone");
+  });
+
+  it("falls back to the visitor's device", () => {
+    expect(parseDeviceKind("desktop", "iphone")).toBe("desktop");
+    expect(parseDeviceKind("tv", "iphone")).toBe("iphone");
   });
 });

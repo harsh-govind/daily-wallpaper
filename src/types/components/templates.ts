@@ -54,6 +54,9 @@ export type ColorControlProps = FieldControlProps<ColorField, string>;
 
 export type TemplateCardProps = {
   template: TemplateDefinition;
+  kind: DeviceKind;
+  /** The device this visitor gets without choosing, which links then leave out. */
+  defaultKind: DeviceKind;
   priority?: boolean;
 };
 
@@ -151,6 +154,8 @@ export type PresetStripProps = {
 export type TemplateGalleryProps = {
   initialQuery: string;
   initialCategory: GalleryCategory;
+  initialKind: DeviceKind;
+  defaultKind: DeviceKind;
 };
 
 export type TemplatesPageProps = {
@@ -162,6 +167,8 @@ export type WallpaperThumbProps = {
   alt: string;
   kind?: DeviceKind;
   clock?: boolean;
+  /** Shown in the menu bar of a desktop thumbnail. */
+  date?: string;
   priority?: boolean;
   sizes: string;
   className?: string;
@@ -170,6 +177,17 @@ export type WallpaperThumbProps = {
 export type GallerySectionProps = {
   id: string;
   title: string;
+} & TemplateGridProps;
+
+export type TemplateGridProps = {
   templates: TemplateDefinition[];
+  kind: DeviceKind;
+  defaultKind: DeviceKind;
   priority?: boolean;
+};
+
+export type DeviceToggleProps = {
+  value: DeviceKind;
+  onValueChange: (kind: DeviceKind) => void;
+  className?: string;
 };

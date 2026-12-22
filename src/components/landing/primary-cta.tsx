@@ -6,13 +6,16 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { SAFARI_SCHEME_PREFIX } from "@/constants/landing/environment";
-import { HERO_COPY } from "@/constants/landing/home";
+import { HERO_COPY, HOME_LINKS } from "@/constants/landing/home";
+import { useLandingDevice } from "@/hooks/landing/use-landing-device";
 import { useLandingEnvironment } from "@/hooks/landing/use-landing-environment";
 import { ctaLabel, isInAppBrowser } from "@/lib/landing/environment";
-import type { PrimaryCtaProps } from "@/types/landing/home";
+import { galleryHref } from "@/lib/templates/gallery";
 
-export function PrimaryCta({ href }: PrimaryCtaProps) {
+export function PrimaryCta() {
   const environment = useLandingEnvironment();
+  const { kind, defaultKind } = useLandingDevice();
+  const href = galleryHref(HOME_LINKS.templates, { query: "", category: "all" }, { kind, defaultKind });
   const content = (
     <>
       {ctaLabel(environment)}

@@ -1,8 +1,10 @@
 import { TEMPLATE_CATEGORIES } from "@/constants/templates/categories";
 import { GALLERY_COPY, GALLERY_PARAMS, NEEDS_LABEL_OVERRIDES } from "@/constants/templates/gallery";
+import { COMMON_FIELD_KEYS, DEVICE_KIND_OPTIONS } from "@/constants/templates/shared/common-fields";
 import { isFieldVisible } from "@/lib/templates/options";
+import type { DeviceKind } from "@/types/devices/device";
 import type { OptionValues, TemplateDefinition, TemplateField } from "@/types/templates/definition";
-import type { GalleryCategory, GalleryFilter } from "@/types/templates/gallery";
+import type { GalleryCategory, GalleryDevice, GalleryFilter } from "@/types/templates/gallery";
 
 function isInputField(field: TemplateField) {
   return field.type === "text" || field.type === "date" || field.type === "textarea";
@@ -74,7 +76,11 @@ export function filterTemplates(templates: readonly TemplateDefinition[], { quer
   });
 }
 
-export function galleryHref(path: string, { query, category }: GalleryFilter) {
+export function parseDeviceKind(value: string | null | undefined, fallback: DeviceKind): DeviceKind {
+  return DEVICE_KIND_OPTIONS.find((option) => option.value === value)?.value ?? fallback;
+}
+
+export function galleryHref(path: string, { query, category }: GalleryFilter, device?: GalleryDevice) {
   const params = new URLSearchParams();
 
   if (query.trim()) {
@@ -83,6 +89,10 @@ export function galleryHref(path: string, { query, category }: GalleryFilter) {
 
   if (category !== "all") {
     params.set(GALLERY_PARAMS.category, category);
+  }
+
+  if (device && device.kind !== device.defaultKind) {
+    params.set(COMMON_FIELD_KEYS.screen, device.kind);
   }
 
   return params.size ? `${path}?${params}` : path;

@@ -15,13 +15,14 @@ export const HOME_LOCALE = "en-US";
 export const HERO_SLUGS = { left: "sun-dial", main: "month-calendar", right: "year-progress" } as const;
 
 export const HERO_COPY = {
-  title: "A lock screen that updates itself every day",
-  lead: "Pick a wallpaper like a countdown, a calendar or your year in dots. It redraws with today’s numbers and sets itself on your iPhone, Mac or PC.",
+  title: "A wallpaper that updates itself every day",
+  lead: "Pick a design like a countdown, a calendar or your year in dots. It redraws with today’s numbers and sets itself on your iPhone, Mac or PC.",
   how: "See how it works",
   facts: "Free and open source. No app to install.",
   linkCopied: "Link copied. Paste it into your browser.",
   demoLabel: "Preview another day",
-  demoAlt: (date: string) => `iPhone lock screen with the Month Calendar wallpaper for ${date}`,
+  phoneAlt: (date: string) => `iPhone lock screen with the Month Calendar wallpaper for ${date}`,
+  computerAlt: (date: string) => `Computer desktop with the Month Calendar wallpaper for ${date}`,
   days: [
     { id: "yesterday", label: "Yesterday", offset: -1 },
     { id: "today", label: "Today", offset: 0 },
@@ -37,7 +38,7 @@ export const HOW_COPY = {
   steps: [
     { id: "pick", title: "Pick a template", body: "Calendars, countdowns, habits, weather, art and more." },
     { id: "personalize", title: "Make it yours", body: "Add your dates, choose a style and watch the preview change as you go." },
-    { id: "automate", title: "Set it up once", body: "We walk you through it step by step. After that, a new wallpaper arrives every day." },
+    { id: "automate", title: "Set it up once", body: "We walk you through it on your iPhone, Mac or PC. After that, a new wallpaper arrives every day." },
   ],
 } as const;
 
@@ -57,6 +58,9 @@ export const FEATURED_SLUGS = [
   "sun-dial",
   "week-ahead",
 ] as const;
+
+/** Full rows on each device: five phones or three computer screens across. */
+export const FEATURED_COUNT = { iphone: 10, desktop: 9 } as const;
 
 export const FEATURED_COPY = {
   title: "Popular templates",

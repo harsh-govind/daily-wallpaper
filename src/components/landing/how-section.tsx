@@ -3,28 +3,15 @@ import type { ReactNode } from "react";
 import { Check } from "lucide-react";
 import Link from "next/link";
 
+import { PickVisual } from "@/components/landing/pick-visual";
 import { PresetSwatchTile } from "@/components/templates/studio/preset-swatch";
-import { WallpaperThumb } from "@/components/templates/preview/wallpaper-thumb";
 import { PAGE_CONTAINER_CLASS, SECTION_TITLE_CLASS, TEXT_LINK_CLASS } from "@/constants/app/shell";
-import { HOME_LINKS, HOW_COPY, HOW_PICK_SLUGS, HOW_PRESET_IDS } from "@/constants/landing/home";
+import { HOME_LINKS, HOW_COPY, HOW_PRESET_IDS } from "@/constants/landing/home";
 import { STYLE_PRESETS } from "@/constants/templates/presets";
-import { THUMBNAIL_QUERY } from "@/constants/templates/shared/api";
-import { templateImagePath } from "@/lib/app/routes";
 import { cn } from "@/lib/utils";
 
 const VISUALS: Record<(typeof HOW_COPY.steps)[number]["id"], ReactNode> = {
-  pick: (
-    <div className="grid w-full grid-cols-4 gap-2.5 self-start px-6 pt-8">
-      {HOW_PICK_SLUGS.map((slug) => (
-        <WallpaperThumb
-          key={slug}
-          src={templateImagePath(slug, new URLSearchParams(THUMBNAIL_QUERY))}
-          alt=""
-          sizes="80px"
-        />
-      ))}
-    </div>
-  ),
+  pick: <PickVisual />,
   personalize: (
     <div className="grid w-full max-w-72 grid-cols-3 gap-2.5 px-6">
       {STYLE_PRESETS.filter((preset) => HOW_PRESET_IDS.some((id) => id === preset.id)).map((preset, index) => (
