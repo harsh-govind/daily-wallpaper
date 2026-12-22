@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, ImagePlus } from "lucide-react";
+import { ImagePlus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -179,9 +179,7 @@ export function TemplateStudio({ slug, saved, preferences, setup }: TemplateStud
               <StudioFields groups={groups.content} {...fieldProps} />
             </TabsContent>
             <TabsContent value="style" className={PANEL_CLASS}>
-              {groups.photo.length ? (
-                <StudioFields groups={groups.photo} {...fieldProps} />
-              ) : (
+              {studio.values[COMMON_FIELD_KEYS.backdrop] === "photo" ? null : (
                 <div className="flex flex-col gap-2">
                   <Button variant="outline" onClick={studio.startPhoto}>
                     <ImagePlus />
@@ -190,20 +188,10 @@ export function TemplateStudio({ slug, saved, preferences, setup }: TemplateStud
                   <p className="text-[13px] leading-relaxed text-pretty text-muted-foreground">{PHOTO_COPY.startHint}</p>
                 </div>
               )}
+              <StudioFields groups={groups.background} {...fieldProps} />
               <PresetStrip activeId={studio.activePresetId} onApply={studio.applyPreset} />
               <StudioFields groups={groups.colors} {...fieldProps} />
-              <details className="group border-t border-border pt-2">
-                <summary className="flex h-11 cursor-pointer list-none items-center justify-between rounded-lg text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
-                  {STUDIO_COPY.fineTune}
-                  <ChevronDown
-                    aria-hidden="true"
-                    className="size-5 text-muted-foreground transition-transform group-open:rotate-180"
-                  />
-                </summary>
-                <div className="flex flex-col gap-8 pt-4">
-                  <StudioFields groups={groups.fineTune} {...fieldProps} />
-                </div>
-              </details>
+              <StudioFields groups={groups.dots} {...fieldProps} />
             </TabsContent>
             <TabsContent value="device" className={PANEL_CLASS}>
               <p className="leading-relaxed text-pretty text-muted-foreground">

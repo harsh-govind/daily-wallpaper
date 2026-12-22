@@ -36,27 +36,20 @@ export function buildTemplateQuery(
   return params;
 }
 
-const STYLE_GROUPS: readonly string[] = [FIELD_GROUPS.backdrop, FIELD_GROUPS.dots];
+const TAB_GROUPS: readonly string[] = [FIELD_GROUPS.colors, FIELD_GROUPS.backdrop, FIELD_GROUPS.dots, FIELD_GROUPS.device];
 
 export function splitStudioGroups(groups: FieldGroupEntry<TemplateField>[]): StudioGroups {
   const device = groups
     .filter((group) => group.title === FIELD_GROUPS.device)
     .map((group) => ({ ...group, fields: group.fields.filter((field) => field.key !== COMMON_FIELD_KEYS.screen) }));
 
-  const photo = groups.filter((group) => group.title === FIELD_GROUPS.photo);
-  const panel = photo.length ? groups.flatMap((group) => group.fields).filter((field) => field.key === COMMON_FIELD_KEYS.panel) : [];
-  const fineTune = groups
-    .filter((group) => STYLE_GROUPS.includes(group.title))
-    .map((group) => ({ ...group, fields: group.fields.filter((field) => !panel.includes(field)) }));
+  const titled = (title: string) => groups.filter((group) => group.title === title);
 
   return {
-    content: groups.filter(
-      (group) =>
-        group.title !== FIELD_GROUPS.colors && group.title !== FIELD_GROUPS.photo && group.title !== FIELD_GROUPS.device && !STYLE_GROUPS.includes(group.title),
-    ),
-    colors: groups.filter((group) => group.title === FIELD_GROUPS.colors),
-    fineTune,
-    photo: photo.map((group) => ({ ...group, fields: [...group.fields, ...panel] })),
+    content: groups.filter((group) => !TAB_GROUPS.includes(group.title)),
+    background: titled(FIELD_GROUPS.backdrop),
+    colors: titled(FIELD_GROUPS.colors),
+    dots: titled(FIELD_GROUPS.dots),
     device,
   };
 }

@@ -15,7 +15,6 @@ export const FIELD_GROUPS = {
   text: "Text",
   colors: "Colors",
   backdrop: "Background",
-  photo: "Your photo",
   dots: "Dots",
   device: "Device",
 } as const;
@@ -161,7 +160,6 @@ export const STYLE_FIELDS: TemplateField[] = [
     key: COMMON_FIELD_KEYS.backdrop,
     label: "Style",
     group: FIELD_GROUPS.backdrop,
-    hint: "Built from your palette colors.",
     type: "select",
     options: BACKDROP_OPTIONS,
     defaultValue: "solid",
@@ -190,7 +188,7 @@ export const STYLE_FIELDS: TemplateField[] = [
   {
     key: COMMON_FIELD_KEYS.photo,
     label: "Photo",
-    group: FIELD_GROUPS.photo,
+    group: FIELD_GROUPS.backdrop,
     type: "photo",
     defaultValue: "",
     showWhen: ON_PHOTO,
@@ -198,7 +196,7 @@ export const STYLE_FIELDS: TemplateField[] = [
   {
     key: COMMON_FIELD_KEYS.photoX,
     label: "Left to right",
-    group: FIELD_GROUPS.photo,
+    group: FIELD_GROUPS.backdrop,
     hint: "Slides a wide photo to choose the part that shows.",
     type: "number",
     min: 0,
@@ -211,7 +209,7 @@ export const STYLE_FIELDS: TemplateField[] = [
   {
     key: COMMON_FIELD_KEYS.photoY,
     label: "Top to bottom",
-    group: FIELD_GROUPS.photo,
+    group: FIELD_GROUPS.backdrop,
     hint: "Slides a tall photo to choose the part that shows.",
     type: "number",
     min: 0,
@@ -224,7 +222,7 @@ export const STYLE_FIELDS: TemplateField[] = [
   {
     key: COMMON_FIELD_KEYS.photoFade,
     label: "Fade photo",
-    group: FIELD_GROUPS.photo,
+    group: FIELD_GROUPS.backdrop,
     hint: "Fades your photo so the dots and text stand out.",
     type: "number",
     min: 0,
