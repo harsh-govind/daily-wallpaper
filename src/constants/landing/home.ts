@@ -49,9 +49,6 @@ export const HOW_PICK_SLUGS = ["year-progress", "github", "countdown", "quotes"]
 
 export const HOW_PRESET_IDS = ["midnight", "sunset", "northern", "blush", "dune", "paper"] as const;
 
-/** Full rows on each device: five phones or three computer screens across. */
-export const FEATURED_COUNT = { iphone: 10, desktop: 9 } as const;
-
 export const FEATURED_COPY = {
   title: "Popular templates",
   all: (count: number) => `See all ${count} templates`,

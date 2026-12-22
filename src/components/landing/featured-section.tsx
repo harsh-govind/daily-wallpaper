@@ -6,7 +6,7 @@ import { DeviceToggle } from "@/components/templates/preview/device-toggle";
 import { TemplateGrid } from "@/components/templates/gallery/template-grid";
 import { Button } from "@/components/ui/button";
 import { PAGE_CONTAINER_CLASS, SECTION_TITLE_CLASS } from "@/constants/app/shell";
-import { FEATURED_COPY, FEATURED_COUNT, HOME_LINKS } from "@/constants/landing/home";
+import { FEATURED_COPY, HOME_LINKS } from "@/constants/landing/home";
 import { TEMPLATE_DEFINITIONS } from "@/constants/templates/registry";
 import { useLandingDevice } from "@/hooks/landing/use-landing-device";
 import { galleryHref } from "@/lib/templates/gallery";
@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 export function FeaturedSection() {
   const { kind, setKind, defaultKind } = useLandingDevice();
-  const templates = splitByPopularity(TEMPLATE_DEFINITIONS).popular.slice(0, FEATURED_COUNT[kind]);
+  const templates = splitByPopularity(TEMPLATE_DEFINITIONS, kind).popular;
 
   return (
     <section aria-labelledby="featured-title" className="border-t border-border">

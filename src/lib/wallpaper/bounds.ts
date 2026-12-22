@@ -87,7 +87,7 @@ export function contentPanelRect(content: ReactNode, context: TemplateRenderCont
     return null;
   }
 
-  const padding = Math.round(CONTENT_PANEL_PT.padding * scale);
+  const padding = Math.round(CONTENT_PANEL_PT.padding[device.kind] * scale);
   const x = Math.max(0, left - padding);
   const y = Math.max(0, top - padding);
 

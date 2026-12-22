@@ -26,7 +26,7 @@ export function TemplateGallery({ initialQuery, initialCategory, initialKind, de
   const [kind, setKind] = useState<DeviceKind>(initialKind);
   const templates = filterTemplates(TEMPLATE_DEFINITIONS, filter);
   const filtered = filter.query.trim() !== "" || filter.category !== "all";
-  const sections = splitByPopularity(templates);
+  const sections = splitByPopularity(templates, kind);
   const activeLabel = TEMPLATE_CATEGORIES.find((option) => option.id === filter.category)?.label;
   const resultsTitle = filter.category === "all" || !activeLabel
     ? GALLERY_COPY.results(templates.length)

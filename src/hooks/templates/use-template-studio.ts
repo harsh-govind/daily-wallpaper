@@ -19,12 +19,14 @@ import {
   parseOptionValues,
   serializeOptionValues,
 } from "@/lib/templates/options";
+import { withScreen } from "@/lib/templates/desktop-look";
 import { isPresetActive, presetValuesFor } from "@/lib/templates/presets";
 import { findTemplateDefinition, templateFields } from "@/lib/templates/registry";
 import { readStoredValues, saveStoredValues } from "@/lib/templates/storage";
 import { buildTemplateQuery, groupFields, handoffValues } from "@/lib/templates/studio";
 import { currentTimeZone, todayInTimeZone } from "@/lib/utils/date";
 import { parseWidgetPlacement } from "@/lib/wallpaper/options";
+import type { DeviceKind } from "@/types/devices/device";
 import type { OptionValue, OptionValues } from "@/types/templates/definition";
 import type { StylePreset } from "@/types/templates/preset";
 import type { RenderedWallpaper, StudioStatus, TemplateApiError } from "@/types/templates/studio";
@@ -55,7 +57,10 @@ function initialValues(slug: string, saved?: SavedWallpaperRecord, preferences?:
     ...handoffValues(fields, window.location.search),
   };
 
-  return parseOptionValues(fields, new URLSearchParams(serializeOptionValues(seeded)), todayKey);
+  const values = parseOptionValues(fields, new URLSearchParams(serializeOptionValues(seeded)), todayKey);
+  const arrivesOnDesktop = deviceKindOf(values) === "desktop" && deviceKindOf(stored) !== "desktop";
+
+  return arrivesOnDesktop ? withScreen(slug, values, defaultOptionValues(fields, todayKey), "desktop") : values;
 }
 
 export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord, preferences?: UserPreferences | null) {
@@ -150,6 +155,10 @@ export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord, pr
     setValues((current) => ({ ...current, [key]: value }));
   }
 
+  function setScreen(kind: DeviceKind) {
+    setValues((current) => withScreen(slug, current, defaults, kind));
+  }
+
   function reset() {
     setValues(defaults);
   }
@@ -175,6 +184,7 @@ export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord, pr
     groups,
     values,
     setValue,
+    setScreen,
     reset,
     restore,
     applyPreset,

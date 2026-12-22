@@ -13,3 +13,12 @@ export type PresetSwatch = {
   ring: boolean;
   diamond: boolean;
 };
+
+/** Background options a template starts with on a computer. */
+export type DesktopLook = {
+  backdrop: string;
+  backdropPattern?: string;
+  backdropIntensity: number;
+  panel: boolean;
+  grain: boolean;
+};

@@ -2,6 +2,7 @@ import { API_ROUTES, ROUTES } from "@/constants/app/routes";
 import { SHARE_IMAGE_SEGMENT } from "@/constants/share/copy";
 import { COMMON_FIELD_KEYS } from "@/constants/templates/shared/common-fields";
 import { DESKTOP_THUMBNAIL_QUERY, TEMPLATE_QUERY_KEYS, THUMBNAIL_QUERY } from "@/constants/templates/shared/api";
+import { desktopLookQuery } from "@/lib/templates/desktop-look";
 import { savedOptionsToParams } from "@/lib/wallpapers/options";
 import type { DeviceKind } from "@/types/devices/device";
 import type { GalleryDevice } from "@/types/templates/gallery";
@@ -33,7 +34,7 @@ export function templateThumbnailPath(slug: string, kind: DeviceKind = "iphone",
     new URLSearchParams({
       ...THUMBNAIL_QUERY,
       ...extra,
-      ...(kind === "desktop" ? DESKTOP_THUMBNAIL_QUERY : {}),
+      ...(kind === "desktop" ? { ...DESKTOP_THUMBNAIL_QUERY, ...desktopLookQuery(slug) } : {}),
       ...(dateKey ? { [TEMPLATE_QUERY_KEYS.date]: dateKey } : {}),
     }),
   );

@@ -7,6 +7,7 @@ import { DEVICES_COPY } from "@/constants/landing/home";
 import { COMMON_FIELD_KEYS } from "@/constants/templates/shared/common-fields";
 import { sampleImagePath } from "@/lib/app/routes";
 import { findDesktopModel } from "@/lib/devices/desktop";
+import { desktopLookQuery } from "@/lib/templates/desktop-look";
 import { cn } from "@/lib/utils";
 import type { DevicesSectionProps } from "@/types/landing/home";
 
@@ -14,6 +15,7 @@ export function DevicesSection({ todayKey }: DevicesSectionProps) {
   const { slug, display, position } = DEVICES_COPY.sample;
   const device = findDesktopModel(display) ?? DESKTOP_MODELS[0];
   const imageUrl = sampleImagePath(slug, todayKey, {
+    ...desktopLookQuery(slug),
     [COMMON_FIELD_KEYS.screen]: "desktop",
     [COMMON_FIELD_KEYS.display]: device.id,
     [COMMON_FIELD_KEYS.desktopPosition]: position,
