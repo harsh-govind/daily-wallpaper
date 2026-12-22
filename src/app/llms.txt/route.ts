@@ -17,7 +17,7 @@ export function GET() {
     "",
     `> ${APP_DESCRIPTION}`,
     "",
-    "Daily Wallpaper is free and open source (MIT). Pick a template, customize it and save it. A daily iPhone Shortcuts automation fetches a freshly rendered image from your personal link and sets it as the lock screen. No app, no subscription, no watermark.",
+    "Daily Wallpaper is free and open source (MIT). Pick a template, customize it and save it. A daily iPhone Shortcuts automation fetches a freshly rendered image from your personal link and sets it as the lock screen. Every template also renders for Mac and PC displays, and a one-line installer for macOS or Windows keeps the desktop wallpaper fresh every few hours. No app, no subscription, no watermark.",
     "",
     "## Templates",
     "",

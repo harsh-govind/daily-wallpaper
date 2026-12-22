@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 
+import type { DesktopModel } from "@/types/devices/desktop";
 import type { TemplateDefinition } from "@/types/templates/definition";
 
 export type SheetNavItem = {
@@ -56,6 +57,12 @@ export type SheetPhoneProps = {
 
 export type SheetTemplatesProps = {
   todayKey: string;
+};
+
+export type SheetDesktopScreenProps = {
+  device: DesktopModel;
+  imageUrl: string;
+  label: string;
 };
 
 export type SheetCardsInput = {

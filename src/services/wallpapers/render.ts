@@ -11,6 +11,7 @@ import { createTemplateResponse } from "@/services/templates/handler";
 import { cacheRender, readCachedRender } from "@/services/wallpapers/render-cache";
 import { recordFetch } from "@/services/wallpapers/fetch-log";
 import { findWallpaperByPublicId } from "@/services/wallpapers/saved";
+import type { DeviceKind } from "@/types/devices/device";
 import type { TemplateApiError } from "@/types/templates/studio";
 import type { SavedWallpaperRecord } from "@/types/wallpapers/saved";
 
@@ -69,9 +70,9 @@ export async function createSavedWallpaperResponse(publicId: string, request: Re
   return renderSavedWallpaper(wallpaper, request, startedAt);
 }
 
-export async function createDeviceWallpaperResponse(key: string, request: Request) {
+export async function createDeviceWallpaperResponse(key: string, request: Request, kind: DeviceKind = "iphone") {
   const startedAt = Date.now();
-  const wallpaper = await findDeviceWallpaper(key);
+  const wallpaper = await findDeviceWallpaper(key, kind);
 
   if (!wallpaper) {
     return Response.json({ error: DEVICE_ERRORS.notFound }, { status: 404 });

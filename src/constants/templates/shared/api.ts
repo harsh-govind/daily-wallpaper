@@ -21,7 +21,7 @@ export const THUMBNAIL_CACHE_CONTROL = "public, max-age=3600, s-maxage=86400";
 
 export const TEMPLATE_ERRORS = {
   unknownTemplate: "Unknown template.",
-  unsupportedModel: "Unsupported iPhone model.",
+  unsupportedModel: "Unsupported device.",
   missingField: (label: string) => `${label} is required.`,
   generationFailed: "Could not generate the wallpaper.",
   unknown: "Something went wrong.",

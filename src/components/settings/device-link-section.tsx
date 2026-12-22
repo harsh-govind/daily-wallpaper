@@ -21,21 +21,24 @@ import { LABEL_CLASS } from "@/constants/app/shell";
 import { DEVICE_LINK_COPY } from "@/constants/shortcuts/setup";
 import { COPY_FEEDBACK_MS } from "@/constants/templates/studio";
 import { regenerateDeviceLink } from "@/lib/profile/api-client";
-import { personalLink } from "@/lib/shortcuts/links";
+import { desktopLink, personalLink } from "@/lib/shortcuts/links";
 import { cn } from "@/lib/utils";
 import type { DeviceLinkSectionProps } from "@/types/components/settings";
 
 export function DeviceLinkSection({ origin, deviceKey: initialKey }: DeviceLinkSectionProps) {
   const [deviceKey, setDeviceKey] = useState(initialKey);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
   const [regenerating, setRegenerating] = useState(false);
-  const link = personalLink(origin, deviceKey);
+  const links = [
+    { label: DEVICE_LINK_COPY.label, url: personalLink(origin, deviceKey) },
+    { label: DEVICE_LINK_COPY.desktopLabel, url: desktopLink(origin, deviceKey) },
+  ];
 
-  async function copy() {
-    await navigator.clipboard.writeText(link);
-    setCopied(true);
+  async function copy(url: string) {
+    await navigator.clipboard.writeText(url);
+    setCopied(url);
     toast.success(DEVICE_LINK_COPY.copied);
-    window.setTimeout(() => setCopied(false), COPY_FEEDBACK_MS);
+    window.setTimeout(() => setCopied(null), COPY_FEEDBACK_MS);
   }
 
   async function regenerate() {
@@ -53,15 +56,17 @@ export function DeviceLinkSection({ origin, deviceKey: initialKey }: DeviceLinkS
 
   return (
     <SettingsSection title={DEVICE_LINK_COPY.title} description={DEVICE_LINK_COPY.description}>
-      <div className="flex flex-col gap-2 border-t border-foreground pt-2">
-        <p className={cn(LABEL_CLASS, "text-muted-foreground")}>{DEVICE_LINK_COPY.label}</p>
-        <code className="font-mono text-sm break-all">{link}</code>
-      </div>
+      {links.map((link) => (
+        <div key={link.label} className="flex flex-col gap-2 border-t border-foreground pt-2">
+          <p className={cn(LABEL_CLASS, "text-muted-foreground")}>{link.label}</p>
+          <code className="font-mono text-sm break-all">{link.url}</code>
+          <Button size="sm" variant="outline" className="self-start" onClick={() => copy(link.url)}>
+            {copied === link.url ? <Check /> : <Copy />}
+            {DEVICE_LINK_COPY.copy}
+          </Button>
+        </div>
+      ))}
       <div className="flex flex-wrap gap-2">
-        <Button onClick={copy}>
-          {copied ? <Check /> : <Copy />}
-          {DEVICE_LINK_COPY.copy}
-        </Button>
         <AlertDialog>
           <AlertDialogTrigger asChild>
             <Button variant="outline" disabled={regenerating}>

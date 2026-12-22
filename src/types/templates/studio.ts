@@ -1,4 +1,4 @@
-import type { IphoneModel } from "@/types/devices/iphone";
+import type { DeviceModel } from "@/types/devices/device";
 import type { WidgetPlacement } from "@/types/wallpaper/layout";
 
 export type StudioStatus = "idle" | "loading" | "error";
@@ -7,7 +7,7 @@ export type RenderedWallpaper = {
   url: string;
   blob: Blob;
   fileName: string;
-  device: IphoneModel;
+  device: DeviceModel;
   widgets: WidgetPlacement;
 };
 

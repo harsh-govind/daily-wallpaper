@@ -83,19 +83,20 @@ export const SETUP_STEPS = [
 ] as const;
 
 export const DEVICE_LINK_COPY = {
-  title: "Your iPhone link",
-  description: `The ${SHORTCUT_NAME} shortcut fetches this link every day. It serves whichever saved wallpaper you pick with Use on my iPhone, so switching never needs a reinstall.`,
-  label: "Personal link",
+  title: "Your personal links",
+  description: `The ${SHORTCUT_NAME} shortcut and the desktop updater fetch these links every day. Each serves whichever saved wallpaper you pick with Use on my iPhone or Use on my desktop, so switching never needs a reinstall.`,
+  label: "iPhone link",
+  desktopLabel: "Desktop link",
   copy: "Copy link",
   copied: "Link copied",
   regenerate: "Regenerate link",
   regenerating: "Regenerating…",
-  confirmTitle: "Regenerate your iPhone link?",
-  confirmDescription: `The current link stops working right away. Remove the ${SHORTCUT_NAME} shortcut from your iPhone and add it again with the new link, or it will stop updating.`,
+  confirmTitle: "Regenerate your links?",
+  confirmDescription: `Both current links stop working right away. Add the ${SHORTCUT_NAME} shortcut again on your iPhone and rerun the desktop install command, or they will stop updating.`,
   confirm: "Regenerate",
   cancel: "Cancel",
-  regenerated: "New iPhone link ready",
-  regeneratedDescription: "Add the shortcut again on your iPhone and paste this link.",
+  regenerated: "New links ready",
+  regeneratedDescription: "Add the shortcut again on your iPhone and rerun the desktop install command.",
   failed: "Couldn't regenerate the link. Try again.",
 } as const;
 

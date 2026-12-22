@@ -2,6 +2,7 @@ import type { SavedWallpaper, WallpaperFetch } from "../../../prisma/generated/c
 import { randomUUID } from "node:crypto";
 
 import {
+  ACTIVE_WALLPAPER_FIELD,
   COPY_SUFFIX,
   FETCH_LOG_SHOWN,
   MAX_SAVED_WALLPAPERS,
@@ -9,6 +10,7 @@ import {
   UUID_PATTERN,
 } from "@/constants/wallpapers/saved";
 import { prisma } from "@/lib/db/prisma";
+import { savedDeviceKind } from "@/lib/wallpapers/options";
 import { isSavedOptions, sanitizeOptions } from "@/lib/wallpapers/validate";
 import type {
   FetchLogEntry,
@@ -88,9 +90,10 @@ export async function createSavedWallpaper(userId: string, input: SavedWallpaper
   }
 
   const wallpaper = await prisma.savedWallpaper.create({ data: { ...input, userId } });
+  const activeField = ACTIVE_WALLPAPER_FIELD[savedDeviceKind(wallpaper.options)];
   await prisma.user.updateMany({
-    where: { id: userId, activeWallpaperId: null },
-    data: { activeWallpaperId: wallpaper.id },
+    where: { id: userId, [activeField]: null },
+    data: { [activeField]: wallpaper.id },
   });
 
   return toSavedRecord(wallpaper);

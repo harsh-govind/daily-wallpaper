@@ -1,8 +1,11 @@
+import { DEFAULT_DESKTOP_ID, DESKTOP_MODELS } from "@/constants/devices/desktop";
 import { DEFAULT_MODEL_ID, IPHONE_MODELS } from "@/constants/devices/iphone";
 import { PATTERN_STYLE_OPTIONS } from "@/constants/templates/daily-pattern/pattern";
 import { BACKDROP_DEFAULT_INTENSITY, BACKDROP_OPTIONS, BACKDROP_STYLES } from "@/constants/wallpaper/backdrop";
+import { DEFAULT_DESKTOP_POSITION, DESKTOP_LAYOUT, DESKTOP_POSITIONS } from "@/constants/wallpaper/desktop";
 import { DEFAULT_PALETTE_ID, PALETTES } from "@/constants/wallpaper/palettes";
 import { DEFAULT_WIDGET_PLACEMENT, WIDGET_PLACEMENTS } from "@/constants/wallpaper/widgets";
+import type { DeviceKind } from "@/types/devices/device";
 import type { TemplateField } from "@/types/templates/definition";
 
 export const FIELD_GROUPS = {
@@ -17,7 +20,11 @@ export const FIELD_GROUPS = {
 } as const;
 
 export const COMMON_FIELD_KEYS = {
+  screen: "screen",
   model: "model",
+  display: "display",
+  desktopPosition: "desktopPosition",
+  desktopSize: "desktopSize",
   widgets: "widgets",
   palette: "palette",
   customColors: "customColors",
@@ -35,7 +42,26 @@ export const COMMON_FIELD_KEYS = {
   dotSize: "dotSize",
 } as const;
 
+export const DEFAULT_DEVICE_KIND: DeviceKind = "iphone";
+
+export const DEVICE_KIND_OPTIONS: { value: DeviceKind; label: string }[] = [
+  { value: "iphone", label: "iPhone" },
+  { value: "desktop", label: "Desktop" },
+];
+
+const ON_IPHONE = { key: COMMON_FIELD_KEYS.screen, equals: "iphone" } as const;
+const ON_DESKTOP = { key: COMMON_FIELD_KEYS.screen, equals: "desktop" } as const;
+
 export const DEVICE_FIELDS: TemplateField[] = [
+  {
+    key: COMMON_FIELD_KEYS.screen,
+    label: "Screen",
+    group: FIELD_GROUPS.device,
+    type: "select",
+    display: "segmented",
+    options: DEVICE_KIND_OPTIONS,
+    defaultValue: DEFAULT_DEVICE_KIND,
+  },
   {
     key: COMMON_FIELD_KEYS.model,
     label: "iPhone",
@@ -43,6 +69,7 @@ export const DEVICE_FIELDS: TemplateField[] = [
     type: "select",
     options: IPHONE_MODELS.map((device) => ({ value: device.id, label: device.label })),
     defaultValue: DEFAULT_MODEL_ID,
+    showWhen: ON_IPHONE,
   },
   {
     key: COMMON_FIELD_KEYS.widgets,
@@ -53,6 +80,39 @@ export const DEVICE_FIELDS: TemplateField[] = [
     display: "segmented",
     options: WIDGET_PLACEMENTS.map((option) => ({ value: option.id, label: option.label })),
     defaultValue: DEFAULT_WIDGET_PLACEMENT,
+    showWhen: ON_IPHONE,
+  },
+  {
+    key: COMMON_FIELD_KEYS.display,
+    label: "Display",
+    group: FIELD_GROUPS.device,
+    type: "select",
+    options: DESKTOP_MODELS.map((device) => ({ value: device.id, label: device.label })),
+    defaultValue: DEFAULT_DESKTOP_ID,
+    showWhen: ON_DESKTOP,
+  },
+  {
+    key: COMMON_FIELD_KEYS.desktopPosition,
+    label: "Position",
+    group: FIELD_GROUPS.device,
+    hint: "Keep content away from the side where your desktop icons sit.",
+    type: "select",
+    display: "segmented",
+    options: DESKTOP_POSITIONS.map((option) => ({ value: option.id, label: option.label })),
+    defaultValue: DEFAULT_DESKTOP_POSITION,
+    showWhen: ON_DESKTOP,
+  },
+  {
+    key: COMMON_FIELD_KEYS.desktopSize,
+    label: "Content size",
+    group: FIELD_GROUPS.device,
+    type: "number",
+    min: DESKTOP_LAYOUT.minSize,
+    max: DESKTOP_LAYOUT.maxSize,
+    step: 1,
+    unit: "%",
+    defaultValue: DESKTOP_LAYOUT.defaultSize,
+    showWhen: ON_DESKTOP,
   },
 ];
 

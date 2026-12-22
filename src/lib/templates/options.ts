@@ -74,6 +74,18 @@ export function parseOptionValues(
   );
 }
 
+export function presentOptionValues(
+  fields: TemplateField[],
+  params: URLSearchParams,
+  todayKey: string,
+): OptionValues {
+  return parseOptionValues(
+    fields.filter((field) => params.has(field.key)),
+    params,
+    todayKey,
+  );
+}
+
 export function serializeOptionValues(values: OptionValues): Record<string, string> {
   return Object.fromEntries(
     Object.entries(values).map(([key, value]) => [

@@ -6,7 +6,7 @@
 
 **[dailywallpaper.xyz](https://dailywallpaper.xyz)**
 
-Living iPhone lock screen wallpapers. Pick a template (life calendar, year progress, GitHub streak, moon phase and more), customize it and save it. A daily Shortcuts automation fetches your personal link and sets a freshly rendered wallpaper every day.
+Living iPhone lock screen and desktop wallpapers. Pick a template (life calendar, year progress, GitHub streak, moon phase and more), customize it and save it. A daily Shortcuts automation on iPhone, or a small updater on macOS and Windows, fetches your personal link and sets a freshly rendered wallpaper every day.
 
 ## Stack
 
@@ -56,7 +56,9 @@ Restart `pnpm dev` after changing the Prisma schema. The dev server keeps the ol
 - **Templates** live in `src/constants/templates/<slug>/definition.ts` (fields and metadata) and `src/services/templates/<slug>/` (rendering). `src/constants/templates/registry.ts` lists them.
 - **Rendering**: `GET /api/templates/<slug>/v1?<options>` renders a wallpaper from query options. The studio preview, gallery thumbnails and downloads all use it.
 - **Saved wallpapers** store a template slug, options and time zone. `GET /api/w/<publicId>` renders the saved version for today, records a fetch log entry, and is what a Shortcut calls. The public id is a random UUID that can be regenerated without changing the record.
-- **Personal iPhone link**: each user has a `deviceKey` UUID. `GET /api/d/<deviceKey>` renders whichever saved wallpaper is marked active (`PUT /api/wallpapers/<id>/active`), falling back to the most recently updated one. The Daily Wallpaper shortcut asks for this link once when it is added, so switching wallpapers never needs a reinstall. `POST /api/profile/device-link` rotates the key.
+- **Screens**: every template renders for an iPhone (`screen=iphone`, `model`, `widgets`) or a desktop (`screen=desktop`, `display`, `desktopPosition`, `desktopSize`). iPhone sizes live in `src/constants/devices/iphone.ts`, desktop displays in `src/constants/devices/desktop.ts`. On desktop, `getDesktopRegions` (`src/lib/wallpaper/layout.ts`) places content in a column clear of the menu bar and dock and scales it like a phone-wide safe zone, so templates need no desktop-specific code.
+- **Personal links**: each user has a `deviceKey` UUID. `GET /api/d/<deviceKey>` renders the iPhone wallpaper marked active and `GET /api/d/<deviceKey>/desktop` the desktop one (`PUT /api/wallpapers/<id>/active` sets the slot that matches the wallpaper's screen), each falling back to the most recently updated wallpaper for that screen. The Daily Wallpaper shortcut asks for the iPhone link once, so switching wallpapers never needs a reinstall. `POST /api/profile/device-link` rotates the key for both.
+- **Desktop updater**: `GET /api/d/<deviceKey>/desktop/install/<macos|windows>` returns an install script with the desktop link baked in (`curl -fsSL … | bash` or `irm … | iex`). macOS gets a LaunchAgent that sets the picture through NSWorkspace; Windows gets a per-user scheduled task that calls `SystemParametersInfo`. Both run at login and every six hours. Scripts are generated in `src/lib/shortcuts/desktop-scripts.ts`.
 - **Security**: `src/proxy.ts` blocks signed-out and cross-origin requests to the mutation APIs. Security headers are set in `next.config.ts`. Renders and mutations are rate limited with a Postgres fixed window (`src/services/security/rate-limit.ts`).
 
 ## Project layout

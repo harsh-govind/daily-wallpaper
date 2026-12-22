@@ -30,7 +30,9 @@ function textOf(node: ReactNode): string {
   return isValidElement<StyledProps>(node) ? textOf(node.props.children) : "";
 }
 
-function footerRect(element: ReactElement<StyledProps>, deviceWidth: number): Rect | null {
+function footerRect(element: ReactElement<StyledProps>): Rect | null {
+  const left = numeric(element.props.style?.left) ?? 0;
+  const span = numeric(element.props.style?.width) ?? 0;
   const top = numeric(element.props.style?.top);
   const lines = flatten(element.props.children);
 
@@ -47,12 +49,12 @@ function footerRect(element: ReactElement<StyledProps>, deviceWidth: number): Re
     height += fontSize + (numeric(line.props.style?.marginTop) ?? 0);
   }
 
-  return { x: Math.round((deviceWidth - width) / 2), y: top, width: Math.round(width), height: Math.round(height) };
+  return { x: Math.round(left + (span - width) / 2), y: top, width: Math.round(width), height: Math.round(height) };
 }
 
-function elementRect(element: ReactElement<StyledProps>, deviceWidth: number): Rect | null {
+function elementRect(element: ReactElement<StyledProps>): Rect | null {
   if (element.key === "footer") {
-    return footerRect(element, deviceWidth);
+    return footerRect(element);
   }
 
   const style = element.props.style;
@@ -69,7 +71,7 @@ function elementRect(element: ReactElement<StyledProps>, deviceWidth: number): R
 export function contentPanelRect(content: ReactNode, context: TemplateRenderContext): Rect | null {
   const { device, scale } = context;
   const rects = flatten(content)
-    .map((element) => elementRect(element, device.pxWidth))
+    .map(elementRect)
     .filter((rect): rect is Rect => rect !== null && rect.width > 0 && rect.height > 0);
 
   if (!rects.length) {

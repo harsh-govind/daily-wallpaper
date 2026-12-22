@@ -1,17 +1,25 @@
 import { randomUUID } from "node:crypto";
 
-import { UUID_PATTERN } from "@/constants/wallpapers/saved";
+import { ACTIVE_WALLPAPER_FIELD, DEVICE_FALLBACK_SCAN, UUID_PATTERN } from "@/constants/wallpapers/saved";
 import { prisma } from "@/lib/db/prisma";
+import { savedDeviceKind } from "@/lib/wallpapers/options";
 import { toSavedRecord } from "@/services/wallpapers/saved";
+import type { DeviceKind } from "@/types/devices/device";
 import type { DeviceLink } from "@/types/shortcuts/setup";
 
 export async function findDeviceLink(userId: string): Promise<DeviceLink | null> {
   const user = await prisma.user.findUnique({
     where: { id: userId },
-    select: { deviceKey: true, activeWallpaperId: true },
+    select: { deviceKey: true, activeWallpaperId: true, activeDesktopWallpaperId: true },
   });
 
-  return user ? { key: user.deviceKey, activeWallpaperId: user.activeWallpaperId } : null;
+  return user
+    ? {
+        key: user.deviceKey,
+        activeWallpaperId: user.activeWallpaperId,
+        activeDesktopWallpaperId: user.activeDesktopWallpaperId,
+      }
+    : null;
 }
 
 export async function deviceKeyExists(key: string) {
@@ -22,25 +30,34 @@ export async function deviceKeyExists(key: string) {
   return (await prisma.user.count({ where: { deviceKey: key } })) > 0;
 }
 
-export async function findDeviceWallpaper(key: string) {
+export async function findDeviceWallpaper(key: string, kind: DeviceKind = "iphone") {
   if (!UUID_PATTERN.test(key)) {
     return null;
   }
 
   const user = await prisma.user.findUnique({
     where: { deviceKey: key },
-    select: { id: true, activeWallpaper: true },
+    select: { id: true, activeWallpaper: true, activeDesktopWallpaper: true },
   });
 
   if (!user) {
     return null;
   }
 
-  const wallpaper =
-    user.activeWallpaper ??
-    (await prisma.savedWallpaper.findFirst({ where: { userId: user.id }, orderBy: { updatedAt: "desc" } }));
+  const active = kind === "desktop" ? user.activeDesktopWallpaper : user.activeWallpaper;
 
-  return wallpaper ? toSavedRecord(wallpaper) : null;
+  if (active) {
+    return toSavedRecord(active);
+  }
+
+  const recent = await prisma.savedWallpaper.findMany({
+    where: { userId: user.id },
+    orderBy: { updatedAt: "desc" },
+    take: DEVICE_FALLBACK_SCAN,
+  });
+  const fallback = recent.find((wallpaper) => savedDeviceKind(wallpaper.options) === kind);
+
+  return fallback ? toSavedRecord(fallback) : null;
 }
 
 export async function setActiveWallpaper(id: string, userId: string) {
@@ -50,7 +67,10 @@ export async function setActiveWallpaper(id: string, userId: string) {
     return null;
   }
 
-  await prisma.user.update({ where: { id: userId }, data: { activeWallpaperId: id } });
+  await prisma.user.update({
+    where: { id: userId },
+    data: { [ACTIVE_WALLPAPER_FIELD[savedDeviceKind(wallpaper.options)]]: id },
+  });
   return toSavedRecord(wallpaper);
 }
 

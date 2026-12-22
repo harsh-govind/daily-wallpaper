@@ -41,3 +41,10 @@ export type IphoneLinkViewProps = {
   link: string;
   installUrl: string;
 };
+
+export type DesktopSetupDialogProps = SetupWizardDialogProps;
+
+export type CommandBlockProps = {
+  label: string;
+  command: string;
+};

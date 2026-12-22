@@ -8,21 +8,23 @@ datasource db {
 }
 
 model User {
-  id                String           @id @default(cuid())
-  name              String?
-  email             String?          @unique
-  emailVerified     DateTime?
-  image             String?
-  defaultModel      String?
-  timeZone          String?
-  deviceKey         String           @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  activeWallpaperId String?          @unique
-  createdAt         DateTime         @default(now())
-  updatedAt         DateTime         @updatedAt
-  accounts          Account[]
-  sessions          Session[]
-  wallpapers        SavedWallpaper[] @relation("UserWallpapers")
-  activeWallpaper   SavedWallpaper?  @relation("ActiveWallpaper", fields: [activeWallpaperId], references: [id], onDelete: SetNull)
+  id                       String           @id @default(cuid())
+  name                     String?
+  email                    String?          @unique
+  emailVerified            DateTime?
+  image                    String?
+  defaultModel             String?
+  timeZone                 String?
+  deviceKey                String           @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  activeWallpaperId        String?          @unique
+  activeDesktopWallpaperId String?          @unique
+  createdAt                DateTime         @default(now())
+  updatedAt                DateTime         @updatedAt
+  accounts                 Account[]
+  sessions                 Session[]
+  wallpapers               SavedWallpaper[] @relation("UserWallpapers")
+  activeWallpaper          SavedWallpaper?  @relation("ActiveWallpaper", fields: [activeWallpaperId], references: [id], onDelete: SetNull)
+  activeDesktopWallpaper   SavedWallpaper?  @relation("ActiveDesktopWallpaper", fields: [activeDesktopWallpaperId], references: [id], onDelete: SetNull)
 }
 
 model Account {
@@ -67,22 +69,23 @@ model VerificationToken {
 }
 
 model SavedWallpaper {
-  id            String           @id @default(cuid())
-  publicId      String           @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  userId        String
-  name          String
-  templateSlug  String
-  options       Json
-  timeZone      String
-  fetchCount    Int              @default(0)
-  lastFetchedAt DateTime?
-  lastStatus    Int?
-  lastError     String?
-  createdAt     DateTime         @default(now())
-  updatedAt     DateTime         @default(now())
-  user          User             @relation("UserWallpapers", fields: [userId], references: [id], onDelete: Cascade)
-  activeFor     User?            @relation("ActiveWallpaper")
-  fetches       WallpaperFetch[]
+  id               String           @id @default(cuid())
+  publicId         String           @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId           String
+  name             String
+  templateSlug     String
+  options          Json
+  timeZone         String
+  fetchCount       Int              @default(0)
+  lastFetchedAt    DateTime?
+  lastStatus       Int?
+  lastError        String?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @default(now())
+  user             User             @relation("UserWallpapers", fields: [userId], references: [id], onDelete: Cascade)
+  activeFor        User?            @relation("ActiveWallpaper")
+  activeDesktopFor User?            @relation("ActiveDesktopWallpaper")
+  fetches          WallpaperFetch[]
 
   @@index([userId, updatedAt])
 }

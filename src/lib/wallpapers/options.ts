@@ -1,4 +1,5 @@
 import { TEMPLATE_QUERY_KEYS } from "@/constants/templates/shared/api";
+import { deviceKindOf } from "@/lib/devices/screen";
 import type { SavedOptions } from "@/types/wallpapers/saved";
 
 export function savedOptionsFromQuery(query: string): SavedOptions {
@@ -15,4 +16,8 @@ export function savedOptionsToParams(options: SavedOptions, timeZone: string) {
 
 export function savedOptionsKey(options: SavedOptions) {
   return JSON.stringify(Object.entries(options).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+export function savedDeviceKind(options: unknown) {
+  return deviceKindOf(options && typeof options === "object" ? (options as SavedOptions) : {});
 }

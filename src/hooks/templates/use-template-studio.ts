@@ -2,13 +2,16 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { DESKTOP_MODELS } from "@/constants/devices/desktop";
 import { IPHONE_MODELS } from "@/constants/devices/iphone";
 import { STYLE_PRESETS } from "@/constants/templates/presets";
 import { COMMON_FIELD_KEYS } from "@/constants/templates/shared/common-fields";
 import { PREVIEW_DEBOUNCE_MS, STUDIO_MESSAGES } from "@/constants/templates/studio";
 import { templateImagePath } from "@/lib/app/routes";
 import { saveFile } from "@/lib/browser/download";
+import { detectDesktopModel } from "@/lib/devices/desktop";
 import { detectIphoneModel, findIphoneModel } from "@/lib/devices/iphone";
+import { deviceKindOf, findDevice } from "@/lib/devices/screen";
 import {
   defaultOptionValues,
   isFieldVisible,
@@ -43,9 +46,11 @@ function initialValues(slug: string, saved?: SavedWallpaperRecord, preferences?:
   }
 
   const preferred = findIphoneModel(preferences?.defaultModel) ?? detectIphoneModel();
+  const desktop = detectDesktopModel();
   const stored = readStoredValues(slug);
   const seeded = {
     ...(preferred ? { [COMMON_FIELD_KEYS.model]: preferred.id } : {}),
+    ...(desktop ? { [COMMON_FIELD_KEYS.display]: desktop.id } : {}),
     ...stored,
     ...handoffValues(fields, window.location.search),
   };
@@ -67,7 +72,8 @@ export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord, pr
   const visibleFields = useMemo(() => fields.filter((field) => isFieldVisible(field, values)), [fields, values]);
   const groups = useMemo(() => groupFields(visibleFields), [visibleFields]);
   const missing = missingRequiredField(fields, values);
-  const device = findIphoneModel(String(values[COMMON_FIELD_KEYS.model])) ?? IPHONE_MODELS[0];
+  const device =
+    findDevice(values) ?? (deviceKindOf(values) === "desktop" ? DESKTOP_MODELS[0] : IPHONE_MODELS[0]);
   const widgets = parseWidgetPlacement(String(values[COMMON_FIELD_KEYS.widgets]));
   const query = useMemo(
     () => buildTemplateQuery(fields, values, defaults, timeZone).toString(),

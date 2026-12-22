@@ -15,7 +15,7 @@ export function renderCellGrid(
 ) {
   const grid = fitDotGrid({
     area: context.area,
-    screenWidth: context.device.pxWidth,
+    screenWidth: context.area.width,
     scale: context.scale,
     count: cells.length,
     columns,
@@ -71,7 +71,7 @@ function renderMonths(
   const showWeekdays = months.length === 1;
   const grid = fitMonthsGrid({
     area: context.area,
-    screenWidth: context.device.pxWidth,
+    screenWidth: context.area.width,
     scale: context.scale,
     count: months.length,
     widthRatio: context.widthRatio,

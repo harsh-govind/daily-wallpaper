@@ -12,7 +12,15 @@ export type WidgetPlacementOption = {
   label: string;
 };
 
+export type DesktopPosition = "left" | "center" | "right";
+
+export type DesktopPositionOption = {
+  id: DesktopPosition;
+  label: string;
+};
+
 export type LockScreenRegions = {
+  kind: "iphone";
   scale: number;
   date: Rect;
   clock: Rect;
@@ -21,6 +29,16 @@ export type LockScreenRegions = {
   camera: Rect;
   safeZone: Rect;
 };
+
+export type DesktopRegions = {
+  kind: "desktop";
+  scale: number;
+  menuBar: Rect;
+  dock: Rect;
+  safeZone: Rect;
+};
+
+export type ScreenRegions = LockScreenRegions | DesktopRegions;
 
 export type FooterLayout = {
   y: number;

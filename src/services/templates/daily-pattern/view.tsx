@@ -16,7 +16,7 @@ export function renderPattern(
   const block = fitBlock(context.area, context.scale, context.area.height, footerLineCount(footer, context), 0);
   const target: Rect = fullScreen
     ? { x: 0, y: 0, width: context.device.pxWidth, height: context.device.pxHeight }
-    : { x: 0, y: block.y, width: context.area.width, height: block.height };
+    : { x: context.area.x, y: block.y, width: context.area.width, height: block.height };
   const size = target.width / columns;
   const rows = fullScreen ? Math.ceil(target.height / size) : Math.max(1, Math.floor(target.height / size));
   const offsetY = (target.height - rows * size) / 2;

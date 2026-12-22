@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, CopyPlus, History, Link2, Loader2, MoreHorizontal, Pencil, QrCode, Smartphone, TextCursorInput, Trash2 } from "lucide-react";
+import { Check, Copy, CopyPlus, History, Link2, Loader2, Monitor, MoreHorizontal, Pencil, QrCode, Smartphone, TextCursorInput, Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -25,6 +25,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { DesktopSetupDialog } from "@/components/shortcuts/desktop/desktop-setup-dialog";
 import { SetupWizardDialog } from "@/components/shortcuts/setup/setup-wizard-dialog";
 import { FetchLogDialog } from "@/components/wallpapers/library/fetch-log";
 import { RenameWallpaperDialog } from "@/components/wallpapers/library/rename-dialog";
@@ -33,6 +34,7 @@ import { TEMPLATE_QUERY_KEYS } from "@/constants/templates/shared/api";
 import { COPY_FEEDBACK_MS } from "@/constants/templates/studio";
 import { SAVE_MESSAGES, WALLPAPER_TOASTS } from "@/constants/wallpapers/saved";
 import { savedImagePath, templateImagePath, wallpaperPath } from "@/lib/app/routes";
+import { deviceKindOf } from "@/lib/devices/screen";
 import { findTemplateDefinition } from "@/lib/templates/registry";
 import { cn } from "@/lib/utils";
 import { activateWallpaper, duplicateWallpaper, regenerateWallpaperLink } from "@/lib/wallpapers/api-client";
@@ -50,6 +52,7 @@ export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: 
   const [qrOpen, setQrOpen] = useState(false);
   const [activating, setActivating] = useState(false);
   const template = findTemplateDefinition(wallpaper.templateSlug);
+  const onDesktop = deviceKindOf(wallpaper.options) === "desktop";
   const thumbnailParams = savedOptionsToParams(wallpaper.options, wallpaper.timeZone);
   thumbnailParams.set(TEMPLATE_QUERY_KEYS.size, "thumb");
 
@@ -70,17 +73,19 @@ export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: 
     }
   }
 
-  async function useOnIphone() {
+  async function useOnDevice() {
     setActivating(true);
     await run(
       () => activateWallpaper(wallpaper.id),
-      WALLPAPER_TOASTS.activated(wallpaper.name),
-      WALLPAPER_TOASTS.activatedDescription,
+      onDesktop ? WALLPAPER_TOASTS.activatedDesktop(wallpaper.name) : WALLPAPER_TOASTS.activated(wallpaper.name),
+      onDesktop ? WALLPAPER_TOASTS.activatedDesktopDescription : WALLPAPER_TOASTS.activatedDescription,
     );
     setActivating(false);
   }
 
   const templateName = template?.name ?? wallpaper.templateSlug;
+  const SetupDialog = onDesktop ? DesktopSetupDialog : SetupWizardDialog;
+  const SetupIcon = onDesktop ? Monitor : QrCode;
   const fetchState = !wallpaper.lastFetchedAt ? "never" : isSuccessStatus(wallpaper.lastStatus) ? "ok" : "failed";
 
   return (
@@ -96,7 +101,7 @@ export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: 
           fill
           unoptimized
           sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover object-top"
+          className={onDesktop ? "object-contain object-center" : "object-cover object-top"}
         />
       </Link>
 
@@ -106,7 +111,7 @@ export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: 
           <div className="min-w-0 flex-1">
             <h2 className="truncate text-base font-bold tracking-[-0.01em]">{wallpaper.name}</h2>
             <p className={cn(LABEL_CLASS, "mt-1 truncate text-muted-foreground")}>
-              {templateName} · {LIBRARY_COPY.refreshed}
+              {templateName} · {onDesktop ? `${LIBRARY_COPY.desktop} · ` : ""}{LIBRARY_COPY.refreshed}
             </p>
           </div>
           <DropdownMenu>
@@ -117,8 +122,8 @@ export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: 
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onSelect={() => setQrOpen(true)}>
-                <QrCode />
-                {LIBRARY_COPY.setup}
+                <SetupIcon />
+                {onDesktop ? LIBRARY_COPY.setupDesktop : LIBRARY_COPY.setup}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => setRenameOpen(true)}>
                 <TextCursorInput />
@@ -174,12 +179,12 @@ export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: 
         {active ? (
           <p className={cn(LABEL_CLASS, "flex h-7 items-center gap-2 border border-foreground px-2.5")}>
             <span className="size-2 shrink-0 bg-signal" aria-hidden />
-            {LIBRARY_COPY.onIphone}
+            {onDesktop ? LIBRARY_COPY.onDesktop : LIBRARY_COPY.onIphone}
           </p>
         ) : (
-          <Button size="sm" variant="outline" onClick={useOnIphone} disabled={activating}>
-            {activating ? <Loader2 className="animate-spin" /> : <Smartphone />}
-            {LIBRARY_COPY.useOnIphone}
+          <Button size="sm" variant="outline" onClick={useOnDevice} disabled={activating}>
+            {activating ? <Loader2 className="animate-spin" /> : onDesktop ? <Monitor /> : <Smartphone />}
+            {onDesktop ? LIBRARY_COPY.useOnDesktop : LIBRARY_COPY.useOnIphone}
           </Button>
         )}
 
@@ -194,14 +199,14 @@ export function WallpaperCard({ wallpaper, setup, active, position, onDelete }: 
               {LIBRARY_COPY.edit}
             </Link>
           </Button>
-          <Button size="icon-sm" variant="outline" aria-label={LIBRARY_COPY.setupAria} onClick={() => setQrOpen(true)}>
-            <QrCode />
+          <Button size="icon-sm" variant="outline" aria-label={onDesktop ? LIBRARY_COPY.setupDesktopAria : LIBRARY_COPY.setupAria} onClick={() => setQrOpen(true)}>
+            <SetupIcon />
           </Button>
         </div>
       </div>
 
       <FetchLogDialog wallpaper={wallpaper} open={logOpen} onOpenChange={setLogOpen} />
-      <SetupWizardDialog
+      <SetupDialog
         name={wallpaper.name}
         wallpaperId={wallpaper.id}
         setup={setup}
