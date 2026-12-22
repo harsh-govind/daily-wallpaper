@@ -5,6 +5,7 @@ import {
   CONTENT_PANEL_ALPHA,
   CONTENT_PANEL_PT,
   GRAIN,
+  PHOTO_BACKDROP,
 } from "@/constants/wallpaper/backdrop";
 import { DEBUG_COLORS } from "@/constants/wallpaper/debug";
 import { patternTiles } from "@/lib/templates/pattern";
@@ -22,7 +23,7 @@ export function renderFrame(context: TemplateRenderContext, content: ReactNode, 
         position: "relative",
         width: "100%",
         height: "100%",
-        backgroundColor: context.palette.background,
+        ...(context.backdrop.style === "photo" ? {} : { backgroundColor: context.palette.background }),
         fontFamily: context.fontFamily,
       }}
     >
@@ -35,6 +36,16 @@ export function renderFrame(context: TemplateRenderContext, content: ReactNode, 
 
 function backdropFill(context: TemplateRenderContext) {
   const { area, device, backdrop, palette } = context;
+
+  if (backdrop.style === "photo") {
+    return [
+      <div
+        key="photo-fade"
+        style={{ ...fullScreen(context), display: "flex", backgroundColor: withAlpha(palette.background, backdrop.photoFade / 100) }}
+      />,
+    ];
+  }
+
   const focusY = (area.y + area.height / 2) / device.pxHeight;
   const layers = backdropLayers(backdrop.style, backdrop.intensity, palette, focusY).map((layer) => (
     <div key={layer.key} style={{ ...fullScreen(context), display: "flex", backgroundImage: layer.backgroundImage }} />
@@ -88,6 +99,26 @@ function renderGrain(context: TemplateRenderContext) {
 function renderPanel(rect: Rect, context: TemplateRenderContext) {
   const { scale, palette, device } = context;
   const px = (pt: number) => Math.round(pt * scale);
+  const border = `${px(CONTENT_PANEL_PT.border)}px solid ${withAlpha(palette.text, CONTENT_PANEL_ALPHA.border)}`;
+
+  if (context.backdrop.style === "photo") {
+    return (
+      <div
+        key="panel"
+        style={{
+          position: "absolute",
+          display: "flex",
+          left: rect.x,
+          top: rect.y,
+          width: rect.width,
+          height: rect.height,
+          borderRadius: px(CONTENT_PANEL_PT.radius),
+          backgroundColor: withAlpha(palette.background, PHOTO_BACKDROP.panelTint),
+          border,
+        }}
+      />
+    );
+  }
 
   return (
     <div
@@ -102,7 +133,7 @@ function renderPanel(rect: Rect, context: TemplateRenderContext) {
         borderRadius: px(CONTENT_PANEL_PT.radius),
         overflow: "hidden",
         backgroundColor: palette.background,
-        border: `${px(CONTENT_PANEL_PT.border)}px solid ${withAlpha(palette.text, CONTENT_PANEL_ALPHA.border)}`,
+        border,
       }}
     >
       <div

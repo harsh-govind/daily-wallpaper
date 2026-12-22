@@ -28,6 +28,11 @@ export type SavedWallpaperRecord = {
   timeZone: string;
 };
 
+export type OwnedWallpaper = {
+  wallpaper: SavedWallpaperRecord;
+  ownerId: string;
+};
+
 export type SavedWallpaperSummary = SavedWallpaperRecord & {
   fetchCount: number;
   lastFetchedAt: string | null;

@@ -1,3 +1,4 @@
+import { UUID_PATTERN } from "@/constants/wallpapers/saved";
 import { addDays, addYears, isDateKey } from "@/lib/utils/date";
 import type {
   OptionValue,
@@ -59,6 +60,8 @@ function parseFieldValue(field: TemplateField, raw: string | null, todayKey: str
       return isDateKey(raw) ? raw : fallback;
     case "toggle":
       return raw === "1" || raw === "true";
+    case "photo":
+      return UUID_PATTERN.test(raw) ? raw.toLowerCase() : fallback;
     case "color":
       return HEX_COLOR_PATTERN.test(raw) ? raw.toLowerCase() : fallback;
   }

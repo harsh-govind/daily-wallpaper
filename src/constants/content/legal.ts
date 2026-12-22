@@ -1,6 +1,6 @@
 import type { ContentDocument } from "@/types/content/document";
 
-export const LEGAL_UPDATED = "December 8, 2026";
+export const LEGAL_UPDATED = "December 22, 2026";
 
 export const PRIVACY_POLICY: ContentDocument = {
   title: "Privacy",
@@ -13,6 +13,7 @@ export const PRIVACY_POLICY: ContentDocument = {
         "Your Google account name, email address and profile picture, used to sign you in and show your account.",
         "The wallpapers you save: their names, template settings and time zone.",
         "Your defaults, such as iPhone model and time zone, and which wallpaper your iPhone and desktop links serve.",
+        "Photos you add as a wallpaper background. Your browser removes location and camera details before uploading. We encrypt each photo with its own key and keep it in private storage at Cloudflare. Only our server holds the keys, and it uses them only to draw your wallpapers. Your photo shows in any wallpaper that uses it, so anyone with that wallpaper's image link or your device link can see it.",
         "A short fetch log for each saved wallpaper: when it was fetched, whether it worked, how long it took, and a coarse client label such as iOS Shortcuts. We keep the latest 50 entries per wallpaper.",
       ],
     },
@@ -39,7 +40,7 @@ export const PRIVACY_POLICY: ContentDocument = {
     {
       title: "Export and deletion",
       paragraphs: [
-        "You can download everything we store about you from Settings, Your data. Deleting your account from Settings permanently removes your profile, saved wallpapers and fetch logs.",
+        "You can download everything we store about you from Settings, Your data. Deleting your account from Settings permanently removes your profile, saved wallpapers, photos and fetch logs. You can also delete a single photo at any time from the editor. Its key is erased right away, which makes the stored file unreadable, and the file itself is then removed.",
       ],
     },
   ],

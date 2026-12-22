@@ -10,6 +10,7 @@ import type {
   NumberField,
   OptionValue,
   OptionValues,
+  PhotoField,
   SelectField,
   TemplateDefinition,
   TemplateField,
@@ -49,6 +50,8 @@ export type NumberControlProps = FieldControlProps<NumberField, number>;
 export type DateControlProps = FieldControlProps<DateField, string>;
 
 export type ToggleControlProps = FieldControlProps<ToggleField, boolean>;
+
+export type PhotoControlProps = FieldControlProps<PhotoField, string>;
 
 export type ColorControlProps = FieldControlProps<ColorField, string>;
 

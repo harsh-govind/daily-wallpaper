@@ -1,0 +1,25 @@
+import { PHOTO_LIMITS } from "@/constants/photos/photo";
+
+export const PHOTO_COPY = {
+  start: "Use my own photo",
+  startHint: "Keep your own wallpaper and add only the dots and text on top.",
+  signIn: "Sign in to use your photo",
+  signInHint: "Your photo is stored encrypted in your account, so you need to sign in first.",
+  add: "Add a photo",
+  adding: "Adding…",
+  choose: "Your photos",
+  option: (index: number) => `Photo ${index}`,
+  privacy: "Encrypted, and stored without its location data. Anyone you give this wallpaper's image link to can see it.",
+  full: `You have ${PHOTO_LIMITS.perUser} photos. Delete one to add another.`,
+  empty: "Add a photo to see it behind your wallpaper.",
+  remove: (index: number) => `Delete photo ${index}`,
+  removeTitle: "Delete this photo?",
+  removeDescription: "It's removed for good. Any wallpaper using it goes back to a plain background.",
+  removeConfirm: "Delete photo",
+  cancel: "Cancel",
+  removed: "Photo deleted",
+  loadFailed: "Couldn't load your photos. Try again.",
+  uploadFailed: "Couldn't add that photo. Try again.",
+  unreadable: "This browser can't open that photo. Try a JPEG or PNG.",
+  deleteFailed: "Couldn't delete the photo. Try again.",
+} as const;

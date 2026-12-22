@@ -5,6 +5,8 @@ export const RATE_LIMITS = {
   thumbnail: { limit: 400, windowSeconds: 60 },
   savedImage: { limit: 30, windowSeconds: 60 },
   shareCard: { limit: 30, windowSeconds: 60 },
+  photoUpload: { limit: 20, windowSeconds: 3600 },
+  photoRead: { limit: 120, windowSeconds: 60 },
   mutation: { limit: 40, windowSeconds: 60 },
 } as const satisfies Record<string, RateLimitRule>;
 

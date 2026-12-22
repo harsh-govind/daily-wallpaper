@@ -64,6 +64,7 @@ export function backdropLayers(
         },
       ];
     case "pattern":
+    case "photo":
     case "solid":
       return [];
   }

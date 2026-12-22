@@ -58,6 +58,7 @@ export async function exportUserData(userId: string) {
       defaultModel: true,
       timeZone: true,
       createdAt: true,
+      photos: { orderBy: { createdAt: "asc" }, select: { id: true, width: true, height: true, createdAt: true } },
       wallpapers: {
         orderBy: { createdAt: "asc" },
         select: {
@@ -78,5 +79,11 @@ export async function exportUserData(userId: string) {
 }
 
 export async function deleteUser(userId: string) {
-  await prisma.user.delete({ where: { id: userId } });
+  await prisma.$transaction(async (transaction) => {
+    await transaction.$queryRaw`SELECT "id" FROM "User" WHERE "id" = ${userId} FOR UPDATE`;
+    const photos = await transaction.photo.findMany({ where: { userId }, select: { id: true } });
+    const dueAt = new Date();
+    await transaction.photoCleanup.createMany({ data: photos.map(({ id }) => ({ photoId: id, dueAt })) });
+    await transaction.user.delete({ where: { id: userId } });
+  });
 }

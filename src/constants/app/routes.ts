@@ -21,6 +21,7 @@ export const API_ROUTES = {
   deviceImage: "/api/d",
   desktopSegment: "desktop",
   desktopInstallSegment: "install",
+  photos: "/api/photos",
   shortcutFile: "/api/shortcut",
   shortcutFileV2: "/api/shortcut/v2",
   projectStars: "/api/project/stars",
@@ -39,7 +40,7 @@ export const PROTECTED_ROUTES = [
   ROUTES.settings,
 ] as const;
 
-export const PROTECTED_API_ROUTES = [API_ROUTES.wallpapers, API_ROUTES.profile] as const;
+export const PROTECTED_API_ROUTES = [API_ROUTES.wallpapers, API_ROUTES.profile, API_ROUTES.photos] as const;
 
 export const AUTH_REDIRECTS = {
   afterSignIn: ROUTES.templates,

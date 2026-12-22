@@ -2,7 +2,9 @@ import type { NextRequest } from "next/server";
 
 import { RATE_LIMITS } from "@/constants/app/rate-limits";
 import { TEMPLATE_QUERY_KEYS } from "@/constants/templates/shared/api";
+import { COMMON_FIELD_KEYS } from "@/constants/templates/shared/common-fields";
 import { clientIp } from "@/lib/security/client-ip";
+import { getSessionUserId } from "@/services/auth/session";
 import { consumeRateLimit, rateLimitedResponse } from "@/services/security/rate-limit";
 import { createTemplateResponse } from "@/services/templates/handler";
 
@@ -21,5 +23,6 @@ export async function GET(
   }
 
   const { template } = await params;
-  return createTemplateResponse(template, searchParams);
+  const usesPhoto = searchParams.get(COMMON_FIELD_KEYS.backdrop) === "photo";
+  return createTemplateResponse(template, searchParams, { photoOwnerId: usesPhoto ? await getSessionUserId() : null });
 }

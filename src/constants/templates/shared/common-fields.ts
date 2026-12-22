@@ -1,7 +1,7 @@
 import { DEFAULT_DESKTOP_ID, DESKTOP_MODELS } from "@/constants/devices/desktop";
 import { DEFAULT_MODEL_ID, IPHONE_MODELS } from "@/constants/devices/iphone";
 import { PATTERN_STYLE_OPTIONS } from "@/constants/templates/daily-pattern/pattern";
-import { BACKDROP_DEFAULT_INTENSITY, BACKDROP_OPTIONS, BACKDROP_STYLES } from "@/constants/wallpaper/backdrop";
+import { BACKDROP_DEFAULT_INTENSITY, BACKDROP_OPTIONS, BACKDROP_STYLES, PHOTO_BACKDROP } from "@/constants/wallpaper/backdrop";
 import { DEFAULT_DESKTOP_POSITION, DESKTOP_LAYOUT, DESKTOP_POSITIONS } from "@/constants/wallpaper/desktop";
 import { DEFAULT_PALETTE_ID, PALETTES } from "@/constants/wallpaper/palettes";
 import { DEFAULT_WIDGET_PLACEMENT, WIDGET_PLACEMENTS } from "@/constants/wallpaper/widgets";
@@ -15,6 +15,7 @@ export const FIELD_GROUPS = {
   text: "Text",
   colors: "Colors",
   backdrop: "Background",
+  photo: "Your photo",
   dots: "Dots",
   device: "Device",
 } as const;
@@ -34,6 +35,10 @@ export const COMMON_FIELD_KEYS = {
   backdropIntensity: "backdropIntensity",
   grain: "grain",
   backdropPattern: "backdropPattern",
+  photo: "photo",
+  photoX: "photoX",
+  photoY: "photoY",
+  photoFade: "photoFade",
   panel: "panel",
   shape: "shape",
   today: "today",
@@ -51,6 +56,8 @@ export const DEVICE_KIND_OPTIONS: { value: DeviceKind; label: string }[] = [
 
 const ON_IPHONE = { key: COMMON_FIELD_KEYS.screen, equals: "iphone" } as const;
 const ON_DESKTOP = { key: COMMON_FIELD_KEYS.screen, equals: "desktop" } as const;
+
+const ON_PHOTO = { key: COMMON_FIELD_KEYS.backdrop, equals: "photo" } as const;
 
 export const DEVICE_FIELDS: TemplateField[] = [
   {
@@ -169,7 +176,7 @@ export const STYLE_FIELDS: TemplateField[] = [
     step: 5,
     unit: "%",
     defaultValue: BACKDROP_DEFAULT_INTENSITY,
-    showWhen: { key: COMMON_FIELD_KEYS.backdrop, equals: BACKDROP_STYLES.filter((style) => style !== "solid") },
+    showWhen: { key: COMMON_FIELD_KEYS.backdrop, equals: BACKDROP_STYLES.filter((style) => style !== "solid" && style !== "photo") },
   },
   {
     key: COMMON_FIELD_KEYS.backdropPattern,
@@ -179,6 +186,53 @@ export const STYLE_FIELDS: TemplateField[] = [
     options: PATTERN_STYLE_OPTIONS,
     defaultValue: "truchet",
     showWhen: { key: COMMON_FIELD_KEYS.backdrop, equals: "pattern" },
+  },
+  {
+    key: COMMON_FIELD_KEYS.photo,
+    label: "Photo",
+    group: FIELD_GROUPS.photo,
+    type: "photo",
+    defaultValue: "",
+    showWhen: ON_PHOTO,
+  },
+  {
+    key: COMMON_FIELD_KEYS.photoX,
+    label: "Left to right",
+    group: FIELD_GROUPS.photo,
+    hint: "Slides a wide photo to choose the part that shows.",
+    type: "number",
+    min: 0,
+    max: 100,
+    step: 1,
+    unit: "%",
+    defaultValue: PHOTO_BACKDROP.focus,
+    showWhen: ON_PHOTO,
+  },
+  {
+    key: COMMON_FIELD_KEYS.photoY,
+    label: "Top to bottom",
+    group: FIELD_GROUPS.photo,
+    hint: "Slides a tall photo to choose the part that shows.",
+    type: "number",
+    min: 0,
+    max: 100,
+    step: 1,
+    unit: "%",
+    defaultValue: PHOTO_BACKDROP.focus,
+    showWhen: ON_PHOTO,
+  },
+  {
+    key: COMMON_FIELD_KEYS.photoFade,
+    label: "Fade photo",
+    group: FIELD_GROUPS.photo,
+    hint: "Fades your photo so the dots and text stand out.",
+    type: "number",
+    min: 0,
+    max: 90,
+    step: 1,
+    unit: "%",
+    defaultValue: PHOTO_BACKDROP.fade,
+    showWhen: ON_PHOTO,
   },
   {
     key: COMMON_FIELD_KEYS.panel,

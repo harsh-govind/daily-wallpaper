@@ -3,6 +3,7 @@ import { DateControl } from "@/components/templates/fields/date-control";
 import { DropdownControl } from "@/components/templates/fields/dropdown-control";
 import { NumberControl } from "@/components/templates/fields/number-control";
 import { PaletteControl } from "@/components/templates/fields/palette-control";
+import { PhotoControl } from "@/components/templates/fields/photo-control";
 import { SegmentedControl } from "@/components/templates/fields/segmented-control";
 import { TextAreaControl } from "@/components/templates/fields/textarea-control";
 import { TextControl } from "@/components/templates/fields/text-control";
@@ -27,6 +28,8 @@ export function FieldControl({ field, value, onChange, error }: FieldControlProp
       return <DateControl field={field} value={String(value)} onChange={onChange} error={error} />;
     case "toggle":
       return <ToggleControl field={field} value={value === true} onChange={onChange} />;
+    case "photo":
+      return <PhotoControl field={field} value={String(value)} onChange={onChange} />;
     case "color":
       return <ColorControl field={field} value={String(value)} onChange={onChange} />;
   }

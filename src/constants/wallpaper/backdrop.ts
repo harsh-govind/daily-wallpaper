@@ -1,6 +1,6 @@
 import type { FieldOption } from "@/types/templates/definition";
 
-export const BACKDROP_STYLES = ["solid", "gradient", "glow", "aurora", "horizon", "vignette", "pattern"] as const;
+export const BACKDROP_STYLES = ["solid", "gradient", "glow", "aurora", "horizon", "vignette", "pattern", "photo"] as const;
 
 export const BACKDROP_OPTIONS: FieldOption[] = [
   { value: "solid", label: "Solid" },
@@ -10,6 +10,7 @@ export const BACKDROP_OPTIONS: FieldOption[] = [
   { value: "horizon", label: "Horizon" },
   { value: "vignette", label: "Vignette" },
   { value: "pattern", label: "Pattern" },
+  { value: "photo", label: "My photo" },
 ];
 
 export const BACKDROP_DEFAULT_INTENSITY = 50;
@@ -23,6 +24,8 @@ export const BACKDROP_TUNING = {
   vignetteAlpha: 0.75,
   vignetteLift: 0.08,
 } as const;
+
+export const PHOTO_BACKDROP = { fade: 20, focus: 50, panelTint: 0.5, blurShrink: 4, mutedMix: 0.2, emptyAlpha: 0.26, futureAlpha: 0.18 } as const;
 
 export const GRAIN = {
   baseFrequency: 0.85,
