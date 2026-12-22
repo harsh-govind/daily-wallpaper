@@ -1,14 +1,12 @@
 import type { DesktopPosition, DesktopPositionOption } from "@/types/wallpaper/layout";
 
 export const DESKTOP_LAYOUT = {
-  /** Height of the content area in template points. Everything else scales from it. */
   virtualHeightPt: 410,
-  /** Width of the content area against its height. Pinned to a side, it leaves room for desktop icons. */
   aspect: { center: 1.9, left: 1.4, right: 1.4 },
   edgeMarginPt: 72,
   verticalPaddingPt: 36,
   defaultSize: 88,
-  minSize: 50,
+  minSize: 30,
   maxSize: 100,
 } as const;
 

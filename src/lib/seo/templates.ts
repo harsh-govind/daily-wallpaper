@@ -38,7 +38,6 @@ export function templateMetadata(definition: TemplateDefinition): Metadata {
   };
 }
 
-/** Same-category templates first, then the rest in gallery order. */
 export function relatedTemplates(definition: TemplateDefinition, count = RELATED_TEMPLATE_COUNT) {
   const others = TEMPLATE_DEFINITIONS.filter((template) => template.slug !== definition.slug);
   const sameCategory = others.filter((template) => template.category === definition.category);

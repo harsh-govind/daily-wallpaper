@@ -32,7 +32,6 @@ export type WallpaperPageProps = {
 
 export type DeviceCardProps = {
   kind: DeviceKind;
-  /** The wallpaper this device shows, when there is one. */
   wallpaper?: SavedWallpaperSummary;
   setup: ShortcutSetupConfig;
 };

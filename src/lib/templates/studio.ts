@@ -38,7 +38,6 @@ export function buildTemplateQuery(
 
 const STYLE_GROUPS: readonly string[] = [FIELD_GROUPS.backdrop, FIELD_GROUPS.dots];
 
-/** Sorts field groups into the studio's tabs. The screen switch lives above the preview, not in a tab. */
 export function splitStudioGroups(groups: FieldGroupEntry<TemplateField>[]): StudioGroups {
   const device = groups
     .filter((group) => group.title === FIELD_GROUPS.device)

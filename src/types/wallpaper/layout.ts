@@ -46,7 +46,6 @@ export type FooterLayout = {
   secondarySize: number;
   lineGap: number;
   height: number;
-  /** Set when the text sits beside the content instead of under it. */
   beside?: { x: number; width: number };
 };
 
@@ -99,7 +98,6 @@ export type GridFitInput = {
   widthRatio: number;
   dotRatio: number;
   footerLines: number;
-  /** Set when the last column may be short, so rows can't be derived from the count. */
   rows?: number;
   maxPitch?: number;
 };

@@ -8,6 +8,7 @@ export function NumberControl({ field, value, onChange }: NumberControlProps) {
       <div className="flex items-center gap-4">
         <Slider
           id={field.key}
+          aria-label={field.label}
           min={field.min}
           max={field.max}
           step={field.step}

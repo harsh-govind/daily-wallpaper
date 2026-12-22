@@ -4,10 +4,6 @@ import type { GuideArticle } from "@/types/seo/content";
 
 export const GUIDES_UPDATED = "December 2026";
 
-/**
- * Long-form guides under /guide/<slug>. Each one answers a question people search for
- * around auto-updating lock screens, and links back to the templates that solve it.
- */
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
     slug: "auto-change-iphone-wallpaper-daily",
@@ -36,11 +32,11 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
         steps: [
           "Pick a template on Daily Wallpaper, customize it and save it.",
           `Press Set up on iPhone. Scan the code with your iPhone camera, or tap the buttons if you're on your phone, to add the free ${SHORTCUT_NAME} shortcut and paste your personal link.`,
-          "Scan the last code to create the daily automation at 06:00. Every morning after that, the new wallpaper is already there.",
+          "Follow the last step on that page to turn on the daily update at 06:00. Every morning after that, the new wallpaper is already there.",
         ],
       },
       {
-        title: "The manual way",
+        title: "The manual way (iOS 26 or earlier)",
         steps: [
           "Open Shortcuts, go to Automation and tap New Automation.",
           "Choose Time of Day, set 06:00 and Daily, then pick Run Immediately so it never asks for confirmation.",
@@ -174,7 +170,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       {
         title: "The wallpaper didn't change at all",
         bullets: [
-          "Check the automation is on: Shortcuts, Automation, tap it and make sure it's enabled and set to Run Immediately.",
+          "On iOS 27 or later, open the shortcut, tap the arrow next to the time and check that Automation is on. On iOS 26 or earlier, open the Automation tab, tap it and make sure it's enabled and set to Run Immediately.",
           "If the phone was off or had no connection at 06:00, that day's run is skipped. Run the shortcut by hand, or add a second time later in the morning.",
           "On Daily Wallpaper, open My wallpapers and open Update history from the menu next to the wallpaper. No update means the automation didn't run. An error means a field needs fixing, like a missing GitHub username.",
         ],

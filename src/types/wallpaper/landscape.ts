@@ -1,12 +1,10 @@
 import type { FooterLayout, Rect } from "@/types/wallpaper/layout";
 
-/** "flow" cells can wrap anywhere; "lines" cells mean something per row, like a week. */
 export type GridArrange = "flow" | "lines";
 
 export type GridShape = {
   columns: number;
   rows: number;
-  /** Fill down each column instead of across each row. */
   byColumn: boolean;
 };
 
@@ -19,7 +17,6 @@ export type GridShapeInput = {
   maxPitch: number;
 };
 
-/** Block and gap sizes are in cells. */
 export type MonthsPerRowInput = {
   count: number;
   width: number;

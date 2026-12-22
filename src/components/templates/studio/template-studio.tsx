@@ -13,6 +13,7 @@ import { StudioHeader } from "@/components/templates/studio/studio-header";
 import { StudioStage } from "@/components/templates/studio/studio-stage";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SETUP_WIZARD } from "@/constants/shortcuts/setup";
+import { COMMON_FIELD_KEYS } from "@/constants/templates/shared/common-fields";
 import {
   STUDIO_ACTIONS_COPY,
   STUDIO_COPY,
@@ -62,13 +63,11 @@ export function TemplateStudio({ slug, saved, preferences, setup }: TemplateStud
     invalidKey: missing?.key === invalidKey ? invalidKey : null,
   };
 
-  /** On phones the page itself scrolls, so a new tab has to start from its top. */
   function changeTab(next: string) {
     setTab(STUDIO_TABS.find((option) => option.id === next)?.id ?? "content");
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  /** Takes people to the empty field instead of leaving them with a button that does nothing. */
   function isComplete() {
     if (!missing) {
       return true;
@@ -152,6 +151,8 @@ export function TemplateStudio({ slug, saved, preferences, setup }: TemplateStud
           device={studio.rendered?.device ?? studio.device}
           kind={studio.device.kind}
           onKindChange={studio.setScreen}
+          desktopSize={Number(studio.values[COMMON_FIELD_KEYS.desktopSize])}
+          onDesktopSizeChange={(size) => studio.setValue(COMMON_FIELD_KEYS.desktopSize, size)}
           widgets={studio.rendered?.widgets ?? studio.widgets}
           imageUrl={missing ? null : (studio.rendered?.url ?? null)}
           loading={studio.status === "loading"}

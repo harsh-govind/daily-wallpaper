@@ -14,7 +14,6 @@ export const HOME_LOCALE = "en-US";
 
 export const HERO_SLUGS = { left: "github", main: "year-progress", right: "countdown" } as const;
 
-/** The sample countdown is pinned to today, so it ticks when people change the day. */
 export const HERO_COUNTDOWN_DAYS = { before: 30, after: 60 } as const;
 
 export const HERO_COPY = {

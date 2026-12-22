@@ -11,7 +11,6 @@ export const BAR_CHART_PT = {
 export const LIST_VIEW_PT = {
   rowHeight: 52,
   columnGap: 32,
-  /** Two columns only when each still fits a full row. */
   minColumnWidth: 320,
   leadingWidth: 64,
   leadingSize: 12,

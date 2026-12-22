@@ -1,4 +1,18 @@
-import type { SETUP_STEPS } from "@/constants/shortcuts/setup";
+export type ShortcutVersion = "v1" | "v2";
+
+export type IosGeneration = "current" | "earlier";
+
+export type SetupMethod = "shortcut" | "describe";
+
+export type PhoneSetupFlow = SetupMethod | "earlier";
+
+export type PhoneSetupActionKind = "install" | "run" | "open" | "describe" | "automate";
+
+export type PhoneSetupStep = {
+  title: string;
+  body: string;
+  action?: { kind: PhoneSetupActionKind; label: string };
+};
 
 export type DeviceLink = {
   key: string;
@@ -8,21 +22,8 @@ export type DeviceLink = {
 
 export type ShortcutSetupConfig = {
   origin: string;
-  installUrl: string;
   device: DeviceLink | null;
 };
-
-export type ShortcutSetupLinks = {
-  install: string;
-  personal: string;
-  phone: string;
-  run: string;
-  automate: string;
-};
-
-export type SetupStep = (typeof SETUP_STEPS)[number];
-
-export type SetupLinkKey = "phone" | "run" | "automate";
 
 export type DeviceLinkResponse = {
   deviceKey?: string;

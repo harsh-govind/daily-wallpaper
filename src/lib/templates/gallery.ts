@@ -60,7 +60,6 @@ export function parseGalleryCategory(value: string | null | undefined): GalleryC
   return TEMPLATE_CATEGORIES.find((category) => category.id === value)?.id ?? "all";
 }
 
-/** Every word of the search has to appear somewhere in the template's own copy. */
 export function filterTemplates(templates: readonly TemplateDefinition[], { query, category }: GalleryFilter) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
 

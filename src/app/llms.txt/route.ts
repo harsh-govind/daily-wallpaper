@@ -10,7 +10,6 @@ import { absoluteUrl } from "@/lib/seo/structured-data";
 
 export const dynamic = "force-static";
 
-/** A plain-text map of the site for AI assistants and answer engines (llmstxt.org). */
 export function GET() {
   const lines = [
     `# ${APP_NAME}`,

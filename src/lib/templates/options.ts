@@ -64,7 +64,6 @@ function parseFieldValue(field: TemplateField, raw: string | null, todayKey: str
   }
 }
 
-/** Falls back to a renamed field's old key, but only for a value the field still knows. */
 function rawFieldValue(field: TemplateField, params: URLSearchParams) {
   const raw = params.get(field.key);
 

@@ -1,6 +1,4 @@
-import type { ReactNode } from "react";
-
-import type { SetupStep, ShortcutSetupConfig, ShortcutSetupLinks } from "@/types/shortcuts/setup";
+import type { IosGeneration, ShortcutSetupConfig, ShortcutVersion } from "@/types/shortcuts/setup";
 
 export type SetupWizardDialogProps = {
   name: string;
@@ -10,36 +8,19 @@ export type SetupWizardDialogProps = {
   onOpenChange: (open: boolean) => void;
 };
 
-export type SetupStepViewProps = {
-  step: SetupStep;
-  children?: ReactNode;
-};
-
-export type SetupStepActionsProps = {
-  step: SetupStep;
-  links: ShortcutSetupLinks;
-  active: boolean;
-  activating: boolean;
-  onActivate: () => void;
-};
-
-export type SetupLinkActionProps = {
-  href: string;
-  label: string;
-  hint: string;
-};
-
-export type PersonalLinkLineProps = {
-  link: string;
-};
-
 export type IphoneLinkPageProps = {
   params: Promise<{ key: string }>;
 };
 
 export type IphoneLinkViewProps = {
   link: string;
-  installUrl: string;
+  installUrls: Record<ShortcutVersion, string>;
+  initialGeneration: IosGeneration;
+};
+
+export type CopyBlockProps = {
+  label: string;
+  text: string;
 };
 
 export type DesktopSetupDialogProps = SetupWizardDialogProps;

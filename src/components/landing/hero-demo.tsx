@@ -58,7 +58,6 @@ function ComputerScene({ day, countdown }: HeroSceneProps) {
   );
 }
 
-/** Lets people see the whole idea in one tap: change the day or the device and the wallpaper changes with it. */
 export function HeroDemo({ days, countdown }: HeroDemoProps) {
   const { kind, setKind } = useLandingDevice();
   const [dayId, setDayId] = useState<HeroDayId>("today");

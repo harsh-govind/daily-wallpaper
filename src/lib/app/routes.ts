@@ -21,7 +21,6 @@ export function templateImagePath(slug: string, params?: URLSearchParams) {
   return params && params.size ? `${path}?${params}` : path;
 }
 
-/** Opens the editor on the chosen device, unless it's the one this visitor gets anyway on a phone. */
 export function templateDevicePath(slug: string, { kind, defaultKind }: GalleryDevice) {
   return kind === "iphone" && defaultKind === "iphone"
     ? templatePath(slug)

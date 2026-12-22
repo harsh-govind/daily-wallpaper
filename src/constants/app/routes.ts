@@ -22,6 +22,7 @@ export const API_ROUTES = {
   desktopSegment: "desktop",
   desktopInstallSegment: "install",
   shortcutFile: "/api/shortcut",
+  shortcutFileV2: "/api/shortcut/v2",
   projectStars: "/api/project/stars",
 } as const;
 

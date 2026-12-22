@@ -12,7 +12,6 @@ export type FieldCondition = {
 
 type FieldBase = {
   key: string;
-  /** The key this field was saved under before it was renamed. */
   legacyKey?: string;
   label: string;
   group: string;

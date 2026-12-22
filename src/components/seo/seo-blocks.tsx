@@ -5,7 +5,6 @@ import { headingId } from "@/lib/seo/heading-id";
 import type { WithChildren } from "@/types/components/common";
 import type { FaqItem } from "@/types/seo/content";
 
-/** One titled section of a reading page, linkable by its heading. */
 export function SeoRow({ title, children }: WithChildren & { title: string }) {
   const id = headingId(title);
 

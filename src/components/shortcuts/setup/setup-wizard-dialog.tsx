@@ -1,37 +1,25 @@
 "use client";
 
+import { ExternalLink, Loader2, Smartphone } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { QRCodeSVG } from "qrcode.react";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { SetupStepActions } from "@/components/shortcuts/setup/setup-step-actions";
-import { SetupStepView } from "@/components/shortcuts/setup/setup-step-view";
+import { SetupStatus } from "@/components/shortcuts/setup/setup-status";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { SETUP_STEPS, SETUP_WIZARD } from "@/constants/shortcuts/setup";
-import { shortcutSetupLinks } from "@/lib/shortcuts/links";
-import { cn } from "@/lib/utils";
+import { SETUP_QR, SETUP_WIZARD } from "@/constants/shortcuts/setup";
+import { phoneSetupLink } from "@/lib/shortcuts/links";
 import { activateWallpaper } from "@/lib/wallpapers/api-client";
 import type { SetupWizardDialogProps } from "@/types/components/shortcuts";
 
-const USE_STEP = SETUP_STEPS.findIndex((step) => step.id === "use");
-
 export function SetupWizardDialog({ name, wallpaperId, setup, open, onOpenChange }: SetupWizardDialogProps) {
   const router = useRouter();
-  const [index, setIndex] = useState(0);
   const [activatedId, setActivatedId] = useState<string | null>(null);
   const [activating, setActivating] = useState(false);
-  const step = SETUP_STEPS[index];
-  const links = setup.device ? shortcutSetupLinks(setup, setup.device.key) : null;
+  const phoneLink = setup.device ? phoneSetupLink(setup.origin, setup.device.key) : null;
   const active = Boolean(wallpaperId) && (activatedId === wallpaperId || setup.device?.activeWallpaperId === wallpaperId);
-  const last = index === SETUP_STEPS.length - 1;
-
-  function changeOpen(next: boolean) {
-    if (!next) {
-      setIndex(0);
-    }
-    onOpenChange(next);
-  }
 
   async function activate() {
     if (!wallpaperId) {
@@ -52,58 +40,53 @@ export function SetupWizardDialog({ name, wallpaperId, setup, open, onOpenChange
   }
 
   return (
-    <Dialog open={open} onOpenChange={changeOpen}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{SETUP_WIZARD.title}</DialogTitle>
           <DialogDescription className="truncate">{name}</DialogDescription>
         </DialogHeader>
 
-        <div aria-hidden="true">
-          <div className="flex justify-between text-[13px] font-medium text-muted-foreground">
-            <span>{SETUP_WIZARD.stepLabel(index + 1, SETUP_STEPS.length)}</span>
-            {step.oneTime ? <span>{SETUP_WIZARD.oneTime}</span> : null}
-          </div>
-          <div className="mt-2 flex gap-1.5">
-            {SETUP_STEPS.map((item, position) => (
-              <span
-                key={item.id}
-                className={cn("h-1.5 flex-1 rounded-full transition-colors", position <= index ? "bg-primary" : "bg-secondary")}
-              />
-            ))}
-          </div>
-        </div>
-        <p className="sr-only" aria-live="polite">
-          {SETUP_WIZARD.stepStatus(index + 1, SETUP_STEPS.length, step.title)}
-        </p>
-
-        <SetupStepView step={step}>
-          {links ? (
-            <SetupStepActions
-              step={step}
-              links={links}
-              active={active}
-              activating={activating}
-              onActivate={activate}
-            />
-          ) : null}
-        </SetupStepView>
-
-        <div className="flex items-center justify-between gap-2">
-          {index === 0 ? (
-            <Button variant="ghost" className="-ml-3 px-3 text-muted-foreground" onClick={() => setIndex(USE_STEP)}>
-              {SETUP_WIZARD.skipToUse}
-            </Button>
+        <section className="flex flex-col gap-3">
+          <h3 className="text-base font-semibold">1. {SETUP_WIZARD.useStep}</h3>
+          {active ? (
+            <SetupStatus title={SETUP_WIZARD.inUse} note={SETUP_WIZARD.inUseNote} />
           ) : (
-            <Button variant="outline" onClick={() => setIndex(index - 1)}>
-              {SETUP_WIZARD.back}
+            <Button size="lg" onClick={activate} disabled={activating || !wallpaperId}>
+              {activating ? <Loader2 className="animate-spin" /> : <Smartphone />}
+              {activating ? SETUP_WIZARD.using : SETUP_WIZARD.use}
             </Button>
           )}
-          <Button
-            variant={step.id === "use" && !active ? "outline" : "default"}
-            onClick={() => (last ? changeOpen(false) : setIndex(index + 1))}
-          >
-            {last ? SETUP_WIZARD.done : SETUP_WIZARD.next}
+        </section>
+
+        {phoneLink ? (
+          <section className="flex flex-col gap-3">
+            <h3 className="text-base font-semibold">2. {SETUP_WIZARD.scanStep}</h3>
+            <div className="hidden flex-col items-center gap-3 sm:flex">
+              <div className="rounded-2xl border border-border bg-white p-4">
+                <QRCodeSVG
+                  value={phoneLink}
+                  size={SETUP_QR.size}
+                  level={SETUP_QR.level}
+                  marginSize={0}
+                  title={SETUP_WIZARD.scanStep}
+                />
+              </div>
+              <p className="max-w-[40ch] text-center text-sm text-pretty text-muted-foreground">{SETUP_WIZARD.scanHint}</p>
+            </div>
+            <Button asChild size="lg" variant={active ? "default" : "outline"} className="sm:hidden">
+              <a href={phoneLink}>
+                <ExternalLink />
+                {SETUP_WIZARD.openPhonePage}
+              </a>
+            </Button>
+            <p className="text-sm leading-relaxed text-pretty text-muted-foreground">{SETUP_WIZARD.alreadySetUp}</p>
+          </section>
+        ) : null}
+
+        <div className="flex justify-end">
+          <Button variant="outline" onClick={() => onOpenChange(false)}>
+            {SETUP_WIZARD.done}
           </Button>
         </div>
       </DialogContent>

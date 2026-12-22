@@ -5,7 +5,6 @@ export const APP_TAGLINE = "Wallpapers that update themselves every day.";
 export const APP_DESCRIPTION =
   "Free iPhone lock screen and desktop wallpapers that update themselves: life calendar, year progress, countdowns, moon phases, GitHub streaks and more, refreshed daily on your iPhone, Mac or PC.";
 
-/** The homepage title, written for search: what it is, for which devices, and that it's free. */
 export const HOME_TITLE = `${APP_NAME}: Free iPhone & Desktop Wallpapers That Update Daily`;
 
 export const SITE_DOMAIN = "dailywallpaper.xyz";

@@ -1,10 +1,5 @@
 import type { FaqItem, TemplateSeo } from "@/types/seo/content";
 
-/**
- * Search-facing copy for each template page. Every entry targets the phrase people type
- * ("life calendar wallpaper", "moon phase wallpaper iphone") and answers the questions
- * that show up around it. Keep facts in line with what the template actually renders.
- */
 export const TEMPLATE_SEO: Record<string, TemplateSeo> = {
   "life-calendar": {
     heading: "Life calendar wallpaper for iPhone",
@@ -762,7 +757,6 @@ export const TEMPLATE_SEO: Record<string, TemplateSeo> = {
   },
 };
 
-/** Questions every template page answers, after its own. */
 export const SHARED_TEMPLATE_FAQ: FaqItem[] = [
   {
     question: "How does the wallpaper update by itself?",
