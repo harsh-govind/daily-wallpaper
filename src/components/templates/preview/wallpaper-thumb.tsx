@@ -4,7 +4,6 @@ import { THUMB_CLOCK } from "@/constants/wallpaper/lock-screen";
 import { cn } from "@/lib/utils";
 import type { WallpaperThumbProps } from "@/types/components/templates";
 
-/** A small phone (or desktop) screen: the rendered wallpaper with a sample clock where iOS puts it. */
 export function WallpaperThumb({ src, alt, kind = "iphone", clock = true, date, priority, sizes, className }: WallpaperThumbProps) {
   const phone = kind === "iphone";
 

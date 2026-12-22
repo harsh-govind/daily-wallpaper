@@ -63,13 +63,11 @@ export function TemplateStudio({ slug, saved, preferences, setup }: TemplateStud
     invalidKey: missing?.key === invalidKey ? invalidKey : null,
   };
 
-  /** On phones the page itself scrolls, so a new tab has to start from its top. */
   function changeTab(next: string) {
     setTab(STUDIO_TABS.find((option) => option.id === next)?.id ?? "content");
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  /** Takes people to the empty field instead of leaving them with a button that does nothing. */
   function isComplete() {
     if (!missing) {
       return true;

@@ -52,7 +52,6 @@ export function renderWeekAhead(rows: ForecastRow[], footer: FooterLine[], conte
   ];
 }
 
-/** One column per day, warmest at the top, for wide screens. */
 function renderWeekColumns(rows: ForecastRow[], footer: FooterLine[], context: TemplateRenderContext) {
   const pt = WEEK_COLUMNS_PT;
   const px = (points: number) => Math.round(points * context.scale);

@@ -1,6 +1,5 @@
 export const LANDSCAPE = {
   widthBoost: 1.5,
-  /** Cells never grow past this, so a week or a short countdown doesn't turn into giant dots. */
   maxPitchPt: 50,
   fewCells: 14,
   fewCellsPitchPt: 84,

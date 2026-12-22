@@ -54,7 +54,6 @@ export function footerLineCount(lines: FooterLine[], context: TemplateRenderCont
   return context.showFooter ? Math.min(2, lines.length) : 0;
 }
 
-/** Lays squarish content out with its footer beside it. Only for landscape screens. */
 export function besideFooter(contentWidth: number, lines: FooterLine[], context: TemplateRenderContext) {
   return placeBeside({
     area: context.area,

@@ -10,7 +10,6 @@ export const STUDIO_MESSAGES = {
   copyFailed: "Couldn't copy the link. Try again.",
 } as const;
 
-/** Header, preview and panel. On phones the preview keeps a fixed height so it can stay pinned while editing. */
 export const STUDIO_FRAME_CLASS = "flex flex-col [--stage-height:max(42svh,17rem)] lg:h-dvh";
 
 export const STUDIO_SKELETON_FIELDS = [48, 64, 64, 64] as const;

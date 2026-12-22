@@ -7,7 +7,6 @@ import type { DeviceKind } from "@/types/devices/device";
 
 export const LandingDeviceContext = createContext<LandingDeviceValue | null>(null);
 
-/** One device choice for the whole page, so switching it in one section switches it everywhere. */
 export function LandingDeviceProvider({ initial, children }: LandingDeviceProviderProps) {
   const [kind, setKind] = useState<DeviceKind>(initial);
   const value = useMemo(() => ({ kind, setKind, defaultKind: initial }), [kind, initial]);

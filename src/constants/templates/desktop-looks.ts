@@ -15,10 +15,6 @@ const wash = (backdrop: string, backdropIntensity = 80): DesktopLook => ({
   grain: true,
 });
 
-/**
- * Wide screens leave a lot of room around the content, so each template starts with a background there.
- * Every look is drawn from the template's own palette.
- */
 export const DESKTOP_LOOKS: Record<string, DesktopLook> = {
   "life-calendar": pattern("triangles", 50),
   "year-progress": wash("aurora"),

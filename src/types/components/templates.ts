@@ -55,7 +55,6 @@ export type ColorControlProps = FieldControlProps<ColorField, string>;
 export type TemplateCardProps = {
   template: TemplateDefinition;
   kind: DeviceKind;
-  /** The device this visitor gets without choosing, which links then leave out. */
   defaultKind: DeviceKind;
   priority?: boolean;
 };
@@ -115,7 +114,6 @@ export type StudioActionsProps = {
 export type StudioHeaderProps = {
   templateName: string;
   isSavedWallpaper: boolean;
-  /** Null when signed out: there is nothing to name yet. */
   name: string | null;
   onNameChange: (name: string) => void;
   onReset: () => void;
@@ -138,7 +136,6 @@ export type StudioFieldsProps = {
   groups: FieldGroupEntry<TemplateField>[];
   values: OptionValues;
   onChange: (key: string, value: OptionValue) => void;
-  /** Hide the group headings when the tab only holds one group. */
   hideTitles?: boolean;
   invalidKey?: string | null;
 };
@@ -169,7 +166,6 @@ export type WallpaperThumbProps = {
   alt: string;
   kind?: DeviceKind;
   clock?: boolean;
-  /** Shown in the menu bar of a desktop thumbnail. */
   date?: string;
   priority?: boolean;
   sizes: string;

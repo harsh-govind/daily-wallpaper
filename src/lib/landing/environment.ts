@@ -42,7 +42,6 @@ export function ctaLabel(environment: LandingEnvironment | null) {
   return LANDING_CTA_COPY[environment ?? "desktop"];
 }
 
-/** People on a computer see computer wallpapers first; everyone else sees phones. */
 export function deviceKindForVisitor(environment: LandingEnvironment): DeviceKind {
   return environment === "desktop" ? "desktop" : "iphone";
 }

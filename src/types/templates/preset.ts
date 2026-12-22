@@ -14,7 +14,6 @@ export type PresetSwatch = {
   diamond: boolean;
 };
 
-/** Background options a template starts with on a computer. */
 export type DesktopLook = {
   backdrop: string;
   backdropPattern?: string;

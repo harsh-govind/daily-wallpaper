@@ -3,7 +3,6 @@ import { ImageResponse } from "next/og";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { APP_NAME, BRAND_COLORS, OG_IMAGE_SIZE, SITE_DOMAIN } from "@/constants/app/site";
 
-/** The shared 1200×630 social card: brand row on top, a big title and a muted subtitle. */
 export function renderOgCard({ title, subtitle }: { title: string; subtitle: string }) {
   return new ImageResponse(
     (

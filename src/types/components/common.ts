@@ -20,7 +20,6 @@ export type GoogleLoginButtonProps = {
 
 export type PageShellProps = WithChildren & {
   className?: string;
-  /** Skip the page container so sections can run edge to edge. */
   wide?: boolean;
   busy?: boolean;
 };
@@ -43,7 +42,6 @@ export type ErrorPageProps = {
 
 export type SettingsSectionProps = {
   children?: ReactNode;
-  /** A single button shown beside the title. */
   action?: ReactNode;
   title: string;
   description: string;

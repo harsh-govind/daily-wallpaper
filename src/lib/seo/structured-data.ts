@@ -5,7 +5,6 @@ import type { FaqItem, JsonLdValue } from "@/types/seo/content";
 
 const SCHEMA_CONTEXT = "https://schema.org";
 
-/** Escapes "<" so a value can never close the surrounding script tag early. */
 export function serializeJsonLd(data: JsonLdValue) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }

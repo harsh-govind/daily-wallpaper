@@ -33,7 +33,6 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
   const path = guidePath(guide.slug);
 
   return {
-    // Guide titles are already long and descriptive, so they skip the brand suffix.
     title: { absolute: guide.title },
     description: guide.description,
     alternates: { canonical: path },

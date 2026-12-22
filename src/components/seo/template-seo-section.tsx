@@ -14,10 +14,6 @@ import { guidesForTemplate, relatedTemplates, templateFaq, templateSeo } from "@
 import { cn } from "@/lib/utils";
 import type { TemplateDefinition } from "@/types/templates/definition";
 
-/**
- * Server-rendered copy under the (client-only) studio, so search engines and people
- * who scroll get a real page: what the wallpaper is, how to set it up, and answers.
- */
 export function TemplateSeoSection({ definition }: { definition: TemplateDefinition }) {
   const seo = templateSeo(definition);
   const faq = templateFaq(seo);

@@ -7,7 +7,6 @@ import type {
   MonthsPerRowInput,
 } from "@/types/wallpaper/landscape";
 
-/** The phone's grid width option (40 to 90%) read against a wide area, so its default nearly fills the screen. */
 export function landscapeWidthRatio(widthRatio: number) {
   return Math.min(1, widthRatio * LANDSCAPE.widthBoost);
 }
@@ -27,10 +26,6 @@ function wideFlow(count: number, width: number, height: number, maxPitch: number
   return { columns, rows, byColumn: false };
 }
 
-/**
- * Turns a portrait grid into a wide one. "flow" grids have no meaningful row length, so they reflow to fill the
- * area. "lines" grids do (a week, a year of life), so tall ones are turned on their side and keep their lines.
- */
 export function landscapeGridShape({ count, columns, arrange, width, height, maxPitch }: GridShapeInput): GridShape {
   if (arrange === "flow") {
     return wideFlow(count, width, height, maxPitch);
@@ -41,7 +36,6 @@ export function landscapeGridShape({ count, columns, arrange, width, height, max
   return rows > columns ? { columns: rows, rows: columns, byColumn: true } : { columns, rows, byColumn: false };
 }
 
-/** Picks even rows of month blocks, as wide as possible, whose cells stay close to the largest possible size. */
 export function landscapeMonthsPerRow({ count, width, height, blockWidth, blockHeight, gapX, gapY }: MonthsPerRowInput) {
   const options = Array.from({ length: Math.max(1, count) }, (_, index) => {
     const perRow = index + 1;
@@ -65,7 +59,6 @@ export function landscapeMonthsPerRow({ count, width, height, blockWidth, blockH
   return perRow;
 }
 
-/** Places squarish content on the left with its text beside it, centered in the area as one group. */
 export function placeBeside({ area, scale, contentWidth, lines }: BesideInput): BesideLayout {
   const px = (pt: number) => Math.round(pt * scale);
   const gap = lines.length ? px(FOOTER_BESIDE_PT.gap) : 0;
