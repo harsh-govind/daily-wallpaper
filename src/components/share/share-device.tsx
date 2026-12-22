@@ -11,7 +11,7 @@ export function ShareDevice({ device, label, className, children }: ShareDeviceP
         <div
           role="img"
           aria-label={label}
-          className="relative overflow-hidden bg-paper-2 [container-type:inline-size]"
+          className="relative overflow-hidden bg-neutral-900 [container-type:inline-size]"
           style={style.screen}
         >
           {children}

@@ -1,7 +1,8 @@
 import { TEMPLATE_QUERY_KEYS } from "@/constants/templates/shared/api";
+import { COMMON_FIELD_KEYS, FIELD_GROUPS } from "@/constants/templates/shared/common-fields";
 import { serializeOptionValues } from "@/lib/templates/options";
 import type { OptionValues, TemplateField } from "@/types/templates/definition";
-import type { FieldGroupEntry } from "@/types/templates/studio";
+import type { FieldGroupEntry, StudioGroups } from "@/types/templates/studio";
 
 export function groupFields(fields: TemplateField[]): FieldGroupEntry<TemplateField>[] {
   const groups = new Map<string, TemplateField[]>();
@@ -35,17 +36,23 @@ export function buildTemplateQuery(
   return params;
 }
 
-export function distributeGroups<F>(groups: FieldGroupEntry<F>[], columns: number): FieldGroupEntry<F>[][] {
-  const result: FieldGroupEntry<F>[][] = Array.from({ length: Math.max(1, columns) }, () => []);
-  const heights = result.map(() => 0);
+const STYLE_GROUPS: readonly string[] = [FIELD_GROUPS.backdrop, FIELD_GROUPS.dots];
 
-  for (const group of groups) {
-    const shortest = heights.indexOf(Math.min(...heights));
-    result[shortest].push(group);
-    heights[shortest] += group.fields.length + 1;
-  }
+/** Sorts field groups into the studio's tabs. The screen switch lives above the preview, not in a tab. */
+export function splitStudioGroups(groups: FieldGroupEntry<TemplateField>[]): StudioGroups {
+  const device = groups
+    .filter((group) => group.title === FIELD_GROUPS.device)
+    .map((group) => ({ ...group, fields: group.fields.filter((field) => field.key !== COMMON_FIELD_KEYS.screen) }));
 
-  return result.filter((column) => column.length);
+  return {
+    content: groups.filter(
+      (group) =>
+        group.title !== FIELD_GROUPS.colors && group.title !== FIELD_GROUPS.device && !STYLE_GROUPS.includes(group.title),
+    ),
+    colors: groups.filter((group) => group.title === FIELD_GROUPS.colors),
+    fineTune: groups.filter((group) => STYLE_GROUPS.includes(group.title)),
+    device,
+  };
 }
 
 export function handoffValues(fields: TemplateField[], search: string): Record<string, string> {

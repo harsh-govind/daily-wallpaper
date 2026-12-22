@@ -5,23 +5,22 @@ import { QRCodeSVG } from "qrcode.react";
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { SetupStatus } from "@/components/shortcuts/setup/setup-status";
 import { Button } from "@/components/ui/button";
-import { LABEL_CLASS } from "@/constants/app/shell";
 import { SETUP_QR, SETUP_WIZARD } from "@/constants/shortcuts/setup";
 import { COPY_FEEDBACK_MS } from "@/constants/templates/studio";
-import { cn } from "@/lib/utils";
 import type { PersonalLinkLineProps, SetupLinkActionProps, SetupStepActionsProps } from "@/types/components/shortcuts";
 
 function SetupLinkAction({ href, label, hint }: SetupLinkActionProps) {
   return (
     <>
-      <div className="hidden flex-col items-center gap-2 sm:flex">
-        <div className="border border-foreground bg-white p-3">
+      <div className="hidden flex-col items-center gap-3 sm:flex">
+        <div className="rounded-2xl border border-border bg-white p-4">
           <QRCodeSVG value={href} size={SETUP_QR.size} level={SETUP_QR.level} marginSize={0} title={label} />
         </div>
-        <p className="max-w-[36ch] text-center text-xs text-muted-foreground">{hint}</p>
+        <p className="max-w-[36ch] text-center text-sm text-pretty text-muted-foreground">{hint}</p>
       </div>
-      <Button asChild variant="signal" size="lg" className="sm:hidden">
+      <Button asChild size="lg" className="sm:hidden">
         <a href={href}>
           <ExternalLink />
           {label}
@@ -45,15 +44,15 @@ function PersonalLinkLine({ link }: PersonalLinkLineProps) {
   }
 
   return (
-    <div className="flex flex-col gap-1.5 border-t border-border pt-3">
-      <p className={cn(LABEL_CLASS, "text-muted-foreground")}>{SETUP_WIZARD.personalLabel}</p>
-      <div className="flex items-center gap-2">
-        <code className="min-w-0 flex-1 truncate font-mono text-xs">{link}</code>
-        <Button size="sm" variant="outline" onClick={copy}>
-          {copied ? <Check /> : <Copy />}
-          {copied ? SETUP_WIZARD.copied : SETUP_WIZARD.copyLink}
-        </Button>
+    <div className="flex items-center gap-3 rounded-xl bg-muted p-3 pl-4 dark:bg-background">
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-medium">{SETUP_WIZARD.personalLabel}</p>
+        <code className="mt-0.5 block truncate font-mono text-[13px] text-muted-foreground">{link}</code>
       </div>
+      <Button size="sm" variant="outline" onClick={copy}>
+        {copied ? <Check /> : <Copy />}
+        {copied ? SETUP_WIZARD.copied : SETUP_WIZARD.copyLink}
+      </Button>
     </div>
   );
 }
@@ -74,13 +73,13 @@ export function SetupStepActions({ step, links, active, activating, onActivate }
   if (step.id === "install") {
     return (
       <>
-        <div className="hidden flex-col items-center gap-2 sm:flex">
-          <div className="border border-foreground bg-white p-3">
+        <div className="hidden flex-col items-center gap-3 sm:flex">
+          <div className="rounded-2xl border border-border bg-white p-4">
             <QRCodeSVG value={links.phone} size={SETUP_QR.size} level={SETUP_QR.level} marginSize={0} title={step.title} />
           </div>
-          <p className="max-w-[36ch] text-center text-xs text-muted-foreground">{SETUP_WIZARD.phoneScanHint}</p>
+          <p className="max-w-[36ch] text-center text-sm text-pretty text-muted-foreground">{SETUP_WIZARD.phoneScanHint}</p>
         </div>
-        <Button variant="signal" size="lg" className="sm:hidden" onClick={copyAndInstall}>
+        <Button size="lg" className="sm:hidden" onClick={copyAndInstall}>
           <ExternalLink />
           {step.action}
         </Button>
@@ -92,17 +91,11 @@ export function SetupStepActions({ step, links, active, activating, onActivate }
   if (step.id === "use") {
     return active ? (
       <>
-        <div className="flex items-start gap-3 border-t-2 border-foreground pt-3">
-          <span className="mt-1 size-2.5 shrink-0 bg-signal" aria-hidden />
-          <div>
-            <p className={LABEL_CLASS}>{SETUP_WIZARD.inUse}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{SETUP_WIZARD.inUseNote}</p>
-          </div>
-        </div>
+        <SetupStatus title={SETUP_WIZARD.inUse} note={SETUP_WIZARD.inUseNote} />
         <SetupLinkAction href={links.run} label={step.action} hint={SETUP_WIZARD.scanHint} />
       </>
     ) : (
-      <Button variant="signal" size="lg" onClick={onActivate} disabled={activating}>
+      <Button size="lg" onClick={onActivate} disabled={activating}>
         {activating ? <Loader2 className="animate-spin" /> : <Smartphone />}
         {activating ? SETUP_WIZARD.using : SETUP_WIZARD.use}
       </Button>

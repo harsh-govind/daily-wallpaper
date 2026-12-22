@@ -4,7 +4,6 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/auth/use-auth";
-import { cn } from "@/lib/utils";
 import type { GoogleLoginButtonProps } from "@/types/components/common";
 
 export function GoogleLoginButton({
@@ -31,9 +30,9 @@ export function GoogleLoginButton({
           setIsLoading(false);
         });
       }}
-      className={cn(size === "lg" && "h-11 px-5", className)}
+      className={className}
     >
-      {isPending ? "Opening Google…" : label}
+      {isLoading ? "Opening Google…" : label}
     </Button>
   );
 }

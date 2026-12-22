@@ -11,7 +11,7 @@ export function ColorControl({ field, value, onChange }: ColorControlProps) {
           type="color"
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="h-10 w-14 cursor-pointer rounded-none p-1"
+          className="w-16 cursor-pointer p-1"
         />
         <span className="font-mono text-sm text-muted-foreground">{value}</span>
       </div>

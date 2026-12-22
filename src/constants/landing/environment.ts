@@ -14,11 +14,11 @@ export const IOS_THIRD_PARTY_BROWSER_PATTERN = /CriOS|FxiOS|EdgiOS|OPiOS|DuckDuc
 export const SAFARI_PATTERN = /Safari\//;
 
 export const LANDING_CTA_COPY: Record<LandingEnvironment, string> = {
-  "ios-safari": "Add to this iPhone",
-  "ios-browser": "Add to this iPhone",
+  "ios-safari": "Choose a template",
+  "ios-browser": "Choose a template",
   "ios-in-app": "Open in Safari to set this up",
-  android: "Make your wallpaper",
+  android: "Choose a template",
   "android-in-app": "Open in your browser to set this up",
-  desktop: "Make your wallpaper",
+  desktop: "Choose a template",
 };
 export const SAFARI_SCHEME_PREFIX = "x-safari-";

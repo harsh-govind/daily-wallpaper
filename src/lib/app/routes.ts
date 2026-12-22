@@ -1,7 +1,8 @@
 import { API_ROUTES, ROUTES } from "@/constants/app/routes";
 import { SHARE_IMAGE_SEGMENT } from "@/constants/share/copy";
 import { TEMPLATE_QUERY_KEYS, THUMBNAIL_QUERY } from "@/constants/templates/shared/api";
-import type { WallpaperAction } from "@/types/wallpapers/saved";
+import { savedOptionsToParams } from "@/lib/wallpapers/options";
+import type { SavedWallpaperRecord, WallpaperAction } from "@/types/wallpapers/saved";
 
 export function templatePath(slug: string) {
   return `${ROUTES.templates}/${slug}`;
@@ -48,6 +49,12 @@ export function wallpaperPath(id: string) {
 
 export function wallpaperApiPath(id?: string) {
   return id ? `${API_ROUTES.wallpapers}/${id}` : API_ROUTES.wallpapers;
+}
+
+export function savedThumbnailPath({ templateSlug, options, timeZone }: Pick<SavedWallpaperRecord, "templateSlug" | "options" | "timeZone">) {
+  const params = savedOptionsToParams(options, timeZone);
+  params.set(TEMPLATE_QUERY_KEYS.size, "thumb");
+  return templateImagePath(templateSlug, params);
 }
 
 export function savedImagePath(id: string) {

@@ -1,20 +1,18 @@
-import { SETUP_WIZARD } from "@/constants/shortcuts/setup";
 import type { SetupStepViewProps } from "@/types/components/shortcuts";
 
 export function SetupStepView({ step, children }: SetupStepViewProps) {
   return (
     <div className="flex flex-col gap-4">
-      <div className="space-y-1.5">
-        {step.oneTime ? (
-          <p className="text-xs font-semibold tracking-[0.12em] text-signal uppercase">{SETUP_WIZARD.oneTime}</p>
-        ) : null}
-        <h3 className="text-xl font-bold tracking-[-0.02em]">{step.title}</h3>
-        <p className="text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+      <div>
+        <h3 className="text-lg font-semibold tracking-[-0.01em]">{step.title}</h3>
+        <p className="mt-1.5 text-[15px] leading-relaxed text-pretty text-muted-foreground">{step.body}</p>
       </div>
       {"bullets" in step ? (
-        <ol className="list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground marker:font-semibold marker:text-foreground">
+        <ol className="list-decimal space-y-2 pl-5 text-[15px] leading-relaxed marker:font-semibold">
           {step.bullets.map((bullet) => (
-            <li key={bullet}>{bullet}</li>
+            <li key={bullet} className="pl-1">
+              {bullet}
+            </li>
           ))}
         </ol>
       ) : null}

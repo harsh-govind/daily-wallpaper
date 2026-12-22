@@ -1,16 +1,6 @@
+import type { DeviceKind } from "@/types/devices/device";
 import type { ShortcutSetupConfig } from "@/types/shortcuts/setup";
-import type { SaveStatus, SavedWallpaperSummary } from "@/types/wallpapers/saved";
-
-export type SavePanelProps = {
-  name: string;
-  onNameChange: (name: string) => void;
-  onSave: () => void;
-  status: SaveStatus;
-  error: string | null;
-  isDirty: boolean;
-  isSaved: boolean;
-  disabled: boolean;
-};
+import type { SavedWallpaperSummary } from "@/types/wallpapers/saved";
 
 export type WallpaperLibraryProps = {
   wallpapers: SavedWallpaperSummary[];
@@ -19,9 +9,7 @@ export type WallpaperLibraryProps = {
 
 export type WallpaperCardProps = {
   wallpaper: SavedWallpaperSummary;
-  setup: ShortcutSetupConfig;
   active: boolean;
-  position: number;
   onDelete: (id: string) => void;
 };
 
@@ -40,4 +28,15 @@ export type FetchLogDialogProps = {
 
 export type WallpaperPageProps = {
   params: Promise<{ id: string }>;
+};
+
+export type DeviceCardProps = {
+  kind: DeviceKind;
+  /** The wallpaper this device shows, when there is one. */
+  wallpaper?: SavedWallpaperSummary;
+  setup: ShortcutSetupConfig;
+};
+
+export type UpdateStatusProps = {
+  wallpaper: SavedWallpaperSummary;
 };

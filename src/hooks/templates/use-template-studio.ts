@@ -154,6 +154,10 @@ export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord, pr
     setValues(defaults);
   }
 
+  function restore(previous: OptionValues) {
+    setValues(previous);
+  }
+
   function applyPreset(preset: StylePreset) {
     setValues((current) => ({ ...current, ...presetValuesFor(preset, fields) }));
   }
@@ -166,13 +170,13 @@ export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord, pr
     }
   }
 
-
   return {
     definition,
     groups,
     values,
     setValue,
     reset,
+    restore,
     applyPreset,
     activePresetId,
     device,

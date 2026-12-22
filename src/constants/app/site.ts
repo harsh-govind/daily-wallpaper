@@ -19,10 +19,9 @@ export const BRAND_COLORS = {
   foreground: "#fafafa",
   muted: "#a1a1a1",
   dim: "#2a2a2a",
-  accent: "#f97316",
-  paper: "#f2f1ec",
-  ink: "#0b0b0b",
-  signal: "#d90a00",
+  accent: "#39d353",
+  light: "#ffffff",
+  dark: "#0e1110",
 } as const;
 
 export const TEMPLATES_DESCRIPTION =

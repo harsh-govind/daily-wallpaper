@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, LogOut, Settings } from "lucide-react";
+import { BookOpen, Images, LogOut, Settings } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -14,10 +14,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ROUTES } from "@/constants/app/routes";
-import { LABEL_CLASS, USER_MENU_COPY } from "@/constants/app/shell";
+import { USER_MENU_COPY } from "@/constants/app/shell";
 import { useAuth } from "@/hooks/auth/use-auth";
 import { initials } from "@/lib/profile/format";
-import { cn } from "@/lib/utils";
 
 export function UserMenu() {
   const { user, signOutUser } = useAuth();
@@ -26,8 +25,8 @@ export function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon-sm" className="overflow-hidden p-0" aria-label={USER_MENU_COPY.trigger}>
-          <span className="relative grid size-full place-items-center overflow-hidden bg-muted text-xs font-bold">
+        <Button variant="outline" size="icon-sm" className="overflow-hidden rounded-full p-0" aria-label={USER_MENU_COPY.trigger}>
+          <span className="relative grid size-full rounded-full place-items-center overflow-hidden bg-secondary text-xs font-bold">
             {user?.image ? (
               <Image src={user.image} alt="" fill unoptimized sizes="32px" referrerPolicy="no-referrer" />
             ) : (
@@ -36,17 +35,22 @@ export function UserMenu() {
           </span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
+      <DropdownMenuContent align="end" className="w-60">
         <DropdownMenuLabel className="font-normal">
-          <p className={cn(LABEL_CLASS, "mb-1 text-muted-foreground")}>{USER_MENU_COPY.signedIn}</p>
-          <p className="truncate text-sm font-semibold">{user?.name ?? USER_MENU_COPY.account}</p>
+          <p className="truncate text-sm font-semibold text-foreground">{user?.name ?? USER_MENU_COPY.account}</p>
           {user?.email ? <p className="truncate text-xs text-muted-foreground">{user.email}</p> : null}
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <Link href={ROUTES.wallpapers}>
-            <Bookmark />
+            <Images />
             {USER_MENU_COPY.wallpapers}
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href={ROUTES.guide}>
+            <BookOpen />
+            {USER_MENU_COPY.guide}
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>

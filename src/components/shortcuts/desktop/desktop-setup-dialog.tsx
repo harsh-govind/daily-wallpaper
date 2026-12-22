@@ -6,13 +6,12 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { CommandBlock } from "@/components/shortcuts/desktop/command-block";
+import { SetupStatus } from "@/components/shortcuts/setup/setup-status";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { LABEL_CLASS } from "@/constants/app/shell";
+import { Segmented } from "@/components/ui/segmented";
 import { DESKTOP_SETUP } from "@/constants/shortcuts/desktop";
-import { desktopCommands, detectDesktopPlatform, isDesktopPlatform } from "@/lib/shortcuts/desktop-scripts";
-import { cn } from "@/lib/utils";
+import { desktopCommands, detectDesktopPlatform } from "@/lib/shortcuts/desktop-scripts";
 import { activateWallpaper } from "@/lib/wallpapers/api-client";
 import type { DesktopSetupDialogProps } from "@/types/components/shortcuts";
 import type { DesktopPlatform } from "@/types/shortcuts/desktop";
@@ -49,23 +48,17 @@ export function DesktopSetupDialog({ name, wallpaperId, setup, open, onOpenChang
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
-        <DialogHeader className="border-b-2 border-foreground pb-3">
-          <DialogTitle className="text-2xl font-extrabold tracking-[-0.04em]">{DESKTOP_SETUP.title}</DialogTitle>
+        <DialogHeader>
+          <DialogTitle>{DESKTOP_SETUP.title}</DialogTitle>
           <DialogDescription className="truncate">{name}</DialogDescription>
         </DialogHeader>
 
         <section className="flex flex-col gap-3">
-          <p className={LABEL_CLASS}>{DESKTOP_SETUP.useStep}</p>
+          <h3 className="text-base font-semibold">1. {DESKTOP_SETUP.useStep}</h3>
           {active ? (
-            <div className="flex items-start gap-3 border-t-2 border-foreground pt-3">
-              <span className="mt-1 size-2.5 shrink-0 bg-signal" aria-hidden />
-              <div>
-                <p className={LABEL_CLASS}>{DESKTOP_SETUP.inUse}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{DESKTOP_SETUP.inUseNote}</p>
-              </div>
-            </div>
+            <SetupStatus title={DESKTOP_SETUP.inUse} note={DESKTOP_SETUP.inUseNote} />
           ) : (
-            <Button variant="outline" size="lg" onClick={activate} disabled={activating || !wallpaperId}>
+            <Button size="lg" onClick={activate} disabled={activating || !wallpaperId}>
               {activating ? <Loader2 className="animate-spin" /> : <Monitor />}
               {activating ? DESKTOP_SETUP.using : DESKTOP_SETUP.use}
             </Button>
@@ -73,44 +66,33 @@ export function DesktopSetupDialog({ name, wallpaperId, setup, open, onOpenChang
         </section>
 
         {commands ? (
-          <section className="flex flex-col gap-3 border-t border-border pt-4">
-            <p className={LABEL_CLASS}>{DESKTOP_SETUP.installStep}</p>
-            <ToggleGroup
-              type="single"
-              variant="outline"
-              spacing={0}
+          <section className="flex flex-col gap-3">
+            <h3 className="text-base font-semibold">2. {DESKTOP_SETUP.installStep}</h3>
+            <Segmented
               value={platform}
-              onValueChange={(next) => isDesktopPlatform(next) && setPlatform(next)}
-              aria-label={DESKTOP_SETUP.platformLabel}
-              className="w-full"
-            >
-              {DESKTOP_SETUP.platforms.map((option) => (
-                <ToggleGroupItem
-                  key={option.value}
-                  value={option.value}
-                  className="h-9 flex-1 shrink border-foreground text-xs font-semibold data-[state=on]:bg-foreground data-[state=on]:text-background"
-                >
-                  {option.label}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-            <p className="text-sm text-muted-foreground">{DESKTOP_SETUP.installHint[platform]}</p>
-            <CommandBlock label={DESKTOP_SETUP.platforms.find((option) => option.value === platform)!.label} command={commands.install} />
-            <p className="text-sm text-muted-foreground">{DESKTOP_SETUP.refreshNote}</p>
-            {platform === "macos" ? <p className="text-sm text-muted-foreground">{DESKTOP_SETUP.spacesNote}</p> : null}
-            <details className="group border-t border-border pt-3">
-              <summary className={cn(LABEL_CLASS, "cursor-pointer text-muted-foreground hover:text-foreground")}>
+              onValueChange={setPlatform}
+              options={DESKTOP_SETUP.platforms}
+              label={DESKTOP_SETUP.platformLabel}
+            />
+            <p className="leading-relaxed">{DESKTOP_SETUP.installHint[platform]}</p>
+            <CommandBlock label={DESKTOP_SETUP.installStep} command={commands.install} />
+            <p className="leading-relaxed text-muted-foreground">{DESKTOP_SETUP.refreshNote}</p>
+            {platform === "macos" ? (
+              <p className="leading-relaxed text-muted-foreground">{DESKTOP_SETUP.spacesNote}</p>
+            ) : null}
+            <details>
+              <summary className="flex h-10 cursor-pointer items-center rounded-lg font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
                 {DESKTOP_SETUP.uninstall}
               </summary>
-              <div className="mt-3">
+              <div className="mt-2">
                 <CommandBlock label={DESKTOP_SETUP.uninstall} command={commands.uninstall} />
               </div>
             </details>
           </section>
         ) : null}
 
-        <div className="flex justify-end border-t border-border pt-4">
-          <Button variant="signal" size="lg" onClick={() => onOpenChange(false)}>
+        <div className="flex justify-end">
+          <Button variant={active ? "default" : "outline"} onClick={() => onOpenChange(false)}>
             {DESKTOP_SETUP.done}
           </Button>
         </div>

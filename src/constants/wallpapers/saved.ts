@@ -11,6 +11,8 @@ export const ACTIVE_WALLPAPER_FIELD = {
   desktop: "activeDesktopWallpaperId",
 } as const satisfies Record<DeviceKind, string>;
 
+export const DEVICE_KINDS = ["iphone", "desktop"] as const satisfies readonly DeviceKind[];
+
 export const DEVICE_FALLBACK_SCAN = 50;
 
 export const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -41,33 +43,26 @@ export const DEVICE_ERRORS = {
 export const SAVE_MESSAGES = {
   failed: "Couldn't save. Try again.",
   deleteFailed: "Couldn't delete. Try again.",
-  regenerateTitle: "Regenerate link?",
+  regenerateTitle: "Replace this image link?",
   regenerateDescription:
-    "This wallpaper's own link stops working immediately. Your personal iPhone link keeps working.",
+    "The old link stops working right away. Devices set up with the wizard keep updating.",
   actionFailed: "Something went wrong. Try again.",
   deleteTitle: (name: string) => `Delete “${name}”?`,
   deleteDescription:
-    "Its link stops working. If it's on your iPhone, your personal link switches to your most recently updated wallpaper.",
+    "This can't be undone. If it's on one of your devices, that device switches to your most recently updated wallpaper.",
 } as const;
 
 export const WALLPAPER_TOASTS = {
-  linkCopied: "Link copied",
+  linkCopied: "Image link copied",
   renamed: "Renamed",
   duplicated: "Duplicated",
   deleted: "Wallpaper deleted",
   linkRegenerated: "New link ready",
   linkRegeneratedDescription: "Copy it again wherever you used the old one.",
-  activated: (name: string) => `${name} is on your iPhone`,
-  activatedDescription: "It shows up the next time the shortcut runs.",
-  activatedDesktop: (name: string) => `${name} is on your desktop`,
-  activatedDesktopDescription: "It shows up the next time your computer updates its wallpaper.",
-} as const;
-
-export const LINK_NOTES = {
-  signedOut: "Sign in with Google to save this wallpaper and get a link that refreshes your lock screen every day.",
-  saved: "Set up on iPhone puts this wallpaper on your personal link. Copy URL gives you this wallpaper's own link. Every fetch shows up in My wallpapers.",
-  unsavedChanges: "Both buttons save your changes first, so your iPhone always matches the preview.",
-  unsaved: "Set up on iPhone saves this wallpaper first. Copy URL saves it and copies its own link.",
+  activated: (name: string) => `${name} is set for your iPhone`,
+  activatedDescription: "It shows up the next time your iPhone updates.",
+  activatedDesktop: (name: string) => `${name} is set for your computer`,
+  activatedDesktopDescription: "It shows up the next time your computer updates.",
 } as const;
 
 export const RENDER_CACHE = {
@@ -75,4 +70,4 @@ export const RENDER_CACHE = {
   maxEntries: 200,
 } as const;
 
-export const LIBRARY_SKELETON_CARDS = 4;
+export const LIBRARY_SKELETON_CARDS = 5;

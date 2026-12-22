@@ -1,13 +1,15 @@
 import type { ShortcutSetupConfig } from "@/types/shortcuts/setup";
 import type { WithChildren } from "@/types/components/common";
 import type { DesktopModel } from "@/types/devices/desktop";
-import type { DeviceModel } from "@/types/devices/device";
+import type { GalleryCategory } from "@/types/templates/gallery";
+import type { DeviceKind, DeviceModel } from "@/types/devices/device";
 import type { IphoneModel } from "@/types/devices/iphone";
 import type {
   ColorField,
   DateField,
   NumberField,
   OptionValue,
+  OptionValues,
   SelectField,
   TemplateDefinition,
   TemplateField,
@@ -18,18 +20,22 @@ import type {
 import type { WidgetPlacement } from "@/types/wallpaper/layout";
 import type { SavedWallpaperRecord } from "@/types/wallpapers/saved";
 import type { UserPreferences } from "@/types/profile/profile";
+import type { FieldGroupEntry } from "@/types/templates/studio";
 import type { StylePreset } from "@/types/templates/preset";
 
 export type FormFieldProps = WithChildren & {
   label: string;
   htmlFor?: string;
   hint?: string;
+  error?: string;
+  labelId?: string;
 };
 
 export type FieldControlProps<F extends TemplateField = TemplateField, V extends OptionValue = OptionValue> = {
   field: F;
   value: V;
   onChange: (value: OptionValue) => void;
+  error?: string;
 };
 
 export type SelectControlProps = FieldControlProps<SelectField, string>;
@@ -46,13 +52,9 @@ export type ToggleControlProps = FieldControlProps<ToggleField, boolean>;
 
 export type ColorControlProps = FieldControlProps<ColorField, string>;
 
-export type FieldGroupProps = WithChildren & {
-  title: string;
-  number: string;
-};
-
 export type TemplateCardProps = {
   template: TemplateDefinition;
+  priority?: boolean;
 };
 
 export type TemplateStudioProps = {
@@ -92,16 +94,53 @@ export type LockScreenOverlayProps = {
   widgets: WidgetPlacement;
 };
 
-export type ExportPanelProps = {
-  canDownload: boolean;
-  onDownload: () => void;
-  canCopy: boolean;
-  onCopyUrl: () => Promise<string>;
-  onSetUpPhone: () => void;
-  settingUpPhone: boolean;
+export type StudioActionsProps = {
   onDesktop: boolean;
-  linkNote: string;
   requiresSignIn: boolean;
+  settingUp: boolean;
+  saving: boolean;
+  isDirty: boolean;
+  isSaved: boolean;
+  canDownload: boolean;
+  error: string | null;
+  onSetUp: () => void;
+  onSave: () => void;
+  onDownload: () => void;
+  onCopyLink: () => void;
+};
+
+export type StudioHeaderProps = {
+  templateName: string;
+  isSavedWallpaper: boolean;
+  /** Null when signed out: there is nothing to name yet. */
+  name: string | null;
+  onNameChange: (name: string) => void;
+  onReset: () => void;
+};
+
+export type StudioStageProps = {
+  device: DeviceModel;
+  kind: DeviceKind;
+  onKindChange: (kind: DeviceKind) => void;
+  widgets: WidgetPlacement;
+  imageUrl: string | null;
+  loading: boolean;
+  placeholder: string;
+  error: string | null;
+};
+
+export type StudioFieldsProps = {
+  groups: FieldGroupEntry<TemplateField>[];
+  values: OptionValues;
+  onChange: (key: string, value: OptionValue) => void;
+  /** Hide the group headings when the tab only holds one group. */
+  hideTitles?: boolean;
+  invalidKey?: string | null;
+};
+
+export type PresetSwatchTileProps = {
+  preset: StylePreset;
+  active?: boolean;
 };
 
 export type PresetStripProps = {
@@ -109,12 +148,28 @@ export type PresetStripProps = {
   onApply: (preset: StylePreset) => void;
 };
 
-export type TemplateGridProps = {
-  templates: TemplateDefinition[];
+export type TemplateGalleryProps = {
+  initialQuery: string;
+  initialCategory: GalleryCategory;
+};
+
+export type TemplatesPageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export type WallpaperThumbProps = {
+  src: string;
+  alt: string;
+  kind?: DeviceKind;
+  clock?: boolean;
+  priority?: boolean;
+  sizes: string;
+  className?: string;
 };
 
 export type GallerySectionProps = {
   id: string;
   title: string;
   templates: TemplateDefinition[];
+  priority?: boolean;
 };

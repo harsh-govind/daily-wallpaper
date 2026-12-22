@@ -5,3 +5,7 @@ export type BrandMarkProps = {
 export type GithubMarkProps = {
   className?: string;
 };
+
+export type LogoProps = {
+  className?: string;
+};

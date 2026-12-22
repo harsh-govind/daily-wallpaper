@@ -51,7 +51,6 @@ export default async function GuideArticlePage({ params }: GuideRouteProps) {
     .map(findTemplateDefinition)
     .filter((template): template is TemplateDefinition => template !== null);
   const otherGuides = GUIDE_ARTICLES.filter((other) => other.slug !== guide.slug);
-  let row = guide.sections.length;
 
   return (
     <>
@@ -68,12 +67,12 @@ export default async function GuideArticlePage({ params }: GuideRouteProps) {
       />
       <ContentPage document={guide}>
         {guide.faq?.length ? (
-          <SeoRow index={++row} title={GUIDE_INDEX_COPY.faqTitle}>
+          <SeoRow title={GUIDE_INDEX_COPY.faqTitle}>
             <SeoFaq items={guide.faq} />
           </SeoRow>
         ) : null}
         {templates.length ? (
-          <SeoRow index={++row} title={GUIDE_INDEX_COPY.related}>
+          <SeoRow title={GUIDE_INDEX_COPY.related}>
             <SeoLinks
               items={templates.map((template) => ({
                 href: templatePath(template.slug),
@@ -83,7 +82,7 @@ export default async function GuideArticlePage({ params }: GuideRouteProps) {
             />
           </SeoRow>
         ) : null}
-        <SeoRow index={++row} title={GUIDE_INDEX_COPY.title}>
+        <SeoRow title={GUIDE_INDEX_COPY.title}>
           <SeoLinks
             items={[
               { href: ROUTES.guide, title: SHORTCUT_GUIDE.title, detail: SHORTCUT_GUIDE.description },

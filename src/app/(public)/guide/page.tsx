@@ -22,7 +22,7 @@ export default function GuidePage() {
     <>
       <JsonLd data={itemListJsonLd(guides.map((guide) => ({ name: guide.title, path: guide.href })))} />
       <ContentPage document={SHORTCUT_GUIDE}>
-        <SeoRow index={SHORTCUT_GUIDE.sections.length + 1} title={GUIDE_INDEX_COPY.title}>
+        <SeoRow title={GUIDE_INDEX_COPY.title}>
           <SeoLinks items={guides} />
         </SeoRow>
       </ContentPage>

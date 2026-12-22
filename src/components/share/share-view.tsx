@@ -8,68 +8,56 @@ import { ShareActionRow } from "@/components/share/share-actions";
 import { ShareDevice } from "@/components/share/share-device";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/app/routes";
-import { LABEL_CLASS } from "@/constants/app/shell";
 import { SHARE_PAGE_COPY } from "@/constants/share/copy";
 import { shareDevice, shareRenderPath, shareStatEm } from "@/lib/share/card";
-import { cn } from "@/lib/utils";
 import { formatLongDate } from "@/lib/utils/date";
 import type { ShareStatStyle, ShareViewProps } from "@/types/share/card";
-import { SignalStop } from "@/components/brand/signal-stop";
 
 export function ShareView({ token, payload, stat, todayKey, timeZone }: ShareViewProps) {
   const device = shareDevice(payload);
   const statStyle: ShareStatStyle = { "--stat-em": shareStatEm(stat) };
 
   return (
-    <PageShell className="pt-10 md:pt-14">
+    <PageShell>
       <TimeZoneSync todayKey={todayKey} />
-      <div className="grid grid-cols-1 gap-x-5 gap-y-14 md:grid-cols-12">
-        <div className="flex min-w-0 flex-col items-start gap-8 md:col-span-7">
-          <div className={cn(LABEL_CLASS, "flex w-full flex-wrap justify-between gap-4 border-t border-foreground pt-2 text-muted-foreground")}>
-            <span>{stat.templateName}</span>
-            <span>{formatLongDate(todayKey)}</span>
-          </div>
-          <div className="@container w-full">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16">
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-muted-foreground">
+            {stat.templateName}, {formatLongDate(todayKey)}
+          </p>
+          <div className="@container mt-3 w-full">
             <h1
               style={statStyle}
-              className="text-[length:min(120px,calc(100cqi/var(--stat-em)))] leading-[0.9] font-black tracking-[-0.05em]"
+              className="text-[length:min(88px,calc(100cqi/var(--stat-em)))] leading-none font-bold tracking-[-0.04em]"
             >
-              <span className="block">
-                {stat.headline}
-                <SignalStop />
-              </span>{" "}
-              <span className="mt-2 block text-[0.5em] font-extrabold tracking-[-0.04em] text-muted-foreground">{stat.detail}</span>
+              <span className="block">{stat.headline}</span>{" "}
+              <span className="mt-2 block text-[0.5em] text-muted-foreground">{stat.detail}</span>
             </h1>
           </div>
-          <p className="max-w-[34em] text-lg leading-relaxed text-pretty">{SHARE_PAGE_COPY.lead[stat.kind](stat.templateName)}</p>
-          <div className="flex flex-col items-start gap-3">
-            <Button variant="signal" size="lg" asChild>
-              <Link href={ROUTES.landing}>{SHARE_PAGE_COPY.cta}</Link>
-            </Button>
-            <p className="max-w-[40em] text-[13px] leading-normal text-muted-foreground">{SHARE_PAGE_COPY.ctaNote}</p>
-          </div>
-          <div className="w-full border-t border-border pt-5">
-            <ShareActionRow token={token} todayKey={todayKey} />
-          </div>
+          <p className="mt-6 max-w-[34em] text-lg leading-relaxed text-pretty">{SHARE_PAGE_COPY.lead[stat.kind](stat.templateName)}</p>
+          <Button size="lg" className="mt-8" asChild>
+            <Link href={ROUTES.templates}>{SHARE_PAGE_COPY.cta}</Link>
+          </Button>
+          <p className="mt-3 max-w-[40em] text-sm leading-relaxed text-muted-foreground">{SHARE_PAGE_COPY.ctaNote}</p>
+          <ShareActionRow token={token} todayKey={todayKey} className="mt-10 border-t border-border pt-6" />
           {stat.kind === "birthday" ? (
-            <p className="text-[13px] leading-normal text-muted-foreground">{SHARE_PAGE_COPY.rounded}</p>
+            <p className="mt-2 text-sm text-muted-foreground">{SHARE_PAGE_COPY.rounded}</p>
           ) : null}
         </div>
-        <figure className="flex min-w-0 flex-col items-center gap-3 md:col-span-4 md:col-start-9 md:items-end">
-          <ShareDevice device={device} label={SHARE_PAGE_COPY.phoneLabel(stat.templateName)} className="w-[78vw] sm:w-full">
+        <div className="flex justify-center rounded-3xl bg-muted px-6 py-10">
+          <ShareDevice device={device} label={SHARE_PAGE_COPY.phoneLabel(stat.templateName)} className="max-w-64!">
             <Image
               src={shareRenderPath(payload, timeZone)}
               alt=""
               fill
               unoptimized
               priority
-              sizes="(min-width: 768px) 30vw, 78vw"
+              sizes="256px"
               className="object-cover"
             />
             <LiveLockScreen device={device} />
           </ShareDevice>
-          <figcaption className={cn(LABEL_CLASS, "text-muted-foreground")}>{stat.templateName}</figcaption>
-        </figure>
+        </div>
       </div>
     </PageShell>
   );

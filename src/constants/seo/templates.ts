@@ -780,7 +780,7 @@ export const SHARED_TEMPLATE_FAQ: FaqItem[] = [
   {
     question: "Can I use it as my Mac or PC wallpaper?",
     answer:
-      "Yes. Set Screen to Desktop, pick your display and save it. Then run one command in Terminal or PowerShell, and your desktop refreshes every few hours by itself.",
+      "Yes. Switch the preview to Computer, pick your display and save it. Then run one command in Terminal or PowerShell, and your desktop refreshes every few hours by itself.",
   },
 ];
 

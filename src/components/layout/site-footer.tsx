@@ -1,63 +1,52 @@
-import { Coffee, Heart } from "lucide-react";
 import Link from "next/link";
 
 import { GithubMark } from "@/components/brand/github-mark";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { AUTHOR, BUY_ME_A_COFFEE_URL, GITHUB_REPO, PROJECT_COPY } from "@/constants/app/project";
 import { ROUTES } from "@/constants/app/routes";
-import { FOOTER_COPY, LABEL_CLASS } from "@/constants/app/shell";
-import { APP_NAME, SITE_DOMAIN, SITE_URL } from "@/constants/app/site";
+import { FOOTER_COPY, PAGE_CONTAINER_CLASS, TEXT_LINK_CLASS } from "@/constants/app/shell";
+import { APP_NAME } from "@/constants/app/site";
 import { cn } from "@/lib/utils";
-import type { SiteFooterProps } from "@/types/components/common";
 
-export function SiteFooter({ className, children }: SiteFooterProps) {
+const LINK_CLASS =
+  "inline-flex min-h-11 items-center gap-1.5 rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring sm:min-h-8";
+
+export function SiteFooter() {
   return (
-    <footer className={cn("mx-auto w-full max-w-[1360px] px-[clamp(18px,3.5vw,40px)]", className)}>
-      <div className="grid grid-cols-1 gap-6 border-t-2 border-foreground pt-6 pb-10 text-[15px] md:grid-cols-12 md:gap-5">
-        <div className="flex flex-col gap-2 md:col-span-5">
-          <p className="flex flex-wrap items-center gap-1.5">
-            {FOOTER_COPY.madeWith}
-            <Heart className="size-3.5 fill-signal text-signal" aria-label={FOOTER_COPY.love} />
-            {FOOTER_COPY.by}
-            <a
-              href={AUTHOR.url}
-              target="_blank"
-              rel="noreferrer"
-              className="font-semibold underline decoration-1 underline-offset-[3px] hover:text-signal"
-            >
+    <footer className="border-t border-border">
+      <div className={cn(PAGE_CONTAINER_CLASS, "flex flex-col gap-6 py-10 text-sm md:flex-row md:items-start md:justify-between")}>
+        <div className="flex flex-col gap-1.5">
+          <p className="font-semibold">{APP_NAME}</p>
+          <p className="text-muted-foreground">{FOOTER_COPY.license}</p>
+          <p className="text-muted-foreground">
+            {FOOTER_COPY.madeBy}{" "}
+            <a href={AUTHOR.url} target="_blank" rel="noreferrer" className={TEXT_LINK_CLASS}>
               {AUTHOR.name}
             </a>
           </p>
-          <p className={cn(LABEL_CLASS, "text-muted-foreground")}>
-            {APP_NAME} ·{" "}
-            <a href={SITE_URL} className="hover:text-foreground">
-              {SITE_DOMAIN}
-            </a>{" "}
-            · {FOOTER_COPY.license}
-          </p>
         </div>
-        <nav className={cn(LABEL_CLASS, "flex flex-wrap gap-x-6 gap-y-3 md:col-span-7 md:justify-end md:self-start")}>
-          <Link href={ROUTES.templates} className="hover:text-signal">
+        <nav aria-label={FOOTER_COPY.nav} className="flex flex-wrap items-center gap-x-5 md:justify-end">
+          <Link href={ROUTES.templates} className={LINK_CLASS}>
             {FOOTER_COPY.templates}
           </Link>
-          <Link href={ROUTES.guide} className="hover:text-signal">
+          <Link href={ROUTES.guide} className={LINK_CLASS}>
             {FOOTER_COPY.guide}
           </Link>
-          <Link href={ROUTES.privacy} className="hover:text-signal">
+          <Link href={ROUTES.privacy} className={LINK_CLASS}>
             {FOOTER_COPY.privacy}
           </Link>
-          <Link href={ROUTES.terms} className="hover:text-signal">
+          <Link href={ROUTES.terms} className={LINK_CLASS}>
             {FOOTER_COPY.terms}
           </Link>
-          <a href={BUY_ME_A_COFFEE_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-signal">
-            <Coffee className="size-3.5" />
+          <a href={BUY_ME_A_COFFEE_URL} target="_blank" rel="noreferrer" className={LINK_CLASS}>
             {FOOTER_COPY.buyMeACoffee}
           </a>
-          <a href={GITHUB_REPO.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-signal">
-            <GithubMark className="size-3.5" />
+          <a href={GITHUB_REPO.url} target="_blank" rel="noreferrer" className={LINK_CLASS}>
+            <GithubMark className="size-4" />
             {PROJECT_COPY.sourceCode}
           </a>
+          <ThemeToggle />
         </nav>
-        {children ? <div className="md:col-span-12">{children}</div> : null}
       </div>
     </footer>
   );

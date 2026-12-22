@@ -1,92 +1,116 @@
 "use client";
 
+import { Search, X } from "lucide-react";
 import { useState } from "react";
 
-import { SiteHeader } from "@/components/layout/site-header";
+import { PageShell } from "@/components/layout/page-shell";
 import { GallerySection } from "@/components/templates/gallery/gallery-section";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { ROUTES } from "@/constants/app/routes";
+import { PAGE_CONTAINER_CLASS, PAGE_TITLE_CLASS } from "@/constants/app/shell";
 import { TEMPLATE_CATEGORIES } from "@/constants/templates/categories";
 import { GALLERY_COPY } from "@/constants/templates/gallery";
 import { GALLERY_SECTIONS, TEMPLATE_DEFINITIONS } from "@/constants/templates/registry";
-import { templateRange } from "@/lib/templates/gallery";
+import { filterTemplates, galleryHref, parseGalleryCategory } from "@/lib/templates/gallery";
 import { splitByPopularity } from "@/lib/templates/registry";
-import type { TemplateCategory } from "@/types/templates/definition";
-import { SignalStop } from "@/components/brand/signal-stop";
+import { cn } from "@/lib/utils";
+import type { TemplateGalleryProps } from "@/types/components/templates";
+import type { GalleryFilter } from "@/types/templates/gallery";
 
-export function TemplateGallery() {
-  const [category, setCategory] = useState<TemplateCategory | "all">("all");
-  const templates = TEMPLATE_DEFINITIONS.filter(
-    (template) => category === "all" || template.category === category,
-  );
-  const sections = category === "all" ? splitByPopularity(templates) : null;
-  const active = TEMPLATE_CATEGORIES.find((option) => option.id === category);
+export function TemplateGallery({ initialQuery, initialCategory }: TemplateGalleryProps) {
+  const [filter, setFilter] = useState<GalleryFilter>({ query: initialQuery, category: initialCategory });
+  const templates = filterTemplates(TEMPLATE_DEFINITIONS, filter);
+  const filtered = filter.query.trim() !== "" || filter.category !== "all";
+  const sections = splitByPopularity(templates);
+  const activeLabel = TEMPLATE_CATEGORIES.find((option) => option.id === filter.category)?.label;
+  const resultsTitle = filter.category === "all" || !activeLabel
+    ? GALLERY_COPY.results(templates.length)
+    : `${activeLabel}: ${GALLERY_COPY.results(templates.length)}`;
+
+  function change(next: Partial<GalleryFilter>) {
+    const merged = { ...filter, ...next };
+    setFilter(merged);
+    window.history.replaceState(null, "", galleryHref(ROUTES.templates, merged));
+  }
 
   return (
-    <main id="main-content" className="min-h-screen bg-background px-[clamp(18px,3.5vw,40px)] pt-5 pb-24">
-      <div className="mx-auto flex w-full max-w-[1360px] flex-col">
-        <SiteHeader />
-
-        <header className="mt-6 grid grid-cols-1 gap-5 border-t-2 border-foreground pt-2 md:grid-cols-12">
-          <div className="min-w-0 md:col-span-7">
-            <div className="grid grid-cols-3 gap-5 text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-              <span>{GALLERY_COPY.label}</span>
-              <span>{GALLERY_COPY.index}</span>
-              <span>{templateRange()}</span>
-            </div>
-            <p
-              aria-hidden
-              className="mt-6 -ml-[0.06em] text-[clamp(160px,26vw,380px)] leading-[0.76] font-black tracking-[-0.045em]"
-            >
-              {TEMPLATE_DEFINITIONS.length}
-              <SignalStop />
-            </p>
-          </div>
-          <div className="flex min-w-0 flex-col justify-end md:col-span-5 md:pb-2">
-            <h1 className="text-[clamp(34px,4.2vw,60px)] leading-none font-extrabold tracking-[-0.045em]">
-              {GALLERY_COPY.heading}
-            </h1>
-            <p className="mt-5 max-w-[31em] text-lg leading-relaxed text-muted-foreground">{GALLERY_COPY.intro}</p>
-            <p className="mt-4 text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-              {GALLERY_COPY.facts.join(GALLERY_COPY.factSeparator)}
-            </p>
-          </div>
-        </header>
-
-        <ToggleGroup
-          type="single"
-          spacing={0}
-          value={category}
-          onValueChange={(next) => {
-            const match = TEMPLATE_CATEGORIES.find((option) => option.id === next);
-            if (match) {
-              setCategory(match.id);
-            }
-          }}
-          aria-label={GALLERY_COPY.filterLabel}
-          className="mt-16 w-full flex-wrap justify-start border-y border-border"
-        >
-          {TEMPLATE_CATEGORIES.map((option) => (
-            <ToggleGroupItem
-              key={option.id}
-              value={option.id}
-              className="h-11 rounded-none border-b-2 border-transparent px-4 text-sm font-semibold hover:bg-transparent hover:text-signal data-[state=on]:border-signal data-[state=on]:bg-transparent data-[state=on]:text-foreground"
-            >
-              {option.label}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
-
-        <div className="mt-12 flex flex-col gap-20">
-          {sections ? (
-            <>
-              <GallerySection id="popular-templates" title={GALLERY_SECTIONS.popular} templates={sections.popular} />
-              <GallerySection id="more-templates" title={GALLERY_SECTIONS.more} templates={sections.more} />
-            </>
-          ) : (
-            <GallerySection id="category-templates" title={active?.label ?? GALLERY_COPY.label} templates={templates} />
-          )}
-        </div>
+    <PageShell wide className="pt-8 pb-20 sm:pt-12 sm:pb-24">
+      <div className={PAGE_CONTAINER_CLASS}>
+        <h1 className={PAGE_TITLE_CLASS}>{GALLERY_COPY.heading}</h1>
+        <p className="mt-2 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">{GALLERY_COPY.intro}</p>
       </div>
-    </main>
+
+      <search className="mt-5 block bg-background md:sticky md:top-16 md:z-30">
+        <div className={cn(PAGE_CONTAINER_CLASS, "flex flex-col gap-3 py-3 md:flex-row md:items-center md:justify-between")}>
+          <div className="relative md:w-88">
+            <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              type="text"
+              enterKeyHint="search"
+              autoComplete="off"
+              spellCheck={false}
+              value={filter.query}
+              onChange={(event) => change({ query: event.target.value })}
+              aria-label={GALLERY_COPY.searchLabel}
+              placeholder={GALLERY_COPY.searchPlaceholder}
+              className="px-10"
+            />
+            {filter.query ? (
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label={GALLERY_COPY.clearSearch}
+                onClick={() => change({ query: "" })}
+                className="absolute top-0 right-0 h-10 text-muted-foreground pointer-coarse:h-11"
+              >
+                <X />
+              </Button>
+            ) : null}
+          </div>
+          <ToggleGroup
+            type="single"
+            value={filter.category}
+            onValueChange={(next) => change({ category: parseGalleryCategory(next) })}
+            aria-label={GALLERY_COPY.filterLabel}
+            className="-mx-4 w-auto max-w-none scrollbar-none gap-1.5 overflow-x-auto px-4 py-0.5 sm:mx-0 sm:px-0"
+          >
+            {TEMPLATE_CATEGORIES.map((option) => (
+              <ToggleGroupItem
+                key={option.id}
+                value={option.id}
+                className="h-9 rounded-full border border-border px-4 text-sm font-medium hover:bg-secondary data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground pointer-coarse:h-11"
+              >
+                {option.label}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </div>
+      </search>
+
+      <p aria-live="polite" className="sr-only">
+        {filtered ? GALLERY_COPY.results(templates.length) : ""}
+      </p>
+
+      <div className={cn(PAGE_CONTAINER_CLASS, "mt-5 flex flex-col gap-16")}>
+        {!templates.length ? (
+          <div className="flex flex-col items-center rounded-2xl bg-muted px-6 py-16 text-center">
+            <h2 className="text-xl font-bold tracking-[-0.015em]">{GALLERY_COPY.emptyTitle}</h2>
+            <p className="mt-2 text-muted-foreground">{GALLERY_COPY.emptyBody}</p>
+            <Button className="mt-6" onClick={() => change({ query: "", category: "all" })}>
+              {GALLERY_COPY.emptyAction}
+            </Button>
+          </div>
+        ) : filtered ? (
+          <GallerySection id="matching-templates" title={resultsTitle} templates={templates} priority />
+        ) : (
+          <>
+            <GallerySection id="popular-templates" title={GALLERY_SECTIONS.popular} templates={sections.popular} priority />
+            <GallerySection id="more-templates" title={GALLERY_SECTIONS.more} templates={sections.more} />
+          </>
+        )}
+      </div>
+    </PageShell>
   );
 }

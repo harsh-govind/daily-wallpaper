@@ -11,7 +11,7 @@ export const LANDING_FAQ: LandingQuestion[] = [
   },
   {
     question: "How do I switch wallpapers?",
-    answer: "Press Use on my iPhone or Use on my desktop in My wallpapers. Nothing to reinstall.",
+    answer: "Open My wallpapers and press Use on iPhone or Use on computer. There’s nothing to set up again.",
   },
   {
     question: "Is my birthday stored?",
@@ -19,7 +19,7 @@ export const LANDING_FAQ: LandingQuestion[] = [
   },
   {
     question: "Does it work on my Mac or PC?",
-    answer: "Yes. Set Screen to Desktop in any template, then run one command in Terminal or PowerShell. Your desktop and iPhone each keep their own wallpaper.",
+    answer: "Yes. Switch the preview to Computer in any template, then run one command in Terminal or PowerShell. Your computer and iPhone each keep their own wallpaper.",
   },
   {
     question: "Does it work on Android?",

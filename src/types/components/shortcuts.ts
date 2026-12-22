@@ -48,3 +48,8 @@ export type CommandBlockProps = {
   label: string;
   command: string;
 };
+
+export type SetupStatusProps = {
+  title: string;
+  note: string;
+};

@@ -1,18 +1,44 @@
-import { GALLERY_COPY, GALLERY_NUMBER_DIGITS } from "@/constants/templates/gallery";
-import { TEMPLATE_DEFINITIONS } from "@/constants/templates/registry";
-import { templateNeeds } from "@/lib/landing/sections";
-import type { TemplateDefinition } from "@/types/templates/definition";
+import { TEMPLATE_CATEGORIES } from "@/constants/templates/categories";
+import { GALLERY_COPY, GALLERY_PARAMS, NEEDS_LABEL_OVERRIDES } from "@/constants/templates/gallery";
+import { isFieldVisible } from "@/lib/templates/options";
+import type { OptionValues, TemplateDefinition, TemplateField } from "@/types/templates/definition";
+import type { GalleryCategory, GalleryFilter } from "@/types/templates/gallery";
 
-export function indexNumber(position: number) {
-  return String(position).padStart(GALLERY_NUMBER_DIGITS, "0");
+function isInputField(field: TemplateField) {
+  return field.type === "text" || field.type === "date" || field.type === "textarea";
 }
 
-export function templateNumber(template: TemplateDefinition) {
-  return indexNumber(TEMPLATE_DEFINITIONS.findIndex((entry) => entry.slug === template.slug) + 1);
+function isRequired(field: TemplateField) {
+  return (field.type === "text" || field.type === "date") && field.required === true;
 }
 
-export function templateRange() {
-  return `${indexNumber(1)}${GALLERY_COPY.rangeSeparator}${indexNumber(TEMPLATE_DEFINITIONS.length)}`;
+function hasSampleInput(field: TemplateField, sample: OptionValues) {
+  return field.defaultValue === "" && String(sample[field.key] ?? "").trim() !== "";
+}
+
+export function needsPhrase(label: string) {
+  const override = NEEDS_LABEL_OVERRIDES[label];
+
+  if (override) {
+    return override;
+  }
+
+  const [first] = label.split(" ");
+  const keepCase = /[A-Z]/.test(first.slice(1));
+
+  return keepCase ? label : `${label.charAt(0).toLowerCase()}${label.slice(1)}`;
+}
+
+export function templateNeeds(definition: TemplateDefinition): string[] {
+  const defaults: OptionValues = Object.fromEntries(
+    definition.fields.map((field) => [field.key, field.defaultValue]),
+  );
+  const sample = definition.sampleValues ?? {};
+
+  return definition.fields
+    .filter((field) => isInputField(field) && isFieldVisible(field, defaults))
+    .filter((field) => isRequired(field) || hasSampleInput(field, sample))
+    .map((field) => needsPhrase(field.label));
 }
 
 export function needsCaption(template: TemplateDefinition) {
@@ -28,15 +54,36 @@ export function needsCaption(template: TemplateDefinition) {
   return `${GALLERY_COPY.needsPrefix}${head ? `${head}${GALLERY_COPY.needsLast}${last}` : last}`;
 }
 
-export function sectionRange(templates: TemplateDefinition[]) {
-  if (!templates.length) {
-    return null;
+export function parseGalleryCategory(value: string | null | undefined): GalleryCategory {
+  return TEMPLATE_CATEGORIES.find((category) => category.id === value)?.id ?? "all";
+}
+
+/** Every word of the search has to appear somewhere in the template's own copy. */
+export function filterTemplates(templates: readonly TemplateDefinition[], { query, category }: GalleryFilter) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+
+  return templates.filter((template) => {
+    if (category !== "all" && template.category !== category) {
+      return false;
+    }
+
+    const label = TEMPLATE_CATEGORIES.find((entry) => entry.id === template.category)?.label ?? "";
+    const haystack = `${template.name} ${template.tagline} ${template.description} ${label}`.toLowerCase();
+
+    return words.every((word) => haystack.includes(word));
+  });
+}
+
+export function galleryHref(path: string, { query, category }: GalleryFilter) {
+  const params = new URLSearchParams();
+
+  if (query.trim()) {
+    params.set(GALLERY_PARAMS.query, query.trim());
   }
 
-  const first = templateNumber(templates[0]);
-  const last = templateNumber(templates[templates.length - 1]);
+  if (category !== "all") {
+    params.set(GALLERY_PARAMS.category, category);
+  }
 
-  return Number(last) - Number(first) + 1 === templates.length
-    ? `${first}${GALLERY_COPY.rangeSeparator}${last}`
-    : null;
+  return params.size ? `${path}?${params}` : path;
 }
