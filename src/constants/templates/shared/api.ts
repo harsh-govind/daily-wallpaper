@@ -23,6 +23,7 @@ export const TEMPLATE_ERRORS = {
   unknownTemplate: "Unknown template.",
   unsupportedModel: "Unsupported device.",
   missingField: (label: string) => `${label} is required.`,
+  busy: "Lots of wallpapers are being drawn right now. Try again in a moment.",
   generationFailed: "Could not generate the wallpaper.",
   unknown: "Something went wrong.",
 } as const;
