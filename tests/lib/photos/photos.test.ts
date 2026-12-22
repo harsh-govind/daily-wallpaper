@@ -119,12 +119,13 @@ describe("photo options", () => {
     expect(parse("https://example.com/a.jpg")).toBe("");
   });
 
-  it("gathers the photo controls and the panel in one group", () => {
-    const groupsFor = (backdrop: string) =>
-      splitStudioGroups(groupFields(STYLE_FIELDS.filter((field) => isFieldVisible(field, { backdrop }))));
+  it("puts the photo controls right below the background style", () => {
+    const keysFor = (backdrop: string) =>
+      splitStudioGroups(groupFields(STYLE_FIELDS.filter((field) => isFieldVisible(field, { backdrop })))).background[0].fields.map(
+        (field) => field.key,
+      );
 
-    expect(groupsFor("photo").photo[0].fields.map((field) => field.key)).toEqual(["photo", "photoX", "photoY", "photoFade", "panel"]);
-    expect(groupsFor("photo").fineTune.flatMap((group) => group.fields).some((field) => field.key === "panel")).toBe(false);
-    expect(groupsFor("glow").photo).toEqual([]);
+    expect(keysFor("photo")).toEqual(["backdrop", "photo", "photoX", "photoY", "photoFade", "panel", "grain"]);
+    expect(keysFor("glow")).toEqual(["backdrop", "backdropIntensity", "panel", "grain"]);
   });
 });

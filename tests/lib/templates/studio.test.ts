@@ -57,7 +57,8 @@ describe("splitStudioGroups", () => {
     const titles = (groups: { title: string }[]) => groups.map((group) => group.title);
 
     expect(titles(tabs.colors)).toEqual(["Colors"]);
-    expect(titles(tabs.fineTune)).toEqual(["Background", "Dots"]);
+    expect(titles(tabs.background)).toEqual(["Background"]);
+    expect(titles(tabs.dots)).toEqual(["Dots"]);
     expect(titles(tabs.device)).toEqual(["Device"]);
   });
 });

@@ -38,7 +38,6 @@ export const STUDIO_COPY = {
   fieldMissing: "Fill this in to see your wallpaper.",
   presetsLabel: "Ready-made styles",
   presetsHint: "One tap sets the colors, background and shapes.",
-  fineTune: "Fine-tune background and dots",
   phoneIntro: "Match your iPhone so nothing sits behind the clock or your widgets.",
   desktopIntro: "Match your display so the wallpaper stays sharp and clear of your icons.",
   datePlaceholder: "Pick a date",

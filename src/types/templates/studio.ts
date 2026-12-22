@@ -24,4 +24,4 @@ export type FieldGroupEntry<F> = {
 
 export type StudioTab = (typeof STUDIO_TABS)[number]["id"];
 
-export type StudioGroups = Record<"content" | "photo" | "colors" | "fineTune" | "device", FieldGroupEntry<TemplateField>[]>;
+export type StudioGroups = Record<"content" | "background" | "colors" | "dots" | "device", FieldGroupEntry<TemplateField>[]>;
