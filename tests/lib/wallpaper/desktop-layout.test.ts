@@ -59,7 +59,9 @@ describe("desktop regions", () => {
     const half = getDesktopRegions(macbook, "center", 50).safeZone;
 
     expect(half.height).toBeCloseTo(full.height / 2, -1);
-    expect(getDesktopRegions(macbook, "center", 10).safeZone).toEqual(half);
+    expect(getDesktopRegions(macbook, "center", 10).safeZone).toEqual(
+      getDesktopRegions(macbook, "center", DESKTOP_LAYOUT.minSize).safeZone,
+    );
   });
 
   it("parses positions with a center fallback", () => {

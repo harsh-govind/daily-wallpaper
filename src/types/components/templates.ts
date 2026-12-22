@@ -125,6 +125,8 @@ export type StudioStageProps = {
   device: DeviceModel;
   kind: DeviceKind;
   onKindChange: (kind: DeviceKind) => void;
+  desktopSize: number;
+  onDesktopSizeChange: (size: number) => void;
   widgets: WidgetPlacement;
   imageUrl: string | null;
   loading: boolean;

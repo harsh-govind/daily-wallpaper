@@ -105,6 +105,7 @@ export const DEVICE_FIELDS: TemplateField[] = [
   {
     key: COMMON_FIELD_KEYS.desktopSize,
     label: "Content size",
+    hint: "Make it smaller to show more of the background.",
     group: FIELD_GROUPS.device,
     type: "number",
     min: DESKTOP_LAYOUT.minSize,

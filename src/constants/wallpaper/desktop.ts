@@ -8,7 +8,7 @@ export const DESKTOP_LAYOUT = {
   edgeMarginPt: 72,
   verticalPaddingPt: 36,
   defaultSize: 88,
-  minSize: 50,
+  minSize: 30,
   maxSize: 100,
 } as const;
 

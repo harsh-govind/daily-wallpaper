@@ -13,6 +13,7 @@ import { StudioHeader } from "@/components/templates/studio/studio-header";
 import { StudioStage } from "@/components/templates/studio/studio-stage";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SETUP_WIZARD } from "@/constants/shortcuts/setup";
+import { COMMON_FIELD_KEYS } from "@/constants/templates/shared/common-fields";
 import {
   STUDIO_ACTIONS_COPY,
   STUDIO_COPY,
@@ -152,6 +153,8 @@ export function TemplateStudio({ slug, saved, preferences, setup }: TemplateStud
           device={studio.rendered?.device ?? studio.device}
           kind={studio.device.kind}
           onKindChange={studio.setScreen}
+          desktopSize={Number(studio.values[COMMON_FIELD_KEYS.desktopSize])}
+          onDesktopSizeChange={(size) => studio.setValue(COMMON_FIELD_KEYS.desktopSize, size)}
           widgets={studio.rendered?.widgets ?? studio.widgets}
           imageUrl={missing ? null : (studio.rendered?.url ?? null)}
           loading={studio.status === "loading"}

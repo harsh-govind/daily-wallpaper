@@ -33,6 +33,7 @@ export const STUDIO_COPY = {
   previewLabel: "Preview",
   showOverlay: "Show clock and buttons",
   showDesktopOverlay: "Show menu bar and dock",
+  contentSize: "Content size",
   rendering: "Drawing your wallpaper…",
   missing: (label: string) => `Add “${label}” to see your wallpaper`,
   fieldMissing: "Fill this in to see your wallpaper.",
