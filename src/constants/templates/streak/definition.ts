@@ -49,6 +49,7 @@ export const STREAK_TEMPLATE: TemplateDefinition = {
     },
     {
       key: STREAK_FIELD_KEYS.display,
+      legacyKey: "display",
       label: "Display",
       group: FIELD_GROUPS.layout,
       type: "select",

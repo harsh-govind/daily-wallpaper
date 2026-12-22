@@ -44,6 +44,7 @@ export const COUNTDOWN_TEMPLATE: TemplateDefinition = {
     },
     {
       key: COUNTDOWN_FIELD_KEYS.display,
+      legacyKey: "display",
       label: "Display",
       group: FIELD_GROUPS.layout,
       type: "select",
