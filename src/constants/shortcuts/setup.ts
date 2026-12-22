@@ -7,12 +7,12 @@ import type {
 
 export const SHORTCUT_NAME = "Daily Wallpaper";
 
-export const SHORTCUT_NAMES = { v1: SHORTCUT_NAME, v2: `${SHORTCUT_NAME} (V2)` } as const;
+export const SHORTCUT_NAMES = { v1: SHORTCUT_NAME, v2: `${SHORTCUT_NAME} 2` } as const;
 
 export const SHORTCUT_FILE = {
   paths: {
     v1: "src/assets/shortcuts/daily-wallpaper.shortcut",
-    v2: "src/assets/shortcuts/Daily Wallpaper (V2).shortcut",
+    v2: "src/assets/shortcuts/daily-wallpaper-v2.shortcut",
   },
   contentType: "application/octet-stream",
   cacheControl: "public, max-age=3600",

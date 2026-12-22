@@ -24,7 +24,7 @@ describe("shortcutRunUrl", () => {
     expect(url.searchParams.get("name")).toBe("Daily Wallpaper");
     expect(url.searchParams.has("input")).toBe(false);
     expect(shortcutRunUrl("v1")).toBe("shortcuts://run-shortcut?name=Daily%20Wallpaper");
-    expect(shortcutRunUrl("v2")).toBe("shortcuts://run-shortcut?name=Daily%20Wallpaper%20(V2)");
+    expect(shortcutRunUrl("v2")).toBe("shortcuts://run-shortcut?name=Daily%20Wallpaper%202");
   });
 });
 
@@ -39,7 +39,7 @@ describe("phone setup", () => {
   it("puts one page behind the setup code", () => {
     expect(phoneSetupLink("https://daily.example", KEY)).toBe(`https://daily.example${iphoneLinkPath(KEY)}`);
     expect(phoneSetupLink("https://daily.example", KEY)).toBe(`https://daily.example/iphone/${KEY}`);
-    expect(shortcutOpenUrl("v2")).toBe("shortcuts://open-shortcut?name=Daily%20Wallpaper%20(V2)");
+    expect(shortcutOpenUrl("v2")).toBe("shortcuts://open-shortcut?name=Daily%20Wallpaper%202");
   });
 
   it("keeps the first shortcut on its original address", () => {
