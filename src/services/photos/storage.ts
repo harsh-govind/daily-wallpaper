@@ -21,31 +21,40 @@ function storageConfig(): PhotoStorageConfig {
   };
 }
 
-async function send(method: "GET" | "PUT" | "DELETE", photoId: string, variant: PhotoVariant, body?: Buffer) {
+async function send(method: "GET" | "PUT" | "DELETE", photoId: string, variant: PhotoVariant, data?: Buffer) {
   const { endpoint, bucket, accessKeyId, secretAccessKey } = storageConfig();
-  const client = new AwsClient({
-    accessKeyId,
-    secretAccessKey,
-    region: PHOTO_STORAGE.region,
-    service: PHOTO_STORAGE.service,
-    retries: PHOTO_STORAGE.retries,
-  });
+  const client = new AwsClient({ accessKeyId, secretAccessKey, region: PHOTO_STORAGE.region, service: PHOTO_STORAGE.service });
+  const url = `${endpoint}/${bucket}/${PHOTO_STORAGE.prefix}/${photoId}/${variant}`;
+  const body = data ? new Uint8Array(data) : undefined;
+  let status: number | string = "no response";
 
-  const response = await client
-    .fetch(`${endpoint}/${bucket}/${PHOTO_STORAGE.prefix}/${photoId}/${variant}`, {
+  for (let attempt = 0; attempt < PHOTO_STORAGE.attempts; attempt += 1) {
+    const { headers } = await client.sign(url, {
       method,
-      body: body ? new Uint8Array(body) : undefined,
       headers: body ? { "Content-Type": "application/octet-stream" } : undefined,
+    });
+    const response = await fetch(url, {
+      method,
+      headers,
+      body,
+      cache: "no-store",
+      redirect: "error",
       signal: AbortSignal.timeout(PHOTO_STORAGE.timeoutMs),
-    })
-    .catch(() => null);
+    }).catch(() => null);
 
-  if (!response?.ok) {
-    console.error(`Photo storage ${method} failed with ${response?.status ?? "no response"}.`);
-    throw new PhotoError("unavailable", 503);
+    if (response?.ok) {
+      return response;
+    }
+
+    status = response?.status ?? "no response";
+
+    if (response && response.status < 500 && response.status !== 429) {
+      break;
+    }
   }
 
-  return response;
+  console.error(`Photo storage ${method} failed with ${status}.`);
+  throw new PhotoError("unavailable", 503);
 }
 
 export async function putPhotoObject(photoId: string, variant: PhotoVariant, body: Buffer) {

@@ -16,7 +16,7 @@ export const PHOTO_CLEANUP = { uploadGraceMs: 60 * 60 * 1000, batch: 20 } as con
 
 export const PHOTO_CRYPTO = { algorithm: "aes-256-gcm", version: 1, keyBytes: 32, ivBytes: 12, tagBytes: 16 } as const;
 
-export const PHOTO_STORAGE = { region: "auto", service: "s3", timeoutMs: 20_000, retries: 2, prefix: "photos" } as const;
+export const PHOTO_STORAGE = { region: "auto", service: "s3", timeoutMs: 8_000, attempts: 3, prefix: "photos" } as const;
 
 export const PHOTO_WORK = { concurrent: 1, waiting: 12 } as const;
 
