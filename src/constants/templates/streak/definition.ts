@@ -4,7 +4,7 @@ import type { TemplateDefinition } from "@/types/templates/definition";
 export const STREAK_FIELD_KEYS = {
   title: "title",
   start: "start",
-  display: "display",
+  display: "countStyle",
   goal: "goal",
 } as const;
 

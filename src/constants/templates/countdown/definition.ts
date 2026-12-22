@@ -5,7 +5,7 @@ export const COUNTDOWN_FIELD_KEYS = {
   title: "title",
   start: "start",
   target: "target",
-  display: "display",
+  display: "countStyle",
   events: "events",
 } as const;
 
