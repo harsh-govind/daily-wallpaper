@@ -1,14 +1,14 @@
-import { SHORTCUT_NAME, SHORTCUTS_URLS } from "@/constants/shortcuts/setup";
+import { SHORTCUT_NAMES, SHORTCUTS_URLS } from "@/constants/shortcuts/setup";
 import { desktopImagePath, deviceImagePath, iphoneLinkPath } from "@/lib/app/routes";
 import type { DeviceKind } from "@/types/devices/device";
-import type { DeviceLink } from "@/types/shortcuts/setup";
+import type { DeviceLink, ShortcutVersion } from "@/types/shortcuts/setup";
 
-export function shortcutRunUrl() {
-  return `${SHORTCUTS_URLS.run}?name=${encodeURIComponent(SHORTCUT_NAME)}`;
+export function shortcutRunUrl(version: ShortcutVersion) {
+  return `${SHORTCUTS_URLS.run}?name=${encodeURIComponent(SHORTCUT_NAMES[version])}`;
 }
 
-export function shortcutOpenUrl() {
-  return `${SHORTCUTS_URLS.open}?name=${encodeURIComponent(SHORTCUT_NAME)}`;
+export function shortcutOpenUrl(version: ShortcutVersion) {
+  return `${SHORTCUTS_URLS.open}?name=${encodeURIComponent(SHORTCUT_NAMES[version])}`;
 }
 
 export function personalLink(origin: string, key: string) {

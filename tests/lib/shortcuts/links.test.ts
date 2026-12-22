@@ -18,12 +18,13 @@ const KEY = "352b6305-37cf-4eb5-bcbc-d34c93662267";
 
 describe("shortcutRunUrl", () => {
   it("runs the named shortcut without any input", () => {
-    const url = new URL(shortcutRunUrl());
+    const url = new URL(shortcutRunUrl("v1"));
 
     expect(url.protocol).toBe("shortcuts:");
     expect(url.searchParams.get("name")).toBe("Daily Wallpaper");
     expect(url.searchParams.has("input")).toBe(false);
-    expect(shortcutRunUrl()).toBe("shortcuts://run-shortcut?name=Daily%20Wallpaper");
+    expect(shortcutRunUrl("v1")).toBe("shortcuts://run-shortcut?name=Daily%20Wallpaper");
+    expect(shortcutRunUrl("v2")).toBe("shortcuts://run-shortcut?name=Daily%20Wallpaper%202");
   });
 });
 
@@ -38,7 +39,7 @@ describe("phone setup", () => {
   it("puts one page behind the setup code", () => {
     expect(phoneSetupLink("https://daily.example", KEY)).toBe(`https://daily.example${iphoneLinkPath(KEY)}`);
     expect(phoneSetupLink("https://daily.example", KEY)).toBe(`https://daily.example/iphone/${KEY}`);
-    expect(shortcutOpenUrl()).toBe("shortcuts://open-shortcut?name=Daily%20Wallpaper");
+    expect(shortcutOpenUrl("v2")).toBe("shortcuts://open-shortcut?name=Daily%20Wallpaper%202");
   });
 
   it("keeps the first shortcut on its original address", () => {

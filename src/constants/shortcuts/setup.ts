@@ -7,12 +7,13 @@ import type {
 
 export const SHORTCUT_NAME = "Daily Wallpaper";
 
+export const SHORTCUT_NAMES = { v1: SHORTCUT_NAME, v2: `${SHORTCUT_NAME} 2` } as const;
+
 export const SHORTCUT_FILE = {
   paths: {
     v1: "src/assets/shortcuts/daily-wallpaper.shortcut",
-    v2: "src/assets/shortcuts/daily-wallpaper-v2.shortcut",
+    v2: "src/assets/shortcuts/Daily Wallpaper 2.shortcut",
   },
-  downloadName: `${SHORTCUT_NAME}.shortcut`,
   contentType: "application/octet-stream",
   cacheControl: "public, max-age=3600",
 } as const;
@@ -78,7 +79,7 @@ export const IPHONE_LINK_COPY = {
   copied: "Copied",
   copyFailed: "Couldn't copy. Press and hold the text to copy it.",
   existingTitle: "Already set up?",
-  existing: `Your current shortcut keeps working, so there's nothing to change. To move to this version, first delete the old ${SHORTCUT_NAME} shortcut and the automation that runs it.`,
+  existing: `Your current shortcut keeps working, so there's nothing to change. To move to ${SHORTCUT_NAMES.v2}, add it here, then delete the old ${SHORTCUT_NAME} shortcut and the automation that runs it.`,
 } as const;
 
 export const BUILT_IN_AUTOMATION_IOS = 27;
@@ -148,7 +149,7 @@ export const PHONE_SETUP_STEPS: Record<PhoneSetupFlow, PhoneSetupStep[]> = {
 
 export function describeShortcutPrompt(link: string) {
   return [
-    `Make a shortcut named "${SHORTCUT_NAME}" that runs automatically every day at 6:00 AM without asking.`,
+    `Make a shortcut named "${SHORTCUT_NAMES.v2}" that runs automatically every day at 6:00 AM without asking.`,
     `1. Get the contents of this URL: ${link}`,
     "2. Set that image as the wallpaper of my current Lock Screen only, with Show Preview off and Crop to Subject off.",
   ].join("\n");

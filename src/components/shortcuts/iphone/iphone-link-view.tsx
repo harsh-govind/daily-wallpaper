@@ -26,11 +26,12 @@ export function IphoneLinkView({ link, installUrls, initialGeneration }: IphoneL
   const [generation, setGeneration] = useState<IosGeneration>(initialGeneration);
   const [method, setMethod] = useState<SetupMethod>("shortcut");
   const flow = generation === "earlier" ? "earlier" : method;
+  const version = flow === "earlier" ? "v1" : "v2";
   const prompt = describeShortcutPrompt(link);
   const actions: Record<PhoneSetupActionKind, { href: string; copy?: string; copied?: string }> = {
-    install: { href: installUrls[flow === "earlier" ? "v1" : "v2"], copy: link, copied: SETUP_WIZARD.linkCopied },
-    run: { href: shortcutRunUrl() },
-    open: { href: shortcutOpenUrl() },
+    install: { href: installUrls[version], copy: link, copied: SETUP_WIZARD.linkCopied },
+    run: { href: shortcutRunUrl(version) },
+    open: { href: shortcutOpenUrl(version) },
     describe: { href: SHORTCUTS_URLS.create, copy: prompt, copied: SETUP_WIZARD.promptCopied },
     automate: { href: SHORTCUTS_URLS.createAutomation },
   };
