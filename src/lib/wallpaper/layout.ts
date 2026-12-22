@@ -2,6 +2,7 @@ import { DESKTOP_LAYOUT, DEFAULT_DESKTOP_POSITION } from "@/constants/wallpaper/
 import { FOOTER_PT, GRID } from "@/constants/wallpaper/grid";
 import { LOCK_SCREEN_PT } from "@/constants/wallpaper/lock-screen";
 import { DEFAULT_WIDGET_PLACEMENT } from "@/constants/wallpaper/widgets";
+import { landscapeMonthsPerRow } from "@/lib/wallpaper/landscape";
 import type { ScreenClass } from "@/types/devices/iphone";
 import type {
   BlockLayout,
@@ -11,6 +12,7 @@ import type {
   GridFitInput,
   GridLayout,
   LockScreenRegions,
+  MonthsFitInput,
   MonthsLayout,
   Rect,
   WidgetPlacement,
@@ -99,7 +101,7 @@ export function getDesktopRegions(
   const usableHeight = screen.ptHeight - screen.safeBottom - DESKTOP_LAYOUT.verticalPaddingPt - usableTop;
   const maxWidth = screen.ptWidth - DESKTOP_LAYOUT.edgeMarginPt * 2;
   const height = usableHeight * size;
-  const width = Math.min(maxWidth, height * DESKTOP_LAYOUT.columnAspect);
+  const width = Math.min(maxWidth, height * DESKTOP_LAYOUT.aspect[position]);
   const left = {
     left: DESKTOP_LAYOUT.edgeMarginPt,
     center: (screen.ptWidth - width) / 2,
@@ -114,7 +116,7 @@ export function getDesktopRegions(
 
   return {
     kind: "desktop",
-    scale: safeZone.width / DESKTOP_LAYOUT.virtualWidthPt,
+    scale: safeZone.height / DESKTOP_LAYOUT.virtualHeightPt,
     menuBar: { x: 0, y: 0, width: screen.pxWidth, height: px(screen.safeTop) },
     dock: {
       x: 0,
@@ -147,13 +149,15 @@ export function fitDotGrid({
   widthRatio,
   dotRatio,
   footerLines,
+  rows: fixedRows,
+  maxPitch = Infinity,
 }: GridFitInput): GridLayout {
-  const rows = Math.max(1, Math.ceil(count / columns));
+  const rows = fixedRows ?? Math.max(1, Math.ceil(count / columns));
   const footerHeight = computeFooter(scale, footerLines, 0).height;
   const maxWidth = Math.min(area.width, Math.floor(screenWidth * widthRatio));
   const maxHeight = area.height - footerHeight;
   const span = (cells: number) => cells - (1 - dotRatio);
-  let pitch = Math.floor(Math.min(maxWidth / span(columns), maxHeight / span(rows)));
+  let pitch = Math.floor(Math.min(maxWidth / span(columns), maxHeight / span(rows), maxPitch));
   let dot = pitch;
   let gap = 0;
 
@@ -202,12 +206,23 @@ export function fitMonthsGrid({
   widthRatio,
   dotRatio,
   footerLines,
-}: Omit<GridFitInput, "columns">): MonthsLayout {
-  const blocksPerRow = count <= 1 ? 1 : count <= 4 ? 2 : 3;
-  const blockRows = Math.ceil(count / blocksPerRow);
+  landscape = false,
+}: MonthsFitInput): MonthsLayout {
   const footerHeight = computeFooter(scale, footerLines, 0).height;
   const maxWidth = Math.min(area.width, Math.floor(screenWidth * Math.max(widthRatio, 0.7)));
   const maxHeight = area.height - footerHeight;
+  const blocksPerRow = landscape
+    ? landscapeMonthsPerRow({
+        count,
+        width: maxWidth,
+        height: maxHeight,
+        blockWidth: 7,
+        blockHeight: GRID.monthWeeks + GRID.monthTitleRatio + GRID.monthTitleGapRatio,
+        gapX: GRID.monthBlockGapX,
+        gapY: GRID.monthBlockGapY,
+      })
+    : count <= 1 ? 1 : count <= 4 ? 2 : 3;
+  const blockRows = Math.ceil(count / blocksPerRow);
   const measure = (pitch: number) => {
     const dot = Math.max(1, Math.round(pitch * dotRatio));
     const gap = pitch - dot;

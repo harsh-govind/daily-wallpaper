@@ -1,20 +1,21 @@
-import { HERO_PT, TEXT_AREA_PT } from "@/constants/wallpaper/grid";
+import { HERO_LANDSCAPE_PT, HERO_PT, TEXT_AREA_PT } from "@/constants/wallpaper/grid";
 import { fitBlock } from "@/lib/wallpaper/layout";
 import { footerLineCount, renderFooter } from "@/services/templates/shared/views/footer";
 import type { HeroContent } from "@/types/templates/hero";
 import type { FooterLine, TemplateRenderContext } from "@/types/templates/render";
 
 export function renderHero(content: HeroContent, footer: FooterLine[], context: TemplateRenderContext) {
-  const px = (pt: number) => Math.round(pt * context.scale);
+  const pt = context.landscape ? HERO_LANDSCAPE_PT : HERO_PT;
+  const px = (points: number) => Math.round(points * context.scale);
   const block = fitBlock(
     context.area,
     context.scale,
-    px(HERO_PT.blockHeight),
+    px(pt.blockHeight),
     footerLineCount(footer, context),
     TEXT_AREA_PT.sideMargin,
   );
   const barWidth = Math.round(block.width * context.widthRatio * 1.2);
-  const valueSize = Math.min(px(HERO_PT.valueSize), Math.round(block.width / Math.max(2, content.value.length * 0.62)));
+  const valueSize = Math.min(px(pt.valueSize), Math.round(block.width / Math.max(2, content.value.length * 0.62)));
 
   return [
     <div
@@ -29,14 +30,14 @@ export function renderHero(content: HeroContent, footer: FooterLine[], context: 
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        gap: px(HERO_PT.stackGap),
+        gap: px(pt.stackGap),
       }}
     >
       {content.eyebrow ? (
         <div
           style={{
             display: "flex",
-            fontSize: px(HERO_PT.eyebrowSize),
+            fontSize: px(pt.eyebrowSize),
             color: context.palette.accent,
             fontWeight: 600,
             letterSpacing: px(1.5),
@@ -57,7 +58,7 @@ export function renderHero(content: HeroContent, footer: FooterLine[], context: 
       >
         {content.value}
       </div>
-      <div style={{ display: "flex", fontSize: px(HERO_PT.labelSize), color: context.palette.muted }}>
+      <div style={{ display: "flex", fontSize: px(pt.labelSize), color: context.palette.muted }}>
         {content.label}
       </div>
       {content.progress !== undefined ? (
@@ -65,18 +66,18 @@ export function renderHero(content: HeroContent, footer: FooterLine[], context: 
           style={{
             display: "flex",
             width: barWidth,
-            height: px(HERO_PT.barHeight),
-            borderRadius: px(HERO_PT.barHeight),
+            height: px(pt.barHeight),
+            borderRadius: px(pt.barHeight),
             backgroundColor: context.palette.empty,
-            marginTop: px(HERO_PT.stackGap / 2),
+            marginTop: px(pt.stackGap / 2),
           }}
         >
           <div
             style={{
               display: "flex",
-              width: Math.max(px(HERO_PT.barHeight), Math.round(barWidth * content.progress)),
+              width: Math.max(px(pt.barHeight), Math.round(barWidth * content.progress)),
               height: "100%",
-              borderRadius: px(HERO_PT.barHeight),
+              borderRadius: px(pt.barHeight),
               backgroundColor: context.palette.accent,
             }}
           />

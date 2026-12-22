@@ -12,7 +12,7 @@ export function renderBarChart(content: BarChartContent, footer: FooterLine[], c
   const block = fitBlock(
     context.area,
     context.scale,
-    px(BAR_CHART_PT.height) + labelBand,
+    px(context.landscape ? BAR_CHART_PT.landscapeHeight : BAR_CHART_PT.height) + labelBand,
     footerLineCount(footer, context),
     TEXT_AREA_PT.sideMargin,
   );

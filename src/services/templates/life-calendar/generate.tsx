@@ -91,7 +91,7 @@ async function generate(options: OptionReader, context: TemplateLoadContext): Pr
   return {
     ok: true,
     fileLabel: `${lifespan}y-${unit.plural}`,
-    render: (renderContext) => renderCellGrid(cells, unit.columns, footer, renderContext),
+    render: (renderContext) => renderCellGrid(cells, unit.columns, footer, renderContext, unit.perYear === 1 ? "flow" : "lines"),
   };
 }
 

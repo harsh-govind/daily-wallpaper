@@ -46,6 +46,8 @@ export type TemplateRenderContext = {
   widgets: WidgetPlacement;
   regions: ScreenRegions;
   area: Rect;
+  /** Computers get wide layouts; phones get tall ones. */
+  landscape: boolean;
   scale: number;
   palette: Palette;
   backdrop: Backdrop;

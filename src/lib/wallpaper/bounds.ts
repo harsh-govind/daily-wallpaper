@@ -49,7 +49,9 @@ function footerRect(element: ReactElement<StyledProps>): Rect | null {
     height += fontSize + (numeric(line.props.style?.marginTop) ?? 0);
   }
 
-  return { x: Math.round(left + (span - width) / 2), y: top, width: Math.round(width), height: Math.round(height) };
+  const x = element.props.style?.alignItems === "flex-start" ? left : left + (span - width) / 2;
+
+  return { x: Math.round(x), y: top, width: Math.round(width), height: Math.round(height) };
 }
 
 function elementRect(element: ReactElement<StyledProps>): Rect | null {

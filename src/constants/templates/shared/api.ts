@@ -32,5 +32,4 @@ export const THUMBNAIL_QUERY = {
   [TEMPLATE_QUERY_KEYS.size]: "thumb",
 } as const;
 
-/** Computer thumbnails use the largest content size so they read well when small. */
-export const DESKTOP_THUMBNAIL_QUERY = { screen: "desktop", desktopSize: "100" } as const;
+export const DESKTOP_THUMBNAIL_QUERY = { screen: "desktop" } as const;

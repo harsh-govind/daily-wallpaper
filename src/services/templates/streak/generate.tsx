@@ -65,7 +65,7 @@ async function generate(options: OptionReader, context: TemplateLoadContext): Pr
   return {
     ok: true,
     fileLabel,
-    render: (renderContext) => renderCellGrid(cells, autoColumns(total), footer, renderContext),
+    render: (renderContext) => renderCellGrid(cells, autoColumns(total), footer, renderContext, "flow"),
   };
 }
 

@@ -74,7 +74,7 @@ async function generate(options: OptionReader, context: TemplateLoadContext): Pr
   return {
     ok: true,
     fileLabel: title.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-    render: (renderContext) => renderCellGrid(cells, autoColumns(cells.length), footer, renderContext),
+    render: (renderContext) => renderCellGrid(cells, autoColumns(cells.length), footer, renderContext, "flow"),
   };
 }
 

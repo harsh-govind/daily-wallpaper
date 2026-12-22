@@ -17,14 +17,15 @@ export function renderPattern(
   const target: Rect = fullScreen
     ? { x: 0, y: 0, width: context.device.pxWidth, height: context.device.pxHeight }
     : { x: context.area.x, y: block.y, width: context.area.width, height: block.height };
-  const size = target.width / columns;
+  const across = context.landscape ? Math.round((columns * target.width) / target.height) : columns;
+  const size = target.width / across;
   const rows = fullScreen ? Math.ceil(target.height / size) : Math.max(1, Math.floor(target.height / size));
   const offsetY = (target.height - rows * size) / 2;
 
   return [
     <div key="pattern" style={{ position: "absolute", left: target.x, top: target.y, width: target.width, height: target.height, display: "flex" }}>
       <svg width={target.width} height={target.height} viewBox={`0 ${-offsetY} ${target.width} ${target.height}`}>
-        {tiles(columns, rows).flatMap((tile) => tileShapes(style, tile, size, context))}
+        {tiles(across, rows).flatMap((tile) => tileShapes(style, tile, size, context))}
       </svg>
     </div>,
     renderFooter(block.footer, footer, context),

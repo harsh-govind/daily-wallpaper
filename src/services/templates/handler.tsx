@@ -101,6 +101,7 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
     widgets,
     regions,
     area: regions.safeZone,
+    landscape: regions.kind === "desktop",
     scale,
     palette:
       backdropStyle === "solid"

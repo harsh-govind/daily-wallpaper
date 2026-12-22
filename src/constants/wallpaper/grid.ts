@@ -36,6 +36,8 @@ export const TEXT_BLOCK = {
   eyebrowPt: 13,
   attributionPt: 14,
   stackGapPt: 16,
+  landscapeMaxFontPt: 52,
+  landscapeWidthPt: 700,
   sizeScale: { auto: 1, large: 0.88, medium: 0.74, small: 0.6 },
 } as const;
 
@@ -46,4 +48,13 @@ export const HERO_PT = {
   barHeight: 10,
   stackGap: 18,
   blockHeight: 280,
+} as const;
+
+export const HERO_LANDSCAPE_PT = {
+  valueSize: 180,
+  labelSize: 24,
+  eyebrowSize: 18,
+  barHeight: 14,
+  stackGap: 22,
+  blockHeight: 340,
 } as const;

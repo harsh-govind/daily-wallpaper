@@ -2,21 +2,24 @@ import { SUN_DIAL_LABEL_HOURS, SUN_DIAL_PT } from "@/constants/templates/sun-dia
 import { TEXT_AREA_PT } from "@/constants/wallpaper/grid";
 import { dialArcPath, dialPoint } from "@/lib/templates/dial";
 import { fitBlock } from "@/lib/wallpaper/layout";
-import { footerLineCount, renderFooter } from "@/services/templates/shared/views/footer";
+import { besideFooter, footerLineCount, renderFooter } from "@/services/templates/shared/views/footer";
 import type { SunDialContent } from "@/types/templates/sun-dial";
 import type { FooterLine, TemplateRenderContext } from "@/types/templates/render";
 
 export function renderSunDial(content: SunDialContent, footer: FooterLine[], context: TemplateRenderContext) {
   const px = (pt: number) => Math.round(pt * context.scale);
-  const maxDiameter = Math.min(px(SUN_DIAL_PT.maxDiameter), Math.round(context.area.width * 0.8));
-  const block = fitBlock(context.area, context.scale, maxDiameter, footerLineCount(footer, context), TEXT_AREA_PT.sideMargin);
+  const maxDiameter = context.landscape
+    ? Math.min(px(SUN_DIAL_PT.landscapeDiameter), context.area.height)
+    : Math.min(px(SUN_DIAL_PT.maxDiameter), Math.round(context.area.width * 0.8));
+  const block = fitBlock(context.area, context.scale, maxDiameter, context.landscape ? 0 : footerLineCount(footer, context), TEXT_AREA_PT.sideMargin);
   const diameter = Math.min(maxDiameter, block.height);
   const center = diameter / 2;
   const ring = px(SUN_DIAL_PT.ringWidth);
   const radius = center - ring / 2;
   const tickOuter = radius - ring / 2 - px(4);
   const labelRadius = tickOuter - px(SUN_DIAL_PT.majorTickLength) - px(SUN_DIAL_PT.hourLabelSize);
-  const left = block.x + Math.round((block.width - diameter) / 2);
+  const beside = context.landscape ? besideFooter(diameter, footer, context) : null;
+  const left = beside?.x ?? block.x + Math.round((block.width - diameter) / 2);
   const top = block.y + Math.round((block.height - diameter) / 2);
   const step = content.hourMarks ? 24 / content.hourMarks : 0;
   const ticks = step ? Array.from({ length: content.hourMarks }, (_, index) => index * step) : [];
@@ -116,6 +119,6 @@ export function renderSunDial(content: SunDialContent, footer: FooterLine[], con
         </div>
       </div>
     </div>,
-    renderFooter(block.footer, footer, context),
+    renderFooter(beside?.footer ?? block.footer, footer, context),
   ];
 }
