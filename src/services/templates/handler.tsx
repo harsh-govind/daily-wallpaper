@@ -7,6 +7,7 @@ import {
   TEMPLATE_QUERY_KEYS,
   THUMBNAIL_CACHE_CONTROL,
 } from "@/constants/templates/shared/api";
+import { RENDER_LIMITS } from "@/constants/templates/shared/render-limits";
 import { COMMON_FIELD_KEYS, DEVICE_FIELDS, STYLE_FIELDS } from "@/constants/templates/shared/common-fields";
 import { SANS_FAMILY, SERIF_FAMILY } from "@/constants/wallpaper/fonts";
 import { formatServerTiming } from "@/lib/app/server-timing";
@@ -36,6 +37,7 @@ import {
 import { composePhotoWallpaper } from "@/services/photos/compose";
 import { photoErrorResponse, runPhotoWork } from "@/services/photos/image";
 import { readPhoto } from "@/services/photos/photos";
+import { RenderBusyError, queueRender } from "@/services/templates/render-queue";
 import { TEMPLATE_SERVER_MODULES } from "@/services/templates/registry";
 import { loadWallpaperFonts } from "@/services/templates/shared/fonts";
 import { renderFrame } from "@/services/templates/shared/views/frame";
@@ -148,39 +150,53 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
   const disposition = params.get(TEMPLATE_QUERY_KEYS.download) === "1" ? "attachment" : "inline";
 
   const panel = showPanel ? contentPanelRect(content, context) : null;
-  const image = new ImageResponse(
-    renderFrame(
-      { ...context, panel },
-      content,
-      params.get(TEMPLATE_QUERY_KEYS.debug) === "1",
-    ),
-    {
-      width: device.pxWidth,
-      height: device.pxHeight,
-      fonts,
-      headers: {
-        "Cache-Control": thumbnail ? THUMBNAIL_CACHE_CONTROL : TEMPLATE_CACHE_CONTROL,
-        "Content-Disposition": `${disposition}; filename="${fileName}"`,
+  const draw = async () => {
+    const image = new ImageResponse(
+      renderFrame(
+        { ...context, panel },
+        content,
+        params.get(TEMPLATE_QUERY_KEYS.debug) === "1",
+      ),
+      {
+        width: device.pxWidth,
+        height: device.pxHeight,
+        fonts,
+        headers: {
+          "Cache-Control": thumbnail ? THUMBNAIL_CACHE_CONTROL : TEMPLATE_CACHE_CONTROL,
+          "Content-Disposition": `${disposition}; filename="${fileName}"`,
+        },
       },
-    },
-  );
-  let body: BodyInit | null;
+    );
+
+    return {
+      headers: new Headers(image.headers),
+      body: photo ? await onPhoto(photo, image, panel, options, context) : await image.arrayBuffer().catch(() => null),
+    };
+  };
+  let drawn: Awaited<ReturnType<typeof draw>> | null;
 
   try {
-    body = photo ? await onPhoto(photo, image, panel, options, context) : await image.arrayBuffer().catch(() => null);
+    drawn = await queueRender(device, draw);
   } catch (error) {
+    if (error instanceof RenderBusyError) {
+      return Response.json(
+        { error: TEMPLATE_ERRORS.busy },
+        { status: 503, headers: { "Retry-After": String(RENDER_LIMITS.retryAfterSeconds) } },
+      );
+    }
+
     if (error instanceof PhotoError) {
       return photoErrorResponse(error);
     }
 
-    body = null;
+    drawn = null;
   }
 
-  if (!body) {
+  if (!drawn?.body) {
     return jsonError(TEMPLATE_ERRORS.generationFailed, 500);
   }
 
-  const headers = new Headers(image.headers);
+  const { body, headers } = drawn;
 
   if (chosenBackdrop === "photo") {
     headers.set("Cache-Control", "private, no-store");
@@ -193,7 +209,7 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
   headers.set(SERVER_TIMING.header, formatServerTiming(performance.now() - startedAt));
   headers.set(SERVER_TIMING.exposeHeader, SERVER_TIMING.header);
 
-  return new Response(body, { status: image.status, headers });
+  return new Response(body, { status: 200, headers });
 }
 
 function onPhoto(
