@@ -9,7 +9,7 @@ import type { DeviceKind } from "@/types/devices/device";
 import type { TemplateField } from "@/types/templates/definition";
 
 export const FIELD_GROUPS = {
-  content: "Content",
+  content: "Details",
   range: "Range",
   layout: "Layout",
   text: "Text",
@@ -46,7 +46,7 @@ export const DEFAULT_DEVICE_KIND: DeviceKind = "iphone";
 
 export const DEVICE_KIND_OPTIONS: { value: DeviceKind; label: string }[] = [
   { value: "iphone", label: "iPhone" },
-  { value: "desktop", label: "Desktop" },
+  { value: "desktop", label: "Computer" },
 ];
 
 const ON_IPHONE = { key: COMMON_FIELD_KEYS.screen, equals: "iphone" } as const;

@@ -57,7 +57,7 @@ async function generate(options: OptionReader, context: TemplateLoadContext): Pr
   return {
     ok: true,
     fileLabel: "goal-pace",
-    render: (renderContext) => renderCellGrid(cells, autoColumns(target), footer, renderContext),
+    render: (renderContext) => renderCellGrid(cells, autoColumns(target), footer, renderContext, "flow"),
   };
 }
 

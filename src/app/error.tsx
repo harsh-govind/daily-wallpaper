@@ -11,7 +11,6 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
   return (
     <StatusPage
       code={error.digest ? `${STATUS_COPY.errorCode} ${error.digest}` : STATUS_COPY.errorCode}
-      numeral={STATUS_COPY.errorNumeral}
       title={STATUS_COPY.errorTitle}
       description={STATUS_COPY.errorDescription}
       action={

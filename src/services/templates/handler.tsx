@@ -7,7 +7,7 @@ import {
   TEMPLATE_QUERY_KEYS,
   THUMBNAIL_CACHE_CONTROL,
 } from "@/constants/templates/shared/api";
-import { COMMON_FIELD_KEYS, DEVICE_FIELDS } from "@/constants/templates/shared/common-fields";
+import { COMMON_FIELD_KEYS, DEVICE_FIELDS, STYLE_FIELDS } from "@/constants/templates/shared/common-fields";
 import { SANS_FAMILY, SERIF_FAMILY } from "@/constants/wallpaper/fonts";
 import { formatServerTiming } from "@/lib/app/server-timing";
 import { findDevice, screenRegions, thumbnailDevice } from "@/lib/devices/screen";
@@ -51,10 +51,12 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
   const todayKey = resolveSampleToday(params.get(TEMPLATE_QUERY_KEYS.date), todayInTimeZone(timeZone), sample);
   const thumbnail = params.get(TEMPLATE_QUERY_KEYS.size) === "thumb";
   const fields = templateFields(definition);
+  // Samples keep their own content, but previews can pick the screen, the style and the dates.
+  const sampleOverrides = [...DEVICE_FIELDS, ...STYLE_FIELDS, ...definition.fields.filter((field) => field.type === "date")];
   const values = sample
     ? {
         ...sampleOptionValues(fields, definition.sampleValues ?? {}, todayKey),
-        ...presentOptionValues(DEVICE_FIELDS, params, todayKey),
+        ...presentOptionValues(sampleOverrides, params, todayKey),
       }
     : parseOptionValues(fields, params, todayKey);
   const missing = sample ? undefined : missingRequiredField(fields, values);
@@ -99,6 +101,7 @@ export async function createTemplateResponse(slug: string, params: URLSearchPara
     widgets,
     regions,
     area: regions.safeZone,
+    landscape: regions.kind === "desktop",
     scale,
     palette:
       backdropStyle === "solid"

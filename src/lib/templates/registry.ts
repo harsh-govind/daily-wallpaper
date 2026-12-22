@@ -6,6 +6,7 @@ import {
   STYLE_FIELDS,
 } from "@/constants/templates/shared/common-fields";
 import { POPULAR_TEMPLATE_COUNT, TEMPLATE_DEFINITIONS } from "@/constants/templates/registry";
+import type { DeviceKind } from "@/types/devices/device";
 import type { TemplateDefinition, TemplateField } from "@/types/templates/definition";
 
 export function findTemplateDefinition(slug: string): TemplateDefinition | null {
@@ -30,8 +31,8 @@ export function templateFields(definition: TemplateDefinition): TemplateField[] 
   ];
 }
 
-export function splitByPopularity(templates: TemplateDefinition[]) {
-  const popular = new Set(TEMPLATE_DEFINITIONS.slice(0, POPULAR_TEMPLATE_COUNT).map((template) => template.slug));
+export function splitByPopularity(templates: TemplateDefinition[], kind: DeviceKind) {
+  const popular = new Set(TEMPLATE_DEFINITIONS.slice(0, POPULAR_TEMPLATE_COUNT[kind]).map((template) => template.slug));
   return {
     popular: templates.filter((template) => popular.has(template.slug)),
     more: templates.filter((template) => !popular.has(template.slug)),

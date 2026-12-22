@@ -39,7 +39,7 @@ export const BACKDROP_PATTERN = {
 } as const;
 
 export const CONTENT_PANEL_PT = {
-  padding: 5,
+  padding: { iphone: 5, desktop: 14 },
   radius: 12,
   blur: 28,
   border: 1,

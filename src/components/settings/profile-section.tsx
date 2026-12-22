@@ -36,7 +36,7 @@ export function ProfileSection({ profile, onSaved }: ProfileSectionProps) {
   return (
     <SettingsSection title="Profile" description="Your name and picture come from Google when you first sign in.">
       <div className="flex items-center gap-4">
-        <div className="relative grid size-14 shrink-0 place-items-center overflow-hidden border border-foreground bg-muted text-lg font-bold">
+        <div className="relative grid size-14 shrink-0 place-items-center overflow-hidden rounded-full bg-secondary text-lg font-semibold">
           {profile.image ? (
             <Image src={profile.image} alt="" fill unoptimized sizes="56px" referrerPolicy="no-referrer" />
           ) : (
@@ -44,7 +44,7 @@ export function ProfileSection({ profile, onSaved }: ProfileSectionProps) {
           )}
         </div>
         <div className="min-w-0">
-          <p className="truncate text-lg font-bold tracking-[-0.02em]">{profile.name ?? "Unnamed"}</p>
+          <p className="truncate font-semibold">{profile.name ?? "Unnamed"}</p>
           <p className="truncate text-sm text-muted-foreground">{profile.email}</p>
         </div>
       </div>
@@ -55,10 +55,11 @@ export function ProfileSection({ profile, onSaved }: ProfileSectionProps) {
             id="profile-name"
             value={name}
             maxLength={PROFILE_NAME_MAX_LENGTH}
+            autoComplete="name"
             onChange={(event) => setName(event.target.value)}
           />
           <Button type="submit" disabled={!dirty || !trimmed || pending}>
-            Save
+            Save name
           </Button>
         </div>
       </form>

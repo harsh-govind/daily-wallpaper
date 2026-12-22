@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 
+import { TEMPLATE_DEFINITIONS } from "@/constants/templates/registry";
 import { findTemplateDefinition, templateFields } from "@/lib/templates/registry";
 import { parseOptionValues, serializeOptionValues } from "@/lib/templates/options";
-import { handoffValues } from "@/lib/templates/studio";
+import { groupFields, handoffValues, splitStudioGroups } from "@/lib/templates/studio";
 
 function fieldsOf(slug: string) {
   const definition = findTemplateDefinition(slug);
@@ -37,5 +38,36 @@ describe("handoffValues", () => {
     expect(values.birthDate).not.toBe("1998-13-40");
     expect(values.palette).not.toBe("nope");
     expect(values.model).toBe("iphone16");
+  });
+});
+
+describe("splitStudioGroups", () => {
+  it("puts every field in exactly one tab, except the screen switch", () => {
+    for (const slug of ["countdown", "github", "quotes", "team-hours"]) {
+      const fields = fieldsOf(slug);
+      const tabs = splitStudioGroups(groupFields(fields));
+      const keys = Object.values(tabs).flatMap((groups) => groups.flatMap((group) => group.fields.map((field) => field.key)));
+
+      expect(keys.toSorted()).toEqual(fields.map((field) => field.key).filter((key) => key !== "screen").toSorted());
+    }
+  });
+
+  it("keeps what the wallpaper says apart from how it looks", () => {
+    const tabs = splitStudioGroups(groupFields(fieldsOf("countdown")));
+    const titles = (groups: { title: string }[]) => groups.map((group) => group.title);
+
+    expect(titles(tabs.colors)).toEqual(["Colors"]);
+    expect(titles(tabs.fineTune)).toEqual(["Background", "Dots"]);
+    expect(titles(tabs.device)).toEqual(["Device"]);
+  });
+});
+
+describe("template option keys", () => {
+  it("never reuses a key within one template", () => {
+    for (const definition of TEMPLATE_DEFINITIONS) {
+      const keys = templateFields(definition).map((field) => field.key);
+
+      expect(new Set(keys).size, definition.slug).toBe(keys.length);
+    }
   });
 });

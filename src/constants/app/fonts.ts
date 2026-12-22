@@ -1,7 +1,7 @@
-import { Geist_Mono, Schibsted_Grotesk } from "next/font/google";
+import { Figtree, Geist_Mono } from "next/font/google";
 
-const APP_SANS = Schibsted_Grotesk({
-  variable: "--font-schibsted",
+const APP_SANS = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
   weight: "variable",
 });

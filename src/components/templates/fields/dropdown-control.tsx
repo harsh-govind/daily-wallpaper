@@ -6,7 +6,7 @@ export function DropdownControl({ field, value, onChange }: SelectControlProps) 
   return (
     <FormField label={field.label} htmlFor={field.key} hint={field.hint}>
       <Select value={value} onValueChange={onChange}>
-        <SelectTrigger id={field.key} className="w-full data-[size=default]:h-10">
+        <SelectTrigger id={field.key} className="w-full">
           <SelectValue />
         </SelectTrigger>
         <SelectContent position="popper">

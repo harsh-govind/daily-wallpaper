@@ -7,23 +7,33 @@ import type { FooterLine, TemplateRenderContext } from "@/types/templates/render
 
 export function renderListView(rows: ListRow[], footer: FooterLine[], context: TemplateRenderContext) {
   const px = (pt: number) => Math.round(pt * context.scale);
+  const halfWidth = (context.area.width - px(TEXT_AREA_PT.sideMargin * 2 + LIST_VIEW_PT.columnGap)) / 2;
+  const columnCount = context.landscape && rows.length > 3 && halfWidth >= px(LIST_VIEW_PT.minColumnWidth) ? 2 : 1;
+  const clip = context.landscape
+    ? ({ display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } as const)
+    : ({ display: "flex" } as const);
+  const perColumn = Math.ceil(rows.length / columnCount);
   const block = fitBlock(
     context.area,
     context.scale,
-    rows.length * px(LIST_VIEW_PT.rowHeight),
+    perColumn * px(LIST_VIEW_PT.rowHeight),
     footerLineCount(footer, context),
     TEXT_AREA_PT.sideMargin,
   );
-  const rowHeight = Math.floor(block.height / Math.max(1, rows.length));
+  const rowHeight = Math.floor(block.height / Math.max(1, perColumn));
+  const columns = Array.from({ length: columnCount }, (_, index) => rows.slice(index * perColumn, (index + 1) * perColumn));
+  const columnWidth = Math.floor((block.width - (columnCount - 1) * px(LIST_VIEW_PT.columnGap)) / columnCount);
   const shrink = Math.min(1, rowHeight / px(LIST_VIEW_PT.rowHeight));
   const size = (pt: number) => Math.round(px(pt) * shrink);
 
   return [
     <div
       key="list"
-      style={{ position: "absolute", left: block.x, top: block.y, width: block.width, height: block.height, display: "flex", flexDirection: "column" }}
+      style={{ position: "absolute", left: block.x, top: block.y, width: block.width, height: block.height, display: "flex", justifyContent: "space-between" }}
     >
-      {rows.map((row, index) => (
+      {columns.map((column, columnIndex) => (
+      <div key={columnIndex} style={{ display: "flex", flexDirection: "column", width: columnWidth }}>
+      {column.map((row, index) => (
         <div
           key={row.key}
           style={{
@@ -47,12 +57,12 @@ export function renderListView(rows: ListRow[], footer: FooterLine[], context: T
           >
             {row.leading.toUpperCase()}
           </div>
-          <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, minWidth: 0, gap: px(3) }}>
-            <div style={{ display: "flex", fontSize: size(LIST_VIEW_PT.titleSize), fontWeight: row.emphasis ? 600 : 400, color: context.palette.text }}>
+          <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, minWidth: 0, gap: px(3), ...(context.landscape ? { flexBasis: 0 } : {}) }}>
+            <div style={{ ...clip, fontSize: size(LIST_VIEW_PT.titleSize), fontWeight: row.emphasis ? 600 : 400, color: context.palette.text }}>
               {row.title}
             </div>
             {row.detail ? (
-              <div style={{ display: "flex", fontSize: size(LIST_VIEW_PT.detailSize), color: context.palette.muted }}>{row.detail}</div>
+              <div style={{ ...clip, fontSize: size(LIST_VIEW_PT.detailSize), color: context.palette.muted }}>{row.detail}</div>
             ) : null}
           </div>
           <div
@@ -67,6 +77,8 @@ export function renderListView(rows: ListRow[], footer: FooterLine[], context: T
             {row.trailing}
           </div>
         </div>
+      ))}
+      </div>
       ))}
     </div>,
     renderFooter(block.footer, footer, context),

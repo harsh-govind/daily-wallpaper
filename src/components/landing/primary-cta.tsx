@@ -2,21 +2,24 @@
 
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { toast } from "sonner";
 
+import { Button } from "@/components/ui/button";
 import { SAFARI_SCHEME_PREFIX } from "@/constants/landing/environment";
-import { SHEET_BUTTON_CLASSES } from "@/constants/landing/sheet";
+import { HERO_COPY, HOME_LINKS } from "@/constants/landing/home";
+import { useLandingDevice } from "@/hooks/landing/use-landing-device";
 import { useLandingEnvironment } from "@/hooks/landing/use-landing-environment";
 import { ctaLabel, isInAppBrowser } from "@/lib/landing/environment";
-import { cn } from "@/lib/utils";
-import type { PrimaryCtaProps } from "@/types/landing/sheet";
+import { galleryHref } from "@/lib/templates/gallery";
 
-export function PrimaryCta({ href, className, onCopied }: PrimaryCtaProps) {
+export function PrimaryCta() {
   const environment = useLandingEnvironment();
-  const classes = cn(SHEET_BUTTON_CLASSES.primary, className);
+  const { kind, defaultKind } = useLandingDevice();
+  const href = galleryHref(HOME_LINKS.templates, { query: "", category: "all" }, { kind, defaultKind });
   const content = (
     <>
       {ctaLabel(environment)}
-      <ArrowRight aria-hidden="true" className="size-4" strokeWidth={2.5} />
+      <ArrowRight aria-hidden="true" />
     </>
   );
 
@@ -30,23 +33,19 @@ export function PrimaryCta({ href, className, onCopied }: PrimaryCtaProps) {
 
     try {
       await navigator.clipboard.writeText(absolute);
-      onCopied?.();
+      toast.success(HERO_COPY.linkCopied);
     } catch {
       window.location.assign(absolute);
     }
   }
 
-  if (isInAppBrowser(environment)) {
-    return (
-      <button type="button" onClick={leaveInAppBrowser} className={classes}>
-        {content}
-      </button>
-    );
-  }
-
-  return (
-    <Link href={href} className={classes}>
+  return isInAppBrowser(environment) ? (
+    <Button size="lg" onClick={leaveInAppBrowser}>
       {content}
-    </Link>
+    </Button>
+  ) : (
+    <Button size="lg" asChild>
+      <Link href={href}>{content}</Link>
+    </Button>
   );
 }

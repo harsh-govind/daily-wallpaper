@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { dailyThumbnailPath, sampleImagePath, templateImagePath } from "@/lib/app/routes";
+import { templateThumbnailPath, sampleImagePath, templateImagePath } from "@/lib/app/routes";
 
 describe("template image routes", () => {
   it("keeps the plain template image path", () => {
@@ -8,10 +8,10 @@ describe("template image routes", () => {
   });
 
   it("adds a daily date key to thumbnails", () => {
-    expect(dailyThumbnailPath("moon", "2026-12-10")).toBe(
+    expect(templateThumbnailPath("moon", "iphone", "2026-12-10")).toBe(
       "/api/templates/moon/v1?sample=1&size=thumb&date=2026-12-10",
     );
-    expect(dailyThumbnailPath("moon", "2026-12-11")).not.toBe(dailyThumbnailPath("moon", "2026-12-10"));
+    expect(templateThumbnailPath("moon", "iphone", "2026-12-11")).not.toBe(templateThumbnailPath("moon", "iphone", "2026-12-10"));
   });
 
   it("builds dated sample renders", () => {

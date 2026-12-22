@@ -12,18 +12,20 @@ import { STUDIO_COPY } from "@/constants/templates/studio";
 import { dateKeyToLocalDate, formatHumanDate, isDateKey, localDateToDateKey } from "@/lib/utils/date";
 import type { DateControlProps } from "@/types/components/templates";
 
-export function DateControl({ field, value, onChange }: DateControlProps) {
+export function DateControl({ field, value, onChange, error }: DateControlProps) {
   const [open, setOpen] = useState(false);
   const selected = isDateKey(value) ? dateKeyToLocalDate(value) : undefined;
 
   return (
-    <FormField label={field.required ? `${field.label}${STUDIO_COPY.requiredMark}` : field.label} htmlFor={field.key} hint={field.hint}>
+    <FormField label={field.required ? `${field.label}${STUDIO_COPY.requiredMark}` : field.label} htmlFor={field.key} hint={field.hint} error={error}>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button
             id={field.key}
             variant="outline"
-            className="h-10 w-full justify-between border-border font-normal hover:border-foreground hover:bg-transparent hover:text-foreground data-[empty=true]:text-muted-foreground"
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? `${field.key}-error` : undefined}
+            className="w-full justify-between px-3 font-normal data-[empty=true]:text-muted-foreground"
             data-empty={!selected}
           >
             {selected ? formatHumanDate(value) : STUDIO_COPY.datePlaceholder}

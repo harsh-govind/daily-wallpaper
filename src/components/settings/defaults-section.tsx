@@ -58,10 +58,10 @@ export function DefaultsSection({ profile, onSaved }: ProfileSectionProps) {
 
   return (
     <SettingsSection
-      title="Defaults"
-      description="Used when you start a new wallpaper. Each wallpaper can still override them."
+      title="Defaults for new wallpapers"
+      description="Used when you start a new wallpaper. You can still change them on each one."
     >
-      <form onSubmit={save} className="grid gap-4">
+      <form onSubmit={save} className="grid gap-5">
         <div className="grid gap-2">
           <Label htmlFor="default-model">iPhone model</Label>
           <Select value={model} onValueChange={setModel}>
@@ -101,7 +101,7 @@ export function DefaultsSection({ profile, onSaved }: ProfileSectionProps) {
               ))}
             </SelectContent>
           </Select>
-          <p className="text-xs text-muted-foreground">Decides when “today” starts on your wallpapers.</p>
+          <p className="text-[13px] text-muted-foreground">Decides when “today” starts on your wallpapers.</p>
         </div>
 
         {timeZone !== AUTO_OPTION && profile.wallpaperCount > 0 ? (
@@ -118,11 +118,9 @@ export function DefaultsSection({ profile, onSaved }: ProfileSectionProps) {
           </div>
         ) : null}
 
-        <div className="flex items-center gap-3">
-          <Button type="submit" disabled={!dirty || pending}>
-            Save defaults
-          </Button>
-          </div>
+        <Button type="submit" className="justify-self-start" disabled={!dirty || pending}>
+          Save defaults
+        </Button>
       </form>
     </SettingsSection>
   );

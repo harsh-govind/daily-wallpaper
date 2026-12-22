@@ -27,8 +27,8 @@ function countLines(text: string, width: number, size: number, charWidth: number
   return lines;
 }
 
-function fitFontSize(text: string, width: number, height: number, scale: number, charWidth: number) {
-  const max = Math.round(TEXT_BLOCK.maxFontPt * scale);
+function fitFontSize(text: string, width: number, height: number, scale: number, charWidth: number, maxPt: number) {
+  const max = Math.round(maxPt * scale);
   const min = Math.round(TEXT_BLOCK.minFontPt * scale);
 
   for (let size = max; size > min; size -= 1) {
@@ -48,13 +48,16 @@ export function renderTextBlock(
   const px = (pt: number) => Math.round(pt * context.scale);
   const serif = content.font !== "sans";
   const lines = footerLineCount(footer, context);
-  const block = fitBlock(context.area, context.scale, context.area.height, lines, TEXT_AREA_PT.sideMargin);
+  const sideMargin = context.landscape
+    ? Math.max(TEXT_AREA_PT.sideMargin, (context.area.width / context.scale - TEXT_BLOCK.landscapeWidthPt) / 2)
+    : TEXT_AREA_PT.sideMargin;
+  const block = fitBlock(context.area, context.scale, context.area.height, lines, sideMargin);
   const extras =
     (content.eyebrow ? px(TEXT_BLOCK.eyebrowPt + TEXT_BLOCK.stackGapPt) : 0) +
     (content.attribution ? px(TEXT_BLOCK.attributionPt + TEXT_BLOCK.stackGapPt) : 0);
   const available = (block.height - extras) * TEXT_BLOCK.fillRatio;
   const charWidth = serif ? TEXT_BLOCK.serifCharWidth : TEXT_BLOCK.sansCharWidth;
-  const fitted = fitFontSize(content.body, block.width, available, context.scale, charWidth);
+  const fitted = fitFontSize(content.body, block.width, available, context.scale, charWidth, context.landscape ? TEXT_BLOCK.landscapeMaxFontPt : TEXT_BLOCK.maxFontPt);
   const fontSize = Math.max(
     px(TEXT_BLOCK.minFontPt),
     Math.round(fitted * TEXT_BLOCK.sizeScale[content.size]),

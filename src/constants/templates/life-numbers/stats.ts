@@ -12,6 +12,7 @@ export const LIFE_NUMBER_MILESTONE_STEP = 1000;
 
 export const LIFE_NUMBERS_PT = {
   valueSize: 44,
+  landscapeValueSize: 76,
   labelSize: 13,
   rowGap: 26,
   labelGap: 6,

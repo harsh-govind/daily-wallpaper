@@ -8,16 +8,15 @@ import { toast } from "sonner";
 
 import { PageShell } from "@/components/layout/page-shell";
 import { Button } from "@/components/ui/button";
+import { DeviceCard } from "@/components/wallpapers/library/device-card";
 import { WallpaperCard } from "@/components/wallpapers/library/wallpaper-card";
 import { ROUTES } from "@/constants/app/routes";
-import { LABEL_CLASS, LIBRARY_COPY, NUMERAL_CLASS } from "@/constants/app/shell";
-import { SAVE_MESSAGES, WALLPAPER_TOASTS } from "@/constants/wallpapers/saved";
+import { LIBRARY_COPY, PAGE_TITLE_CLASS } from "@/constants/app/shell";
+import { DEVICE_KINDS, SAVE_MESSAGES, WALLPAPER_TOASTS } from "@/constants/wallpapers/saved";
 import { displayedActiveIds } from "@/lib/shortcuts/links";
 import { savedDeviceKind } from "@/lib/wallpapers/options";
 import { deleteWallpaper } from "@/lib/wallpapers/api-client";
-import { cn } from "@/lib/utils";
 import type { WallpaperLibraryProps } from "@/types/components/wallpapers";
-import { SignalStop } from "@/components/brand/signal-stop";
 
 export function WallpaperLibrary({ wallpapers, setup }: WallpaperLibraryProps) {
   const router = useRouter();
@@ -39,66 +38,81 @@ export function WallpaperLibrary({ wallpapers, setup }: WallpaperLibraryProps) {
     }
   }
 
+  if (!visible.length) {
+    return (
+      <PageShell>
+        <h1 className={PAGE_TITLE_CLASS}>{LIBRARY_COPY.title}</h1>
+        <div className="mt-8 flex flex-col items-center rounded-3xl bg-muted px-6 py-16 text-center">
+          <h2 className="text-2xl font-bold tracking-[-0.02em]">{LIBRARY_COPY.emptyTitle}</h2>
+          <p className="mt-2 max-w-md leading-relaxed text-pretty text-muted-foreground">{LIBRARY_COPY.emptyBody}</p>
+          <Button size="lg" className="mt-7" asChild>
+            <Link href={ROUTES.templates}>{LIBRARY_COPY.emptyCta}</Link>
+          </Button>
+        </div>
+      </PageShell>
+    );
+  }
+
   return (
     <PageShell>
-      <header className="grid grid-cols-1 gap-8 pt-10 pb-16 md:grid-cols-12 md:gap-5 md:pt-14 md:pb-20">
-        <div className="min-w-0 md:col-span-6">
-          <div className={cn(LABEL_CLASS, "flex justify-between gap-4 border-t border-foreground pt-2 text-muted-foreground")}>
-            <span>{LIBRARY_COPY.label}</span>
-            <span>{LIBRARY_COPY.countLabel(visible.length)}</span>
-          </div>
-          <p className={cn(NUMERAL_CLASS, "mt-7 -ml-[0.06em] text-[clamp(160px,24vw,340px)]")}>
-            {visible.length}
-            <SignalStop />
-          </p>
+      <header className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h1 className={PAGE_TITLE_CLASS}>{LIBRARY_COPY.title}</h1>
+          <p className="mt-2 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground">{LIBRARY_COPY.intro}</p>
         </div>
-        <div className="flex flex-col gap-5 md:col-span-5 md:col-start-8 md:self-end">
-          <h1 className="text-[clamp(34px,4vw,56px)] leading-[0.98] font-extrabold tracking-[-0.045em]">{LIBRARY_COPY.title}</h1>
-          <p className="text-[17px] leading-relaxed text-muted-foreground">
-            {LIBRARY_COPY.intro}{" "}
-            <Link href={ROUTES.guide} className="text-foreground underline decoration-1 underline-offset-[3px] hover:text-signal">
-              {LIBRARY_COPY.guide}
-            </Link>
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="signal" size="lg" asChild>
-              <Link href={ROUTES.templates}>
-                <Plus />
-                {LIBRARY_COPY.create}
-              </Link>
-            </Button>
-            <Button variant="outline" size="lg" onClick={() => startRefresh(() => router.refresh())} disabled={refreshing}>
-              <RefreshCw className={refreshing ? "animate-spin" : undefined} />
-              {LIBRARY_COPY.refresh}
-            </Button>
-          </div>
-        </div>
+        <Button className="self-start" asChild>
+          <Link href={ROUTES.templates}>
+            <Plus />
+            {LIBRARY_COPY.create}
+          </Link>
+        </Button>
       </header>
 
-      {visible.length ? (
-        <div className="grid grid-cols-1 gap-x-5 gap-y-14 border-t-2 border-foreground pt-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {visible.map((wallpaper, index) => (
-            <WallpaperCard
-              key={wallpaper.id}
-              wallpaper={wallpaper}
+      <section aria-labelledby="library-devices" className="mt-10">
+        <div className="flex items-center justify-between gap-4">
+          <h2 id="library-devices" className="text-xl font-bold tracking-[-0.015em]">
+            {LIBRARY_COPY.devicesTitle}
+          </h2>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-muted-foreground"
+            onClick={() => startRefresh(() => router.refresh())}
+            disabled={refreshing}
+          >
+            <RefreshCw className={refreshing ? "animate-spin" : undefined} />
+            {LIBRARY_COPY.refresh}
+          </Button>
+        </div>
+        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {DEVICE_KINDS.map((kind) => (
+            <DeviceCard
+              key={kind}
+              kind={kind}
               setup={setup}
-              active={activeIds.includes(wallpaper.id)}
-              position={index + 1}
-              onDelete={remove}
+              wallpaper={visible.find(
+                (wallpaper) => activeIds.includes(wallpaper.id) && savedDeviceKind(wallpaper.options) === kind,
+              )}
             />
           ))}
         </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-6 border-t-2 border-foreground pt-6 md:grid-cols-12 md:gap-5">
-          <h2 className="text-2xl font-bold tracking-[-0.03em] md:col-span-4">{LIBRARY_COPY.emptyTitle}</h2>
-          <div className="flex flex-col items-start gap-5 md:col-span-6 md:col-start-6">
-            <p className="text-[17px] leading-relaxed text-muted-foreground">{LIBRARY_COPY.emptyBody}</p>
-            <Button variant="signal" size="lg" asChild>
-              <Link href={ROUTES.templates}>{LIBRARY_COPY.emptyCta}</Link>
-            </Button>
-          </div>
+      </section>
+
+      <section aria-labelledby="library-all" className="mt-14">
+        <div className="flex items-baseline gap-3">
+          <h2 id="library-all" className="text-xl font-bold tracking-[-0.015em]">
+            {LIBRARY_COPY.listTitle}
+          </h2>
+          <span className="text-sm text-muted-foreground">{LIBRARY_COPY.count(visible.length)}</span>
         </div>
-      )}
+        <ul role="list" className="mt-5 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-5">
+          {visible.map((wallpaper) => (
+            <li key={wallpaper.id}>
+              <WallpaperCard wallpaper={wallpaper} active={activeIds.includes(wallpaper.id)} onDelete={remove} />
+            </li>
+          ))}
+        </ul>
+      </section>
     </PageShell>
   );
 }

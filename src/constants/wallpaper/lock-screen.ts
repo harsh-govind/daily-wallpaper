@@ -28,3 +28,5 @@ export const PREVIEW_CHROME_PT = {
   homeIndicatorWidth: 134,
   homeIndicatorHeight: 5,
 } as const;
+
+export const THUMB_CLOCK = "9:41";

@@ -7,6 +7,7 @@ import {
   LANDING_CTA_COPY,
   SAFARI_PATTERN,
 } from "@/constants/landing/environment";
+import type { DeviceKind } from "@/types/devices/device";
 import type { LandingEnvironment } from "@/types/landing/environment";
 
 export function detectEnvironment(userAgent: string | null | undefined, maxTouchPoints = 0): LandingEnvironment {
@@ -39,4 +40,9 @@ export function isIos(environment: LandingEnvironment) {
 
 export function ctaLabel(environment: LandingEnvironment | null) {
   return LANDING_CTA_COPY[environment ?? "desktop"];
+}
+
+/** People on a computer see computer wallpapers first; everyone else sees phones. */
+export function deviceKindForVisitor(environment: LandingEnvironment): DeviceKind {
+  return environment === "desktop" ? "desktop" : "iphone";
 }

@@ -55,7 +55,8 @@ export const TEMPLATE_DEFINITIONS: TemplateDefinition[] = [
   TEMPERATURE_TEMPLATE,
 ];
 
-export const POPULAR_TEMPLATE_COUNT = 10;
+/** Full rows on each device: five phones or three computer screens across. */
+export const POPULAR_TEMPLATE_COUNT = { iphone: 10, desktop: 9 } as const;
 
 export const GALLERY_SECTIONS = {
   popular: "Popular",

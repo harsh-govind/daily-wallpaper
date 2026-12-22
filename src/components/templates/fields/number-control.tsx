@@ -14,7 +14,7 @@ export function NumberControl({ field, value, onChange }: NumberControlProps) {
           value={[value]}
           onValueChange={([next]) => onChange(next)}
         />
-        <span className="w-14 shrink-0 text-right text-sm font-semibold tabular-nums">
+        <span className="w-14 shrink-0 text-right text-sm font-medium tabular-nums">
           {value}
           {field.unit ?? ""}
         </span>

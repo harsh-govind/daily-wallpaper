@@ -1,4 +1,6 @@
+import type { STUDIO_TABS } from "@/constants/templates/studio";
 import type { DeviceModel } from "@/types/devices/device";
+import type { TemplateField } from "@/types/templates/definition";
 import type { WidgetPlacement } from "@/types/wallpaper/layout";
 
 export type StudioStatus = "idle" | "loading" | "error";
@@ -19,3 +21,7 @@ export type FieldGroupEntry<F> = {
   title: string;
   fields: F[];
 };
+
+export type StudioTab = (typeof STUDIO_TABS)[number]["id"];
+
+export type StudioGroups = Record<"content" | "colors" | "fineTune" | "device", FieldGroupEntry<TemplateField>[]>;

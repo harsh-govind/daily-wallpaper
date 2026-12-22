@@ -9,7 +9,7 @@ import { TextControl } from "@/components/templates/fields/text-control";
 import { ToggleControl } from "@/components/templates/fields/toggle-control";
 import type { FieldControlProps } from "@/types/components/templates";
 
-export function FieldControl({ field, value, onChange }: FieldControlProps) {
+export function FieldControl({ field, value, onChange, error }: FieldControlProps) {
   switch (field.type) {
     case "select": {
       const props = { field, value: String(value), onChange };
@@ -18,13 +18,13 @@ export function FieldControl({ field, value, onChange }: FieldControlProps) {
       return <DropdownControl {...props} />;
     }
     case "text":
-      return <TextControl field={field} value={String(value)} onChange={onChange} />;
+      return <TextControl field={field} value={String(value)} onChange={onChange} error={error} />;
     case "textarea":
       return <TextAreaControl field={field} value={String(value)} onChange={onChange} />;
     case "number":
       return <NumberControl field={field} value={Number(value)} onChange={onChange} />;
     case "date":
-      return <DateControl field={field} value={String(value)} onChange={onChange} />;
+      return <DateControl field={field} value={String(value)} onChange={onChange} error={error} />;
     case "toggle":
       return <ToggleControl field={field} value={value === true} onChange={onChange} />;
     case "color":

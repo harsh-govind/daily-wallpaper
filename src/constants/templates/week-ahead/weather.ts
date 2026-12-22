@@ -25,6 +25,15 @@ export const WEEK_AHEAD_PT = {
   columnGap: 10,
 } as const;
 
+export const WEEK_COLUMNS_PT = {
+  height: 360,
+  daySize: 20,
+  tempSize: 20,
+  smallSize: 13,
+  barWidth: 12,
+  gap: 8,
+} as const;
+
 export const STRIPE_SCALE_CELSIUS = { min: -15, max: 35 } as const;
 
 export const SAMPLE_WEATHER_CODES = [0, 2, 3, 61, 3, 71, 1, 45, 80, 2] as const;

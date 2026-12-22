@@ -90,9 +90,9 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       {
         title: "Set it up",
         steps: [
-          "Pick a template, set Screen to Desktop and choose your display: MacBook, iMac, Studio Display, 1080p, 1440p, 4K or ultrawide.",
+          "Pick a template, switch the preview to Computer and choose your display: MacBook, iMac, Studio Display, 1080p, 1440p, 4K or ultrawide.",
           "Choose where the content sits, left, center or right, so it stays clear of your desktop icons. Save it.",
-          "Press Set up on desktop, then Use on my desktop.",
+          "Press Set up on computer, then Use on computer.",
           "Pick macOS or Windows and copy the command. Paste it into Terminal on a Mac, or PowerShell on Windows, and run it once.",
         ],
       },
@@ -101,13 +101,13 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
         bullets: [
           `On macOS: a LaunchAgent in your user account that runs at login and every ${DESKTOP_UPDATER.refreshEveryHours} hours. It sets the wallpaper on every display without any permission prompts.`,
           `On Windows: a scheduled task for your user, run at sign-in and every ${DESKTOP_UPDATER.refreshEveryHours} hours, hidden so no window flashes. No administrator rights needed.`,
-          "Both keep only the latest image in a folder in your user account, and both can be removed with the uninstall command shown in Set up on desktop.",
+          "Both keep only the latest image in a folder in your user account, and both can be removed with the uninstall command shown in Set up on computer.",
         ],
       },
       {
         title: "Switching wallpapers",
         paragraphs: [
-          "Press Use on my desktop on any saved desktop wallpaper in My wallpapers. The updater picks it up on its next run, so you never run the command again. Your iPhone keeps its own pick.",
+          "Press Use on computer on any saved desktop wallpaper in My wallpapers. The updater picks it up on its next run, so you never run the command again. Your iPhone keeps its own pick.",
         ],
       },
     ],
@@ -119,7 +119,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
       {
         question: "Does it work on Linux?",
-        answer: "Not automatically yet. You can download the image from the studio and set it by hand.",
+        answer: "Not automatically yet. You can download the image from the editor and set it by hand.",
       },
       {
         question: "Will it slow my computer down?",
@@ -176,7 +176,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
         bullets: [
           "Check the automation is on: Shortcuts, Automation, tap it and make sure it's enabled and set to Run Immediately.",
           "If the phone was off or had no connection at 06:00, that day's run is skipped. Run the shortcut by hand, or add a second time later in the morning.",
-          "On Daily Wallpaper, open My wallpapers and check the fetch log. No fetch means the automation didn't run. An error means a field needs fixing, like a missing GitHub username.",
+          "On Daily Wallpaper, open My wallpapers and open Update history from the menu next to the wallpaper. No update means the automation didn't run. An error means a field needs fixing, like a missing GitHub username.",
         ],
       },
       {

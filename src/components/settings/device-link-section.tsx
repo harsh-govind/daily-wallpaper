@@ -17,12 +17,10 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { LABEL_CLASS } from "@/constants/app/shell";
 import { DEVICE_LINK_COPY } from "@/constants/shortcuts/setup";
 import { COPY_FEEDBACK_MS } from "@/constants/templates/studio";
 import { regenerateDeviceLink } from "@/lib/profile/api-client";
 import { desktopLink, personalLink } from "@/lib/shortcuts/links";
-import { cn } from "@/lib/utils";
 import type { DeviceLinkSectionProps } from "@/types/components/settings";
 
 export function DeviceLinkSection({ origin, deviceKey: initialKey }: DeviceLinkSectionProps) {
@@ -35,9 +33,14 @@ export function DeviceLinkSection({ origin, deviceKey: initialKey }: DeviceLinkS
   ];
 
   async function copy(url: string) {
-    await navigator.clipboard.writeText(url);
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      toast.error(DEVICE_LINK_COPY.copyFailed);
+      return;
+    }
+
     setCopied(url);
-    toast.success(DEVICE_LINK_COPY.copied);
     window.setTimeout(() => setCopied(null), COPY_FEEDBACK_MS);
   }
 
@@ -56,17 +59,23 @@ export function DeviceLinkSection({ origin, deviceKey: initialKey }: DeviceLinkS
 
   return (
     <SettingsSection title={DEVICE_LINK_COPY.title} description={DEVICE_LINK_COPY.description}>
-      {links.map((link) => (
-        <div key={link.label} className="flex flex-col gap-2 border-t border-foreground pt-2">
-          <p className={cn(LABEL_CLASS, "text-muted-foreground")}>{link.label}</p>
-          <code className="font-mono text-sm break-all">{link.url}</code>
-          <Button size="sm" variant="outline" className="self-start" onClick={() => copy(link.url)}>
-            {copied === link.url ? <Check /> : <Copy />}
-            {DEVICE_LINK_COPY.copy}
-          </Button>
-        </div>
-      ))}
-      <div className="flex flex-wrap gap-2">
+      <dl className="divide-y divide-border rounded-xl border border-border">
+        {links.map((link) => (
+          <div key={link.label} className="flex items-center gap-3 p-3 pl-4">
+            <div className="min-w-0 flex-1">
+              <dt className="text-sm font-medium">{link.label}</dt>
+              <dd className="mt-0.5 truncate font-mono text-[13px] text-muted-foreground" title={link.url}>
+                {link.url}
+              </dd>
+            </div>
+            <Button size="sm" variant="outline" onClick={() => copy(link.url)}>
+              {copied === link.url ? <Check /> : <Copy />}
+              {copied === link.url ? DEVICE_LINK_COPY.copied : DEVICE_LINK_COPY.copy}
+            </Button>
+          </div>
+        ))}
+      </dl>
+      <div>
         <AlertDialog>
           <AlertDialogTrigger asChild>
             <Button variant="outline" disabled={regenerating}>

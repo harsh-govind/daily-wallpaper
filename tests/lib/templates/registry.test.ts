@@ -23,9 +23,9 @@ describe("frosted panel default", () => {
 
 describe("splitByPopularity", () => {
   it("puts the top templates first and the rest under more", () => {
-    const { popular, more } = splitByPopularity(TEMPLATE_DEFINITIONS);
+    const { popular, more } = splitByPopularity(TEMPLATE_DEFINITIONS, "iphone");
 
-    expect(popular).toHaveLength(POPULAR_TEMPLATE_COUNT);
+    expect(popular).toHaveLength(POPULAR_TEMPLATE_COUNT.iphone);
     expect(popular[0]?.slug).toBe("life-calendar");
     expect(more.map((template) => template.slug)).toContain("temperature");
     expect(popular.length + more.length).toBe(TEMPLATE_DEFINITIONS.length);

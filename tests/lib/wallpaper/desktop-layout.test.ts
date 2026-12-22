@@ -9,7 +9,7 @@ import { parseDesktopPosition } from "@/lib/wallpaper/options";
 const macbook = findDesktopModel("macbookpro14")!;
 
 describe("desktop regions", () => {
-  it("keeps the content column clear of the menu bar and dock", () => {
+  it("keeps the content area clear of the menu bar and dock", () => {
     for (const device of DESKTOP_MODELS) {
       for (const position of ["left", "center", "right"] as const) {
         const regions = getDesktopRegions(device, position, DESKTOP_LAYOUT.maxSize);
@@ -23,7 +23,7 @@ describe("desktop regions", () => {
     }
   });
 
-  it("centers the column by default", () => {
+  it("centers the area by default", () => {
     const { safeZone } = getDesktopRegions(macbook);
     const leftGap = safeZone.x;
     const rightGap = macbook.pxWidth - safeZone.x - safeZone.width;
@@ -31,7 +31,16 @@ describe("desktop regions", () => {
     expect(Math.abs(leftGap - rightGap)).toBeLessThanOrEqual(1);
   });
 
-  it("pins the column to an edge", () => {
+  it("is always wider than tall", () => {
+    for (const device of DESKTOP_MODELS) {
+      for (const position of ["left", "center", "right"] as const) {
+        const { safeZone } = getDesktopRegions(device, position);
+        expect(safeZone.width / safeZone.height, `${device.id} ${position}`).toBeGreaterThan(1.3);
+      }
+    }
+  });
+
+  it("pins the area to an edge", () => {
     const margin = Math.round(DESKTOP_LAYOUT.edgeMarginPt * (macbook.pxWidth / macbook.ptWidth));
     const left = getDesktopRegions(macbook, "left").safeZone;
     const right = getDesktopRegions(macbook, "right").safeZone;
@@ -40,12 +49,12 @@ describe("desktop regions", () => {
     expect(macbook.pxWidth - right.x - right.width).toBeLessThanOrEqual(margin + 1);
   });
 
-  it("scales content as if the column were a phone-wide safe zone", () => {
+  it("scales content from the height of the area", () => {
     const regions = getDesktopRegions(macbook);
-    expect(regions.scale).toBeCloseTo(regions.safeZone.width / DESKTOP_LAYOUT.virtualWidthPt, 5);
+    expect(regions.scale).toBeCloseTo(regions.safeZone.height / DESKTOP_LAYOUT.virtualHeightPt, 5);
   });
 
-  it("shrinks the column with the size option and clamps it", () => {
+  it("shrinks the area with the size option and clamps it", () => {
     const full = getDesktopRegions(macbook, "center", 100).safeZone;
     const half = getDesktopRegions(macbook, "center", 50).safeZone;
 

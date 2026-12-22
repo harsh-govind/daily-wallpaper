@@ -49,7 +49,9 @@ function footerRect(element: ReactElement<StyledProps>): Rect | null {
     height += fontSize + (numeric(line.props.style?.marginTop) ?? 0);
   }
 
-  return { x: Math.round(left + (span - width) / 2), y: top, width: Math.round(width), height: Math.round(height) };
+  const x = element.props.style?.alignItems === "flex-start" ? left : left + (span - width) / 2;
+
+  return { x: Math.round(x), y: top, width: Math.round(width), height: Math.round(height) };
 }
 
 function elementRect(element: ReactElement<StyledProps>): Rect | null {
@@ -87,7 +89,7 @@ export function contentPanelRect(content: ReactNode, context: TemplateRenderCont
     return null;
   }
 
-  const padding = Math.round(CONTENT_PANEL_PT.padding * scale);
+  const padding = Math.round(CONTENT_PANEL_PT.padding[device.kind] * scale);
   const x = Math.max(0, left - padding);
   const y = Math.max(0, top - padding);
 

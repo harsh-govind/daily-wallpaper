@@ -1,21 +1,28 @@
 export const GALLERY_COPY = {
-  label: "Templates",
-  index: "Index",
-  heading: "Twenty-six ways to count a day.",
-  intro:
-    "Each template is redrawn every day with that day's numbers. Pick one, give it what it needs, and save it as a link your iPhone or computer fetches every day.",
-  facts: ["Free", "MIT licensed", "iPhone, Mac & Windows"],
-  factSeparator: " · ",
+  heading: "Choose a template",
+  intro: "Every template redraws itself each day. Pick one to preview it with your own details.",
+  searchLabel: "Search templates",
+  searchPlaceholder: "Search, like “countdown” or “weather”…",
+  clearSearch: "Clear search",
   filterLabel: "Category",
   newBadge: "New",
   previewAlt: (name: string) => `${name} wallpaper preview`,
-  needsPrefix: "Needs ",
-  needsNothing: "Needs nothing",
+  results: (count: number) => `${count} ${count === 1 ? "template" : "templates"}`,
+  emptyTitle: "No templates match",
+  emptyBody: "Try a shorter word, or clear the filters to see everything.",
+  emptyAction: "Show all templates",
+  needsPrefix: "Add your ",
+  needsNothing: "Ready to use",
   needsSeparator: ", ",
   needsLast: " and ",
-  rangeSeparator: "–",
 } as const;
 
-export const GALLERY_NUMBER_DIGITS = 2;
+export const GALLERY_PARAMS = { query: "q", category: "category" } as const;
 
-export const GALLERY_THUMB_SIZES = "(min-width: 1024px) 240px, (min-width: 640px) 30vw, 45vw";
+export const GALLERY_PRIORITY_COUNT = 5;
+
+export const GALLERY_THUMB_SIZES = "(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw";
+
+export const NEEDS_LABEL_OVERRIDES: Record<string, string> = {
+  "Started on": "start date",
+};

@@ -31,3 +31,5 @@ export const THUMBNAIL_QUERY = {
   [TEMPLATE_QUERY_KEYS.sample]: "1",
   [TEMPLATE_QUERY_KEYS.size]: "thumb",
 } as const;
+
+export const DESKTOP_THUMBNAIL_QUERY = { screen: "desktop" } as const;

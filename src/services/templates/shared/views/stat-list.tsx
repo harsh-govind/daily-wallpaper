@@ -7,8 +7,11 @@ import type { StatRow } from "@/types/templates/stats";
 
 export function renderStatList(rows: StatRow[], footer: FooterLine[], context: TemplateRenderContext) {
   const px = (pt: number) => Math.round(pt * context.scale);
-  const rowHeight = px(LIFE_NUMBERS_PT.valueSize + LIFE_NUMBERS_PT.labelGap + LIFE_NUMBERS_PT.labelSize);
-  const contentHeight = rows.length * rowHeight + (rows.length - 1) * px(LIFE_NUMBERS_PT.rowGap);
+  const across = context.landscape;
+  const stacked = across ? 1 : rows.length;
+  const maxValue = across ? LIFE_NUMBERS_PT.landscapeValueSize : LIFE_NUMBERS_PT.valueSize;
+  const rowHeight = px(maxValue + LIFE_NUMBERS_PT.labelGap + LIFE_NUMBERS_PT.labelSize);
+  const contentHeight = stacked * rowHeight + (stacked - 1) * px(LIFE_NUMBERS_PT.rowGap);
   const block = fitBlock(
     context.area,
     context.scale,
@@ -18,9 +21,9 @@ export function renderStatList(rows: StatRow[], footer: FooterLine[], context: T
   );
   const longest = Math.max(...rows.map((row) => row.value.length));
   const valueSize = Math.min(
-    px(LIFE_NUMBERS_PT.valueSize),
-    Math.floor(block.width / Math.max(1, longest * 0.6)),
-    Math.floor((block.height / rows.length) * 0.6),
+    px(maxValue),
+    Math.floor(block.width / (across ? rows.length : 1) / Math.max(1, longest * (across ? 0.52 : 0.6))),
+    Math.floor((block.height / stacked) * (across ? 1 : 0.6)),
   );
 
   return [
@@ -33,13 +36,13 @@ export function renderStatList(rows: StatRow[], footer: FooterLine[], context: T
         width: block.width,
         height: block.height,
         display: "flex",
-        flexDirection: "column",
+        flexDirection: across ? "row" : "column",
         alignItems: "center",
         justifyContent: "space-between",
       }}
     >
       {rows.map((row) => (
-        <div key={row.label} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div key={row.label} style={{ display: "flex", flexDirection: "column", alignItems: "center", ...(across ? { flexGrow: 1, flexBasis: 0 } : {}) }}>
           <div
             style={{
               display: "flex",

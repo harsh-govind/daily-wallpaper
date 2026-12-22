@@ -14,43 +14,26 @@ export type GoogleLoginButtonProps = {
   label?: string;
   returnHere?: boolean;
   size?: "sm" | "default" | "lg";
-  variant?: "default" | "signal" | "outline" | "ghost";
+  variant?: "default" | "outline" | "ghost";
   className?: string;
-};
-
-export type SiteHeaderProps = {
-  className?: string;
-};
-
-export type SiteFooterProps = {
-  className?: string;
-  children?: ReactNode;
 };
 
 export type PageShellProps = WithChildren & {
   className?: string;
-};
-
-export type TodayStamp = {
-  date: string;
-  day: string;
+  /** Skip the page container so sections can run edge to edge. */
+  wide?: boolean;
+  busy?: boolean;
 };
 
 export type ThemeToggleProps = {
-  floating?: boolean;
+  className?: string;
 };
 
 export type StatusPageProps = {
   code: string;
-  numeral?: string;
   title: string;
   description: string;
   action?: ReactNode;
-};
-
-export type StatTileProps = {
-  value: string;
-  label: string;
 };
 
 export type ErrorPageProps = {
@@ -58,7 +41,10 @@ export type ErrorPageProps = {
   reset: () => void;
 };
 
-export type SettingsSectionProps = WithChildren & {
+export type SettingsSectionProps = {
+  children?: ReactNode;
+  /** A single button shown beside the title. */
+  action?: ReactNode;
   title: string;
   description: string;
   tone?: "default" | "danger";

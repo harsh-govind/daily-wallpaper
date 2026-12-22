@@ -1,43 +1,36 @@
-import Image from "next/image";
 import Link from "next/link";
 
-import { THUMBNAIL_QUERY } from "@/constants/templates/shared/api";
+import { WallpaperThumb } from "@/components/templates/preview/wallpaper-thumb";
 import { GALLERY_COPY, GALLERY_THUMB_SIZES } from "@/constants/templates/gallery";
-import { templateImagePath, templatePath } from "@/lib/app/routes";
-import { needsCaption, templateNumber } from "@/lib/templates/gallery";
+import { templateDevicePath, templateThumbnailPath } from "@/lib/app/routes";
+import { needsCaption } from "@/lib/templates/gallery";
 import type { TemplateCardProps } from "@/types/components/templates";
 
-export function TemplateCard({ template }: TemplateCardProps) {
+export function TemplateCard({ template, kind, defaultKind, priority }: TemplateCardProps) {
   return (
     <Link
-      href={templatePath(template.slug)}
-      className="group flex flex-col outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+      href={templateDevicePath(template.slug, { kind, defaultKind })}
+      className="group flex flex-col rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
     >
-      <div className="relative aspect-[9/19.5] w-full overflow-hidden border border-border bg-foreground transition-transform duration-150 group-hover:-translate-y-0.5">
-        <Image
-          src={templateImagePath(template.slug, new URLSearchParams(THUMBNAIL_QUERY))}
-          alt={GALLERY_COPY.previewAlt(template.name)}
-          fill
-          unoptimized
-          sizes={GALLERY_THUMB_SIZES}
-          className="object-cover"
-        />
-      </div>
-      <div className="mt-3 flex items-baseline gap-3 border-t border-foreground pt-2">
-        <span className="w-6 shrink-0 text-xs font-bold tabular-nums text-muted-foreground">
-          {templateNumber(template)}
-        </span>
-        <div className="min-w-0 flex-1">
-          <h3 className="flex items-baseline gap-2 text-base leading-tight font-bold tracking-[-0.01em] group-hover:text-signal">
-            {template.name}
-            {template.isNew ? (
-              <span className="text-[10px] font-semibold tracking-[0.12em] text-signal uppercase">
-                {GALLERY_COPY.newBadge}
-              </span>
-            ) : null}
-          </h3>
-          <p className="mt-1 text-xs font-semibold tracking-[0.02em] text-muted-foreground">{needsCaption(template)}</p>
-        </div>
+      <WallpaperThumb
+        src={templateThumbnailPath(template.slug, kind)}
+        alt={GALLERY_COPY.previewAlt(template.name)}
+        kind={kind}
+        sizes={GALLERY_THUMB_SIZES}
+        priority={priority}
+        className="transition-transform duration-200 pointer-fine:group-hover:-translate-y-1"
+      />
+      <div className="px-1 pt-3">
+        <h3 className="flex flex-wrap items-center gap-x-2 text-base leading-snug font-semibold group-hover:text-primary">
+          {template.name}
+          {template.isNew ? (
+            <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-accent-foreground">
+              {GALLERY_COPY.newBadge}
+            </span>
+          ) : null}
+        </h3>
+        <p className="mt-0.5 text-sm leading-snug text-pretty text-muted-foreground">{template.tagline}</p>
+        <p className="mt-1.5 text-[13px] leading-snug font-medium">{needsCaption(template)}</p>
       </div>
     </Link>
   );

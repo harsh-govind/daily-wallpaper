@@ -3,9 +3,9 @@ import { Input } from "@/components/ui/input";
 import { STUDIO_COPY } from "@/constants/templates/studio";
 import type { TextControlProps } from "@/types/components/templates";
 
-export function TextControl({ field, value, onChange }: TextControlProps) {
+export function TextControl({ field, value, onChange, error }: TextControlProps) {
   return (
-    <FormField label={field.required ? `${field.label}${STUDIO_COPY.requiredMark}` : field.label} htmlFor={field.key} hint={field.hint}>
+    <FormField label={field.required ? `${field.label}${STUDIO_COPY.requiredMark}` : field.label} htmlFor={field.key} hint={field.hint} error={error}>
       <Input
         id={field.key}
         value={value}
@@ -14,7 +14,8 @@ export function TextControl({ field, value, onChange }: TextControlProps) {
         autoComplete="off"
         spellCheck={false}
         onChange={(event) => onChange(event.target.value)}
-        className="h-10"
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${field.key}-error` : undefined}
       />
     </FormField>
   );

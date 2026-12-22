@@ -65,7 +65,7 @@ async function generate(options: OptionReader, context: TemplateLoadContext): Pr
   return {
     ok: true,
     render: (renderContext) =>
-      renderCellGrid(cells, COLUMNS_BY_RESOLUTION[resolution] ?? 8, footer, renderContext),
+      renderCellGrid(cells, COLUMNS_BY_RESOLUTION[resolution] ?? 8, footer, renderContext, "flow"),
   };
 }
 

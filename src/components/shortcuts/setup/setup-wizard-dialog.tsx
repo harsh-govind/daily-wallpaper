@@ -54,23 +54,21 @@ export function SetupWizardDialog({ name, wallpaperId, setup, open, onOpenChange
   return (
     <Dialog open={open} onOpenChange={changeOpen}>
       <DialogContent className="sm:max-w-md">
-        <DialogHeader className="border-b-2 border-foreground pb-3">
-          <DialogTitle className="text-2xl font-extrabold tracking-[-0.04em]">{SETUP_WIZARD.title}</DialogTitle>
+        <DialogHeader>
+          <DialogTitle>{SETUP_WIZARD.title}</DialogTitle>
           <DialogDescription className="truncate">{name}</DialogDescription>
         </DialogHeader>
 
-        <div className="flex flex-col gap-2">
-          <p className="text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase" aria-hidden>
-            {SETUP_WIZARD.stepLabel(index + 1, SETUP_STEPS.length)}
-          </p>
-          <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${SETUP_STEPS.length}, minmax(0, 1fr))` }} aria-hidden>
+        <div aria-hidden="true">
+          <div className="flex justify-between text-[13px] font-medium text-muted-foreground">
+            <span>{SETUP_WIZARD.stepLabel(index + 1, SETUP_STEPS.length)}</span>
+            {step.oneTime ? <span>{SETUP_WIZARD.oneTime}</span> : null}
+          </div>
+          <div className="mt-2 flex gap-1.5">
             {SETUP_STEPS.map((item, position) => (
               <span
                 key={item.id}
-                className={cn(
-                  "h-1",
-                  position < index ? "bg-foreground" : position === index ? "bg-signal" : "bg-border",
-                )}
+                className={cn("h-1.5 flex-1 rounded-full transition-colors", position <= index ? "bg-primary" : "bg-secondary")}
               />
             ))}
           </div>
@@ -91,17 +89,20 @@ export function SetupWizardDialog({ name, wallpaperId, setup, open, onOpenChange
           ) : null}
         </SetupStepView>
 
-        {index < USE_STEP ? (
-          <Button variant="link" size="sm" className="self-center text-muted-foreground" onClick={() => setIndex(USE_STEP)}>
-            {SETUP_WIZARD.skipToUse}
-          </Button>
-        ) : null}
-
-        <div className="flex justify-between gap-2 border-t border-border pt-4">
-          <Button variant="outline" size="lg" onClick={() => setIndex(index - 1)} disabled={index === 0}>
-            {SETUP_WIZARD.back}
-          </Button>
-          <Button variant="signal" size="lg" onClick={() => (last ? changeOpen(false) : setIndex(index + 1))}>
+        <div className="flex items-center justify-between gap-2">
+          {index === 0 ? (
+            <Button variant="ghost" className="-ml-3 px-3 text-muted-foreground" onClick={() => setIndex(USE_STEP)}>
+              {SETUP_WIZARD.skipToUse}
+            </Button>
+          ) : (
+            <Button variant="outline" onClick={() => setIndex(index - 1)}>
+              {SETUP_WIZARD.back}
+            </Button>
+          )}
+          <Button
+            variant={step.id === "use" && !active ? "outline" : "default"}
+            onClick={() => (last ? changeOpen(false) : setIndex(index + 1))}
+          >
             {last ? SETUP_WIZARD.done : SETUP_WIZARD.next}
           </Button>
         </div>

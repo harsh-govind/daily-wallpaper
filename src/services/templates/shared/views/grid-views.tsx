@@ -1,28 +1,51 @@
 import { WEEKDAY_INITIALS } from "@/constants/templates/shared/ranges";
+import { LANDSCAPE } from "@/constants/wallpaper/landscape";
 import { arrangeFlow, arrangeWeeks, autoColumns, groupByMonth } from "@/lib/templates/day-cells";
-import { fitDotGrid, fitMonthsGrid } from "@/lib/wallpaper/layout";
+import { landscapeGridShape, landscapeWidthRatio } from "@/lib/wallpaper/landscape";
+import { computeFooter, fitDotGrid, fitMonthsGrid } from "@/lib/wallpaper/layout";
 import { renderCell } from "@/services/templates/shared/views/cell";
-import { footerLineCount, renderFooter } from "@/services/templates/shared/views/footer";
+import { besideFooter, footerLineCount, renderFooter } from "@/services/templates/shared/views/footer";
 import type { DayEntry } from "@/types/templates/days";
 import type { DayLayout } from "@/types/templates/ranges";
 import type { FooterLine, GridCell, TemplateRenderContext } from "@/types/templates/render";
+import type { GridArrange } from "@/types/wallpaper/landscape";
 
 export function renderCellGrid(
   cells: GridCell[],
   columns: number,
   footer: FooterLine[],
   context: TemplateRenderContext,
+  arrange: GridArrange = "lines",
 ) {
+  const footerLines = footerLineCount(footer, context);
+  const widthRatio = context.landscape ? landscapeWidthRatio(context.widthRatio) : context.widthRatio;
+  const maxPitch = context.landscape ? Math.round((cells.length <= LANDSCAPE.fewCells ? LANDSCAPE.fewCellsPitchPt : LANDSCAPE.maxPitchPt) * context.scale) : undefined;
+  const shape = context.landscape
+    ? landscapeGridShape({
+        count: cells.length,
+        columns,
+        arrange,
+        width: context.area.width * widthRatio,
+        height: context.area.height - computeFooter(context.scale, footerLines, 0).height,
+        maxPitch: maxPitch ?? Infinity,
+      })
+    : null;
   const grid = fitDotGrid({
     area: context.area,
     screenWidth: context.area.width,
     scale: context.scale,
     count: cells.length,
-    columns,
-    widthRatio: context.widthRatio,
+    columns: shape?.columns ?? columns,
+    rows: shape?.rows,
+    maxPitch,
+    widthRatio,
     dotRatio: context.dotRatio,
-    footerLines: footerLineCount(footer, context),
+    footerLines,
   });
+  const slot = (index: number) =>
+    shape?.byColumn
+      ? { column: Math.floor(index / grid.rows), row: index % grid.rows }
+      : { column: index % grid.columns, row: Math.floor(index / grid.columns) };
 
   return [
     ...cells.flatMap((cell, index) =>
@@ -30,8 +53,8 @@ export function renderCellGrid(
         ? renderCell(
             cell,
             {
-              x: grid.x + (index % grid.columns) * grid.pitch,
-              y: grid.y + Math.floor(index / grid.columns) * grid.pitch,
+              x: grid.x + slot(index).column * grid.pitch,
+              y: grid.y + slot(index).row * grid.pitch,
               size: grid.dot,
               gap: grid.gap,
             },
@@ -58,7 +81,7 @@ export function renderDays(
     return renderMonths(days, weekStart, footer, context);
   }
 
-  return renderCellGrid(arrangeFlow(days), autoColumns(days.length), footer, context);
+  return renderCellGrid(arrangeFlow(days), autoColumns(days.length), footer, context, "flow");
 }
 
 function renderMonths(
@@ -69,15 +92,18 @@ function renderMonths(
 ) {
   const months = groupByMonth(days, weekStart);
   const showWeekdays = months.length === 1;
-  const grid = fitMonthsGrid({
+  const beside = context.landscape && months.length === 1;
+  const fitted = fitMonthsGrid({
     area: context.area,
     screenWidth: context.area.width,
     scale: context.scale,
     count: months.length,
-    widthRatio: context.widthRatio,
+    widthRatio: context.landscape ? landscapeWidthRatio(context.widthRatio) : context.widthRatio,
     dotRatio: context.dotRatio,
-    footerLines: footerLineCount(footer, context),
+    footerLines: beside ? 0 : footerLineCount(footer, context),
+    landscape: context.landscape,
   });
+  const grid = beside ? { ...fitted, ...besideFooter(fitted.width, footer, context) } : fitted;
 
   return [
     ...months.flatMap((month, monthIndex) => {
@@ -99,6 +125,7 @@ function renderMonths(
                   left: blockX + column * grid.pitch,
                   top: blockY,
                   width: grid.dot,
+                  height: grid.titleSize,
                   fontSize: grid.titleSize,
                   lineHeight: 1,
                   color: context.palette.muted,
@@ -116,6 +143,8 @@ function renderMonths(
                   display: "flex",
                   left: blockX,
                   top: blockY,
+                  width: grid.blockWidth,
+                  height: grid.titleSize,
                   fontSize: grid.titleSize,
                   lineHeight: 1,
                   color: context.palette.muted,

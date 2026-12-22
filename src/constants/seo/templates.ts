@@ -767,7 +767,7 @@ export const SHARED_TEMPLATE_FAQ: FaqItem[] = [
   {
     question: "How does the wallpaper update by itself?",
     answer:
-      "A daily iPhone Shortcuts automation fetches today's image from your personal link and sets it as your lock screen. It takes about two minutes to set up, once.",
+      "On iPhone, a daily Shortcuts automation fetches today's image and sets it as your lock screen. On a Mac or PC, a small updater does the same every few hours. You set it up once.",
   },
   {
     question: "Is it free?",
@@ -775,23 +775,23 @@ export const SHARED_TEMPLATE_FAQ: FaqItem[] = [
   },
   {
     question: "Do I need to install an app?",
-    answer: "No. It uses the Shortcuts app that comes with iOS. Saving a wallpaper needs a Google sign-in.",
+    answer: "No. On iPhone it uses the Shortcuts app that comes with iOS, and on a Mac or PC you paste one command. Saving a wallpaper needs a Google sign-in.",
   },
   {
     question: "Can I use it as my Mac or PC wallpaper?",
     answer:
-      "Yes. Set Screen to Desktop, pick your display and save it. Then run one command in Terminal or PowerShell, and your desktop refreshes every few hours by itself.",
+      "Yes. Switch the preview to Computer, pick your display and save it. Then run one command in Terminal or PowerShell, and your desktop refreshes every few hours by itself.",
   },
 ];
 
 export const TEMPLATE_SEO_COPY = {
   label: "About this wallpaper",
   usesTitle: "Good for",
-  setupTitle: "Set it up in two minutes",
+  setupTitle: "Set it up once",
   setupSteps: [
     "Customize the wallpaper above and save it.",
-    "Press Set up on iPhone. Scan the code, or tap the buttons if you're already on your phone, to add the free Daily Wallpaper shortcut.",
-    "Turn on the 6:00 daily automation. A fresh wallpaper is waiting every morning.",
+    "On iPhone, press Set up on iPhone and scan the code to add the free Daily Wallpaper shortcut. On a Mac or PC, press Set up on computer and paste one command.",
+    "On iPhone, turn on the 6:00 daily automation. A fresh wallpaper is then waiting every morning.",
   ],
   setupLink: "Read the full setup guide",
   faqTitle: "Questions",

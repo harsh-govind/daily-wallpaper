@@ -44,8 +44,8 @@ describe("detectEnvironment", () => {
   });
 
   it("maps environments to CTA copy", () => {
-    expect(ctaLabel("desktop")).toBe("Make your wallpaper");
-    expect(ctaLabel("ios-safari")).toBe("Add to this iPhone");
+    expect(ctaLabel("desktop")).toBe("Choose a template");
+    expect(ctaLabel("ios-safari")).toBe("Choose a template");
     expect(ctaLabel("ios-in-app")).toBe("Open in Safari to set this up");
     expect(isIos("ios-browser")).toBe(true);
     expect(isIos("android")).toBe(false);
