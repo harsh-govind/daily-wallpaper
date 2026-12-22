@@ -67,7 +67,13 @@ export type ColorField = FieldBase & {
   defaultValue: string;
 };
 
+export type PhotoField = FieldBase & {
+  type: "photo";
+  defaultValue: string;
+};
+
 export type TemplateField =
+  | PhotoField
   | SelectField
   | TextField
   | TextAreaField

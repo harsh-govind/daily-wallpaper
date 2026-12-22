@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { clientIpFromHeaders } from "@/lib/security/client-ip";
 import { isSameOrigin } from "@/lib/security/request";
 
 function post(headers: Record<string, string>, url = "http://localhost:12345/api/wallpapers") {
@@ -24,5 +25,11 @@ describe("isSameOrigin", () => {
   it("falls back to fetch metadata when there is no origin", () => {
     expect(isSameOrigin(post({ "sec-fetch-site": "same-origin" }))).toBe(true);
     expect(isSameOrigin(post({ "sec-fetch-site": "cross-site" }))).toBe(false);
+  });
+});
+
+describe("clientIpFromHeaders", () => {
+  it("uses the address the router added, not one the visitor sent", () => {
+    expect(clientIpFromHeaders(new Headers({ "x-forwarded-for": "1.2.3.4, 203.0.113.9" }))).toBe("203.0.113.9");
   });
 });

@@ -1,5 +1,6 @@
 import { DEFAULT_PALETTE_ID, PALETTES } from "@/constants/wallpaper/palettes";
 import type { Palette } from "@/types/templates/render";
+import type { PhotoPaletteTuning } from "@/types/wallpaper/backdrop";
 
 function toRgb(hex: string) {
   const value = Number.parseInt(hex.slice(1), 16);
@@ -52,6 +53,18 @@ export function ensureVisibleCells(palette: Palette, futureMix: number, emptyMix
 export function withAlpha(hex: string, alpha: number) {
   const [r, g, b] = toRgb(hex);
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+export function photoPalette(palette: Palette, { mutedMix, emptyAlpha, futureAlpha }: PhotoPaletteTuning): Palette {
+  const empty = withAlpha(palette.text, emptyAlpha);
+
+  return {
+    ...palette,
+    empty,
+    future: withAlpha(palette.text, futureAlpha),
+    levels: [empty, palette.levels[1], palette.levels[2], palette.levels[3], palette.levels[4]],
+    muted: mixColors(palette.text, palette.background, mutedMix),
+  };
 }
 
 export function findPalettePreset(id: string) {

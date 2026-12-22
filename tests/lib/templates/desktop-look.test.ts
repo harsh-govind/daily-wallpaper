@@ -31,6 +31,14 @@ describe("desktop looks", () => {
     expect(withScreen(slug, desktop, defaults, "iphone")).toEqual(defaults);
   });
 
+  it("leaves room around the content for someone's own photo", () => {
+    const values = { screen: "iphone", backdrop: "photo", desktopSize: 88 };
+
+    expect(withScreen("github", values, {}, "desktop")).toMatchObject({ backdrop: "photo", desktopSize: 55 });
+    expect(withScreen("github", { ...values, desktopSize: 70 }, {}, "desktop")).toMatchObject({ desktopSize: 70 });
+    expect(withScreen("github", values, {}, "iphone")).toMatchObject({ desktopSize: 88 });
+  });
+
   it("keeps a background someone chose", () => {
     const values = { screen: "iphone", backdrop: "horizon", backdropIntensity: 70 };
 

@@ -23,6 +23,7 @@ model User {
   accounts                 Account[]
   sessions                 Session[]
   wallpapers               SavedWallpaper[] @relation("UserWallpapers")
+  photos                   Photo[]
   activeWallpaper          SavedWallpaper?  @relation("ActiveWallpaper", fields: [activeWallpaperId], references: [id], onDelete: SetNull)
   activeDesktopWallpaper   SavedWallpaper?  @relation("ActiveDesktopWallpaper", fields: [activeDesktopWallpaperId], references: [id], onDelete: SetNull)
 }
@@ -101,6 +102,26 @@ model WallpaperFetch {
   wallpaper   SavedWallpaper @relation(fields: [wallpaperId], references: [id], onDelete: Cascade)
 
   @@index([wallpaperId, fetchedAt])
+}
+
+model Photo {
+  id         String   @id @db.Uuid
+  userId     String
+  wrappedKey Bytes
+  width      Int
+  height     Int
+  bytes      Int
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model PhotoCleanup {
+  photoId String   @id @db.Uuid
+  dueAt   DateTime
+
+  @@index([dueAt])
 }
 
 model RateLimit {

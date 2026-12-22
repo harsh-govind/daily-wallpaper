@@ -43,13 +43,20 @@ export function splitStudioGroups(groups: FieldGroupEntry<TemplateField>[]): Stu
     .filter((group) => group.title === FIELD_GROUPS.device)
     .map((group) => ({ ...group, fields: group.fields.filter((field) => field.key !== COMMON_FIELD_KEYS.screen) }));
 
+  const photo = groups.filter((group) => group.title === FIELD_GROUPS.photo);
+  const panel = photo.length ? groups.flatMap((group) => group.fields).filter((field) => field.key === COMMON_FIELD_KEYS.panel) : [];
+  const fineTune = groups
+    .filter((group) => STYLE_GROUPS.includes(group.title))
+    .map((group) => ({ ...group, fields: group.fields.filter((field) => !panel.includes(field)) }));
+
   return {
     content: groups.filter(
       (group) =>
-        group.title !== FIELD_GROUPS.colors && group.title !== FIELD_GROUPS.device && !STYLE_GROUPS.includes(group.title),
+        group.title !== FIELD_GROUPS.colors && group.title !== FIELD_GROUPS.photo && group.title !== FIELD_GROUPS.device && !STYLE_GROUPS.includes(group.title),
     ),
     colors: groups.filter((group) => group.title === FIELD_GROUPS.colors),
-    fineTune: groups.filter((group) => STYLE_GROUPS.includes(group.title)),
+    fineTune,
+    photo: photo.map((group) => ({ ...group, fields: [...group.fields, ...panel] })),
     device,
   };
 }

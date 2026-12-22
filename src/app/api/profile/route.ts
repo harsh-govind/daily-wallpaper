@@ -1,4 +1,7 @@
+import { after } from "next/server";
+
 import { parseProfileUpdate } from "@/lib/profile/validate";
+import { cleanUpPhotos } from "@/services/photos/photos";
 import { deleteUser, updateUserProfile } from "@/services/profile/profile";
 import { jsonError, readJson, requireMutationUser } from "@/services/wallpapers/api";
 
@@ -26,5 +29,6 @@ export async function DELETE() {
   }
 
   await deleteUser(userId);
+  after(() => cleanUpPhotos().catch(() => undefined));
   return new Response(null, { status: 204 });
 }

@@ -47,7 +47,7 @@ export async function findDeviceWallpaper(key: string, kind: DeviceKind = "iphon
   const active = kind === "desktop" ? user.activeDesktopWallpaper : user.activeWallpaper;
 
   if (active) {
-    return toSavedRecord(active);
+    return { wallpaper: toSavedRecord(active), ownerId: user.id };
   }
 
   const recent = await prisma.savedWallpaper.findMany({
@@ -57,7 +57,7 @@ export async function findDeviceWallpaper(key: string, kind: DeviceKind = "iphon
   });
   const fallback = recent.find((wallpaper) => savedDeviceKind(wallpaper.options) === kind);
 
-  return fallback ? toSavedRecord(fallback) : null;
+  return fallback ? { wallpaper: toSavedRecord(fallback), ownerId: user.id } : null;
 }
 
 export async function setActiveWallpaper(id: string, userId: string) {

@@ -67,7 +67,7 @@ export const WALLPAPER_TOASTS = {
 
 export const RENDER_CACHE = {
   ttlMs: 15 * 60 * 1000,
-  maxEntries: 200,
+  maxBytes: 48 * 1024 * 1024,
 } as const;
 
 export const LIBRARY_SKELETON_CARDS = 5;

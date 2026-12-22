@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const OUTPUT_DIR = "src/assets/shortcuts";
-const OUTPUT_FILES = { v1: "daily-wallpaper.shortcut", v2: "Daily Wallpaper 2.shortcut" };
+const OUTPUT_FILES = { v1: "daily-wallpaper.shortcut", v2: "daily-wallpaper-v2.shortcut" };
 const VERSION = process.argv[2] ?? "v2";
 const OUTPUT_FILE = OUTPUT_FILES[VERSION];
 const TRIGGER_TIME = "2026-01-01T06:00:00Z";

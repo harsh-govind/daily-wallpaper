@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ImagePlus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -11,7 +11,9 @@ import { StudioActions } from "@/components/templates/studio/studio-actions";
 import { StudioFields } from "@/components/templates/studio/studio-fields";
 import { StudioHeader } from "@/components/templates/studio/studio-header";
 import { StudioStage } from "@/components/templates/studio/studio-stage";
+import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PHOTO_COPY } from "@/constants/photos/copy";
 import { SETUP_WIZARD } from "@/constants/shortcuts/setup";
 import { COMMON_FIELD_KEYS } from "@/constants/templates/shared/common-fields";
 import {
@@ -177,6 +179,17 @@ export function TemplateStudio({ slug, saved, preferences, setup }: TemplateStud
               <StudioFields groups={groups.content} {...fieldProps} />
             </TabsContent>
             <TabsContent value="style" className={PANEL_CLASS}>
+              {groups.photo.length ? (
+                <StudioFields groups={groups.photo} {...fieldProps} />
+              ) : (
+                <div className="flex flex-col gap-2">
+                  <Button variant="outline" onClick={studio.startPhoto}>
+                    <ImagePlus />
+                    {PHOTO_COPY.start}
+                  </Button>
+                  <p className="text-[13px] leading-relaxed text-pretty text-muted-foreground">{PHOTO_COPY.startHint}</p>
+                </div>
+              )}
               <PresetStrip activeId={studio.activePresetId} onApply={studio.applyPreset} />
               <StudioFields groups={groups.colors} {...fieldProps} />
               <details className="group border-t border-border pt-2">

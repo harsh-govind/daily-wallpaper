@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { DESKTOP_MODELS } from "@/constants/devices/desktop";
 import { IPHONE_MODELS } from "@/constants/devices/iphone";
+import { PHOTO_CONTENT_TYPE } from "@/constants/photos/photo";
 import { STYLE_PRESETS } from "@/constants/templates/presets";
 import { COMMON_FIELD_KEYS } from "@/constants/templates/shared/common-fields";
 import { PREVIEW_DEBOUNCE_MS, STUDIO_MESSAGES } from "@/constants/templates/studio";
@@ -19,7 +20,7 @@ import {
   parseOptionValues,
   serializeOptionValues,
 } from "@/lib/templates/options";
-import { withScreen } from "@/lib/templates/desktop-look";
+import { withPhotoSize, withScreen } from "@/lib/templates/desktop-look";
 import { isPresetActive, presetValuesFor } from "@/lib/templates/presets";
 import { findTemplateDefinition, templateFields } from "@/lib/templates/registry";
 import { readStoredValues, saveStoredValues } from "@/lib/templates/storage";
@@ -129,7 +130,7 @@ export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord, pr
         setRendered({
           url: URL.createObjectURL(blob),
           blob,
-          fileName: `${slug}-${device.id}.png`,
+          fileName: `${slug}-${device.id}.${blob.type === PHOTO_CONTENT_TYPE ? "jpg" : "png"}`,
           device,
           widgets,
         });
@@ -159,6 +160,10 @@ export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord, pr
     setValues((current) => withScreen(slug, current, defaults, kind));
   }
 
+  function startPhoto() {
+    setValues((current) => withPhotoSize({ ...current, [COMMON_FIELD_KEYS.backdrop]: "photo" }));
+  }
+
   function reset() {
     setValues(defaults);
   }
@@ -168,7 +173,11 @@ export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord, pr
   }
 
   function applyPreset(preset: StylePreset) {
-    setValues((current) => ({ ...current, ...presetValuesFor(preset, fields) }));
+    setValues((current) => ({
+      ...current,
+      ...presetValuesFor(preset, fields),
+      ...(current[COMMON_FIELD_KEYS.backdrop] === "photo" ? { [COMMON_FIELD_KEYS.backdrop]: "photo" } : {}),
+    }));
   }
 
   const activePresetId = STYLE_PRESETS.find((preset) => isPresetActive(preset, fields, values))?.id ?? null;
@@ -185,6 +194,7 @@ export function useTemplateStudio(slug: string, saved?: SavedWallpaperRecord, pr
     values,
     setValue,
     setScreen,
+    startPhoto,
     reset,
     restore,
     applyPreset,

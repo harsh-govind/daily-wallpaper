@@ -77,7 +77,7 @@ export async function findWallpaperByPublicId(publicId: string) {
   }
 
   const wallpaper = await prisma.savedWallpaper.findUnique({ where: { publicId } });
-  return wallpaper ? toSavedRecord(wallpaper) : null;
+  return wallpaper ? { wallpaper: toSavedRecord(wallpaper), ownerId: wallpaper.userId } : null;
 }
 
 async function hasRoomForAnother(userId: string) {
