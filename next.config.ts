@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
     "/api/w/[id]": ["./src/assets/fonts/*.ttf"],
     "/share/**": ["./src/assets/fonts/*.ttf"],
     "/api/shortcut": ["./src/assets/shortcuts/*.shortcut"],
+    "/api/shortcut/v2": ["./src/assets/shortcuts/*.shortcut"],
   },
 };
 

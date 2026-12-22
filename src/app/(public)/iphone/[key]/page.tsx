@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
 import { IphoneLinkView } from "@/components/shortcuts/iphone/iphone-link-view";
 import { IPHONE_LINK_COPY } from "@/constants/shortcuts/setup";
-import { shortcutSetupConfig } from "@/lib/shortcuts/config";
+import { publicOrigin } from "@/lib/app/public-origin";
+import { shortcutInstallUrls } from "@/lib/shortcuts/config";
+import { detectIosGeneration } from "@/lib/shortcuts/ios-version";
 import { personalLink } from "@/lib/shortcuts/links";
 import { deviceKeyExists } from "@/services/shortcuts/device";
 import type { IphoneLinkPageProps } from "@/types/components/shortcuts";
@@ -23,7 +26,13 @@ export default async function IphoneLinkPage({ params }: IphoneLinkPageProps) {
     notFound();
   }
 
-  const { origin, installUrl } = await shortcutSetupConfig();
+  const [origin, requestHeaders] = await Promise.all([publicOrigin(), headers()]);
 
-  return <IphoneLinkView link={personalLink(origin, key)} installUrl={installUrl} />;
+  return (
+    <IphoneLinkView
+      link={personalLink(origin, key)}
+      installUrls={shortcutInstallUrls(origin)}
+      initialGeneration={detectIosGeneration(requestHeaders.get("user-agent"))}
+    />
+  );
 }

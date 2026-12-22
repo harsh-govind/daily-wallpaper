@@ -12,10 +12,11 @@ export const SHORTCUT_GUIDE: ContentDocument = {
       steps: [
         "Save a wallpaper, then press Set up on iPhone in the editor, or Set up iPhone in My wallpapers.",
         "Make sure your lock screen is a Photo wallpaper.",
-        `Scan the first code with your iPhone camera. The page it opens copies your personal link and opens Shortcuts. Tap Add Shortcut and paste the link when it asks. Only needed once per iPhone.`,
-        "Press Use this wallpaper, then scan the next code to run the shortcut once and see it right away.",
-        `Scan the last code to create the daily automation: Time of Day, 06:00, Daily, Run Immediately, Run Shortcut, ${SHORTCUT_NAME}.`,
-        "On your iPhone already? The same steps show as buttons instead of codes.",
+        "Press Use this wallpaper, then scan the code with your iPhone camera. The page it opens has every step. Only needed once per iPhone.",
+        "Copy your link, tap Add Shortcut and paste the link when it asks. Then run the shortcut once and tap Allow.",
+        "On iOS 27 or later the daily update is built into the shortcut: open it, tap the arrow next to the time, set 6:00 AM and turn on Automation.",
+        `On iOS 26 or earlier, create the automation from the same page: Time of Day, 06:00, Daily, Run Immediately, Run Shortcut, ${SHORTCUT_NAME}.`,
+        "On an iPhone 15 Pro or later with iOS 27, you can also pick Apple Intelligence on that page and paste a description that builds the shortcut for you.",
       ],
       paragraphs: [
         "Your personal link lives in Settings and stays the same. It always serves the wallpaper marked On your iPhone. To switch, press Use on iPhone on any wallpaper in My wallpapers. Nothing to reinstall, and the shortcut never needs the Files app.",
@@ -31,6 +32,7 @@ export const SHORTCUT_GUIDE: ContentDocument = {
     {
       title: "2. Create the automation",
       steps: [
+        "These steps are for iOS 26 or earlier. On iOS 27 the Automation tab is gone, so use the setup page above.",
         "Open the Shortcuts app and go to the Automation tab.",
         "Tap New Automation, choose Time of Day, set it to 06:00, Daily, and pick Run Immediately.",
         "Tap New Blank Automation.",
@@ -50,7 +52,7 @@ export const SHORTCUT_GUIDE: ContentDocument = {
     {
       title: "Troubleshooting",
       bullets: [
-        "Nothing changed: open My wallpapers and open Update history from the menu next to the wallpaper. If there is no update, the automation didn't run. Make sure Run Immediately is on.",
+        "Nothing changed: open My wallpapers and open Update history from the menu next to the wallpaper. If there is no update, the automation didn't run. On iOS 27, open the shortcut and check that Automation is on. On iOS 26 or earlier, make sure Run Immediately is on.",
         "Failed in Update history: open the wallpaper and fix any missing field, like a GitHub username, then save.",
         "Wrong day near midnight: set your time zone in Settings and apply it to your saved wallpapers.",
         `You replaced your iPhone link in Settings: delete the ${SHORTCUT_NAME} shortcut, add it again and paste the new link.`,

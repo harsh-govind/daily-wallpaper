@@ -1,10 +1,14 @@
 import { SHORTCUT_NAME, SHORTCUTS_URLS } from "@/constants/shortcuts/setup";
 import { desktopImagePath, deviceImagePath, iphoneLinkPath } from "@/lib/app/routes";
 import type { DeviceKind } from "@/types/devices/device";
-import type { DeviceLink, ShortcutSetupConfig, ShortcutSetupLinks } from "@/types/shortcuts/setup";
+import type { DeviceLink } from "@/types/shortcuts/setup";
 
 export function shortcutRunUrl() {
   return `${SHORTCUTS_URLS.run}?name=${encodeURIComponent(SHORTCUT_NAME)}`;
+}
+
+export function shortcutOpenUrl() {
+  return `${SHORTCUTS_URLS.open}?name=${encodeURIComponent(SHORTCUT_NAME)}`;
 }
 
 export function personalLink(origin: string, key: string) {
@@ -15,14 +19,8 @@ export function desktopLink(origin: string, key: string) {
   return `${origin}${desktopImagePath(key)}`;
 }
 
-export function shortcutSetupLinks(setup: Pick<ShortcutSetupConfig, "origin" | "installUrl">, key: string): ShortcutSetupLinks {
-  return {
-    install: setup.installUrl,
-    personal: personalLink(setup.origin, key),
-    phone: `${setup.origin}${iphoneLinkPath(key)}`,
-    run: shortcutRunUrl(),
-    automate: SHORTCUTS_URLS.createAutomation,
-  };
+export function phoneSetupLink(origin: string, key: string) {
+  return `${origin}${iphoneLinkPath(key)}`;
 }
 
 export function displayedActiveIds(

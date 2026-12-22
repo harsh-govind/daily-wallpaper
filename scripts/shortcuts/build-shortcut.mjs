@@ -5,10 +5,17 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const OUTPUT_DIR = "src/assets/shortcuts";
-const OUTPUT_FILE = "daily-wallpaper.shortcut";
+const OUTPUT_FILES = { v1: "daily-wallpaper.shortcut", v2: "daily-wallpaper-v2.shortcut" };
+const VERSION = process.argv[2] ?? "v2";
+const OUTPUT_FILE = OUTPUT_FILES[VERSION];
+const TRIGGER_TIME = "2026-01-01T06:00:00Z";
 const ATTACHMENT_CHAR = "￼";
 const MIN_IMAGE_KB = "1";
 const LINK_QUESTION = "Paste your Daily Wallpaper link";
+
+if (!OUTPUT_FILE) {
+  throw new Error(`Unknown shortcut version "${VERSION}". Use ${Object.keys(OUTPUT_FILES).join(" or ")}.`);
+}
 
 const id = () => randomUUID().toUpperCase();
 
@@ -108,6 +115,12 @@ const workDir = mkdtempSync(join(tmpdir(), "daily-wallpaper-shortcut-"));
 const unsigned = join(workDir, "unsigned.shortcut");
 writeFileSync(unsigned, JSON.stringify(workflow));
 execFileSync("plutil", ["-convert", "binary1", unsigned]);
+
+if (VERSION === "v2") {
+  const trigger = { WFTriggerIdentifier: "WFTimeOfDayTrigger", WFTriggerUUID: id(), WFTriggerSerializedParameters: {} };
+  execFileSync("plutil", ["-insert", "WFWorkflowTriggers", "-json", JSON.stringify([trigger]), unsigned]);
+  execFileSync("plutil", ["-insert", "WFWorkflowTriggers.0.WFTriggerSerializedParameters.WFTime", "-date", TRIGGER_TIME, unsigned]);
+}
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
 execFileSync("shortcuts", ["sign", "--mode", "anyone", "--input", unsigned, "--output", join(OUTPUT_DIR, OUTPUT_FILE)], {
