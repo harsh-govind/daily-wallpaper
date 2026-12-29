@@ -31,7 +31,7 @@ export const TEXT_BLOCK = {
   minFontPt: 13,
   lineHeight: 1.3,
   sansCharWidth: 0.52,
-  serifCharWidth: 0.5,
+  serifCharWidth: 0.52,
   fillRatio: 0.82,
   eyebrowPt: 13,
   attributionPt: 14,

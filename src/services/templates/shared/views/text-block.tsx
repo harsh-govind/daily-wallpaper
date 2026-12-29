@@ -91,6 +91,7 @@ export function renderTextBlock(
         <div
           style={{
             display: "flex",
+            flexShrink: 0,
             color: context.palette.accent,
             fontSize: px(TEXT_BLOCK.eyebrowPt),
             fontWeight: 600,
@@ -103,6 +104,7 @@ export function renderTextBlock(
       <div
         style={{
           display: "flex",
+          flexShrink: 0,
           color: context.palette.text,
           fontSize,
           lineHeight: TEXT_BLOCK.lineHeight,
@@ -116,6 +118,7 @@ export function renderTextBlock(
         <div
           style={{
             display: "flex",
+            flexShrink: 0,
             color: context.palette.muted,
             fontSize: px(TEXT_BLOCK.attributionPt),
           }}
